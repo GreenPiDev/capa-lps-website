@@ -46,12 +46,12 @@
       "description": "{{brand}} yıldırımdan korunma ve topraklama malzemeleri kataloğu."
     },
     "productsDehn": {
-      "title": "DEHN Parafudr ve Yıldırımdan Korunma Ürünleri | {{brand}}",
-      "description": "DEHN Parafudr ve Yıldırımdan Korunma Ürünleri: {{brand}} ürün katalogları."
+      "title": "DEHN YILDIRIMDAN KORUNMA ve PARAFUDR SİSTEMLERİ | {{brand}}",
+      "description": "DEHN YILDIRIMDAN KORUNMA ve PARAFUDR SİSTEMLERİ: {{brand}} ürün katalogları."
     },
     "productsCitel": {
-      "title": "CITEL Parafudr Ürünleri | {{brand}}",
-      "description": "CITEL Parafudr Ürünleri: {{brand}} ürün katalogları."
+      "title": "CITEL PARAFUDR SİSTEMLERİ | {{brand}}",
+      "description": "CITEL PARAFUDR SİSTEMLERİ: {{brand}} ürün katalogları."
     },
     "productsAitefuse": {
       "title": "AITEFUSE Sigorta Ürünleri | {{brand}}",
@@ -546,11 +546,11 @@
     },
     "brands": {
       "productsDehn": {
-        "title": "DEHN Parafudr ve Yıldırımdan Korunma Ürünleri",
+        "title": "DEHN YILDIRIMDAN KORUNMA ve PARAFUDR SİSTEMLERİ",
         "lead": "Aşırı gerilim koruması, yıldırımdan korunma ve topraklama ürünleri."
       },
       "productsCitel": {
-        "title": "CITEL Parafudr Ürünleri",
+        "title": "CITEL PARAFUDR SİSTEMLERİ",
         "lead": "CITEL parafudr ürün ailesi."
       },
       "productsAitefuse": {
