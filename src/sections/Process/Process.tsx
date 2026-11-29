@@ -92,7 +92,7 @@ export function Process() {
                     className={styles.image}
                     image={image}
                     alt=""
-                    sizes="(min-width: 900px) 560px, 100vw"
+                    sizes="(min-width: 900px) 720px, 100vw"
                   />
                 </div>
                 <div className={styles.body}>

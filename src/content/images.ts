@@ -37,6 +37,8 @@ export const IMAGES = {
   risk: homeImage('risk', [480, 900, 1400, 1800], 900, 556),
   project: homeImage('project', [461, 922], 461, 443),
   supply: homeImage('supply', [640, 1100, 1615, 2400], 1615, 455),
+  /** Süreç kartı için tedarik görselinin orta kesiti; geniş hâli kartta büyütülüp bulanıklaşır. */
+  supplyStep: homeImage('supply-step', [826, 1652], 826, 455),
   install: homeImage('install', [492, 984], 492, 286),
   report: homeImage('report', [480, 692, 1384], 692, 611),
   earthing: homeImage('earthing', [480, 790, 1580], 790, 455),

@@ -34,7 +34,7 @@ export const OTHER_SERVICES = ['system', 'field', 'measurement'] as const satisf
 export const PROCESS_STEPS = [
   { id: 'risk', image: IMAGES.risk },
   { id: 'project', image: IMAGES.project },
-  { id: 'supply', image: IMAGES.supply },
+  { id: 'supply', image: IMAGES.supplyStep },
   { id: 'install', image: IMAGES.install },
   { id: 'report', image: IMAGES.report },
 ] as const satisfies ReadonlyArray<{ id: string; image: ResponsiveImage }>;
