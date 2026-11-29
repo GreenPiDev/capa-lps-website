@@ -5,7 +5,6 @@ import { BOLT_PATH } from '../../ui/boltPath';
 import styles from './PageHero.module.css';
 
 interface PageHeroProps {
-  eyebrow: string;
   title: string;
   lead: string;
   /** Giriş metninin altında kısa uyarı. */
@@ -15,7 +14,7 @@ interface PageHeroProps {
 }
 
 /** İç sayfaların ortak girişi: satır satır açılan başlık ve kaydırdıkça ayrışan arka plan. */
-export function PageHero({ eyebrow, title, lead, note, children }: PageHeroProps) {
+export function PageHero({ title, lead, note, children }: PageHeroProps) {
   const rootRef = useRef<HTMLElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
 
@@ -81,9 +80,6 @@ export function PageHero({ eyebrow, title, lead, note, children }: PageHeroProps
         </svg>
       </div>
       <div className={styles.intro}>
-        <p className={styles.eyebrow} data-fade>
-          {eyebrow}
-        </p>
         <h1 ref={titleRef} id="page-title" className={styles.title}>
           {title}
         </h1>

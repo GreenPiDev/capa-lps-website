@@ -35,27 +35,7 @@
   stroke-width: 2;
 }
 
-.eyebrow {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  margin-bottom: clamp(14px, 2vw, 28px);
-  color: var(--color-cyan);
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-}
-
-.eyebrow::before {
-  content: '';
-  width: 36px;
-  height: 1px;
-  background: currentColor;
-}
-
 .title {
-  max-width: 14ch;
   font-size: clamp(2.25rem, 1.2rem + 5vw, 6rem);
   font-weight: 500;
   line-height: 1.04;
@@ -69,7 +49,6 @@
 }
 
 .lead {
-  max-width: 36rem;
   margin-top: clamp(16px, 2.4vw, 32px);
   color: var(--color-mist);
   font-size: clamp(1rem, 0.9rem + 0.4vw, 1.25rem);
@@ -77,7 +56,6 @@
 }
 
 .note {
-  max-width: 36rem;
   margin: 12px auto 0;
   color: var(--color-mist);
   font-size: 14px;
@@ -98,10 +76,6 @@
   text-align: center;
 }
 
-.centered .eyebrow {
-  justify-content: center;
-}
-
 .centered .title {
   max-width: none;
   font-size: clamp(2rem, 1.3rem + 2.4vw, 3.5rem);
@@ -119,22 +93,16 @@
 
 /* Basık masaüstü ekranlarda giriş ve içerik tek ekrana sığacak şekilde sıkışır. */
 @media (min-width: 900px) and (max-height: 1000px) {
-  .centered .eyebrow {
-    display: none;
-  }
-
   .centered .title {
     font-size: 2.25rem;
   }
 
   .centered .lead {
-    max-width: none;
     margin-top: 8px;
     font-size: 1rem;
   }
 
   .centered .note {
-    max-width: none;
     margin-top: 4px;
   }
 

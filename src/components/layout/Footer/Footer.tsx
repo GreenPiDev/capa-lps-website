@@ -1,46 +1,77 @@
 import { useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useLocation } from 'react-router';
+import { addCurrent } from '../../../animations/current';
 import { gsap, MEDIA, useGSAP } from '../../../animations/gsap';
+import { Button } from '../../ui/Button';
 import { CONTACT } from '../../../content/contact';
-import { NAV_KEYS, ROUTES } from '../../../content/navigation';
+import { getRouteKey, NAV_KEYS, ROUTES } from '../../../content/navigation';
 import { SITE } from '../../../content/site';
 import { getLocaleFromPathname } from '../../../i18n/locale';
+import { Earthing } from './Earthing';
 import styles from './Footer.module.css';
 
 const CURRENT_YEAR = new Date().getFullYear();
 
+/**
+ * Alt bilgi ve iletişim çağrısı tek bölümdür.
+ * Ana sayfada, sayfa boyunca inen iletken burada toprağa varır.
+ */
 export function Footer() {
   const { t } = useTranslation();
   const { pathname } = useLocation();
   const locale = getLocaleFromPathname(pathname);
+  const routeKey = getRouteKey(pathname);
+  const linked = routeKey === 'home';
   const rootRef = useRef<HTMLElement>(null);
 
-  // Dev marka yazısı, alt bilgi açılırken aşağıdan yükselir.
   useGSAP(
     () => {
+      if (!linked) return;
       gsap.matchMedia().add(MEDIA.motion, () => {
-        gsap.fromTo(
-          '[data-wordmark]',
-          { yPercent: 60 },
-          {
-            yPercent: 0,
-            ease: 'none',
-            scrollTrigger: { trigger: rootRef.current, start: 'top bottom', end: 'bottom bottom', scrub: true },
-          },
-        );
+        const q = gsap.utils.selector(rootRef);
+        const [trunk] = q('[data-current="trunk"]');
+        const [across] = q('[data-current="across"]');
+        const [drop] = q('[data-current="drop"]');
+        const [ground] = q('[data-earthing]');
+        // Sayfanın en altında akım son noktaya varır: aralık ekran yüksekliği ne olursa olsun `max`'ta biter.
+        const earth = gsap.timeline({
+          scrollTrigger: { trigger: ground, start: 'clamp(top 90%)', end: 'max', scrub: true },
+        });
+        const cancels = [
+          addCurrent(earth, trunk, { duration: 0.1 }),
+          addCurrent(earth, across),
+          addCurrent(earth, drop, { duration: 0.25 }),
+        ];
+        earth
+          .fromTo(q('[data-rod]'), { scaleY: 0, svgOrigin: '200 0' }, { scaleY: 1, ease: 'none', duration: 0.3 })
+          .fromTo(
+            q('[data-ring]'),
+            { scale: 0.2, autoAlpha: 0, svgOrigin: '200 0' },
+            { scale: 1, autoAlpha: 1, ease: 'none', duration: 0.6, stagger: 0.15 },
+          );
+
+        return () => cancels.forEach((cancel) => cancel());
       });
     },
-    // Sayfa değişince yükseklik değiştiği için tetikleyici yeniden kurulur.
-    { scope: rootRef, dependencies: [pathname], revertOnUpdate: true },
+    // Sayfa veya dil değişince yükseklik değiştiği için tetikleyiciler yeniden kurulur.
+    { scope: rootRef, dependencies: [pathname, t], revertOnUpdate: true },
   );
 
   return (
-    <footer ref={rootRef} className={styles.footer}>
+    <footer ref={rootRef} className={styles.footer} data-linked={linked || undefined}>
+      {linked && <Earthing />}
       <div className={styles.grid}>
         <div className={styles.brand}>
           <img {...SITE.logo} alt={t('logoAlt', { brand: SITE.brand })} loading="lazy" />
-          <p>{t('footer.tagline')}</p>
+          {routeKey !== 'contact' && (
+            <>
+              <h2 className={styles.title}>{t('footer.ctaTitle')}</h2>
+              <Button to={ROUTES.contact[locale]}>
+                {t('footer.ctaAction')}
+              </Button>
+            </>
+          )}
         </div>
 
         <nav aria-label={t('footer.pages')}>
@@ -72,14 +103,6 @@ export function Footer() {
             </p>
           </address>
         </div>
-      </div>
-
-      <div className={styles.wordmarkMask} aria-hidden="true">
-        <svg className={styles.wordmark} viewBox="0 0 1000 180" data-wordmark>
-          <text x="500" y="160" textAnchor="middle" textLength="996" lengthAdjust="spacingAndGlyphs">
-            {SITE.brand.toLocaleUpperCase('tr')}
-          </text>
-        </svg>
       </div>
 
       <p className={styles.copyright}>{t('footer.copyright', { year: CURRENT_YEAR, brand: SITE.brand })}</p>

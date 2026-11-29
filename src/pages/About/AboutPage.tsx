@@ -3,11 +3,9 @@ import { useTranslation } from 'react-i18next';
 import { gsap, MEDIA, useGSAP } from '../../animations/gsap';
 import { parallaxImages, revealOnScroll } from '../../animations/reveal';
 import { PageHero } from '../../components/layout/PageHero/PageHero';
-import eyebrow from '../../components/ui/Eyebrow.module.css';
 import { Picture } from '../../components/ui/Picture';
 import { ScrubText } from '../../components/ui/ScrubText';
 import { IMAGES } from '../../content/images';
-import { Closing } from '../../sections/Closing/Closing';
 import { Process } from '../../sections/Process/Process';
 import styles from './AboutPage.module.css';
 
@@ -30,12 +28,11 @@ export function AboutPage() {
     <>
       <div ref={rootRef}>
         <PageHero
-          eyebrow={t('pages.about.eyebrow')}
           title={t('pages.about.title')}
           lead={t('pages.about.lead')}
         />
 
-        <section className={styles.statement} aria-label={t('pages.about.eyebrow')}>
+        <section className={styles.statement}>
           <ScrubText className={styles.text} text={t('about.statement')} />
         </section>
 
@@ -52,7 +49,6 @@ export function AboutPage() {
 
       <Process />
       <AboutScope />
-      <Closing />
     </>
   );
 }
@@ -70,7 +66,6 @@ function AboutScope() {
 
   return (
     <section ref={rootRef} className={styles.scope} aria-labelledby="about-scope">
-      <p className={eyebrow.onLight}>{t('about.scope.eyebrow')}</p>
       <h2 id="about-scope" className={styles.title} data-reveal>
         {t('about.scope.title')}
       </h2>

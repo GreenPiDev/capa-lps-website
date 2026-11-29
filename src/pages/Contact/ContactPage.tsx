@@ -22,7 +22,6 @@ export function ContactPage() {
   return (
     <div ref={rootRef}>
       <PageHero
-        eyebrow={t('pages.contact.eyebrow')}
         title={t('pages.contact.title')}
         lead={t('pages.contact.lead')}
       />

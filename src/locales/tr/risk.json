@@ -1,5 +1,4 @@
 {
-  "eyebrow": "Risk ön değerlendirmesi",
   "title": "Yıldırım Risk Ön Değerlendirmesi",
   "lead": "Yapınızı birkaç soruda tanımlayın; öncelik düzeyinizi hemen görün, raporunuz e-postanıza gelsin.",
   "disclaimer": "Bu ön değerlendirme, IEC 62305-2:2024 kapsamındaki resmî risk analizinin yerine geçmez. Detaylı analiz için bize ulaşın.",
@@ -242,7 +241,6 @@
     }
   },
   "cta": {
-    "eyebrow": "Risk ön değerlendirmesi",
     "title": "Yapınız ne kadar hazır?",
     "text": "Birkaç soruyu yanıtlayın, öncelik düzeyinizi hemen görün.",
     "action": "Ön değerlendirmeyi başlat"
@@ -264,7 +262,6 @@
     "ignoreLine": "Bu e-posta, {{brand}} web sitesindeki forma adresiniz yazıldığı için gönderildi. Talep size ait değilse dikkate almayın."
   },
   "privacy": {
-    "eyebrow": "Kişisel veriler",
     "title": "Aydınlatma Metni",
     "lead": "Risk ön değerlendirme formunda paylaştığınız kişisel verilerin nasıl işlendiği.",
     "sections": {

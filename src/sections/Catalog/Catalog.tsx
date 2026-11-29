@@ -1,10 +1,11 @@
 import { useRef } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Link, useLocation } from 'react-router';
+import { useLocation } from 'react-router';
+import { addCurrent, scrubCurrent } from '../../animations/current';
 import { gsap, MEDIA, useGSAP } from '../../animations/gsap';
 import { revealOnScroll } from '../../animations/reveal';
-import button from '../../components/ui/Button.module.css';
-import eyebrow from '../../components/ui/Eyebrow.module.css';
+import { Button } from '../../components/ui/Button';
+import { CurrentRail } from '../../components/ui/CurrentRail';
 import { Picture } from '../../components/ui/Picture';
 import { catalogImage } from '../../content/images';
 import { ROUTES } from '../../content/navigation';
@@ -43,7 +44,39 @@ export function Catalog() {
             },
           );
         });
-        return revealOnScroll();
+        // İletken klemensten geçer, bir kol sayfa yelpazesinin altına ayrılır.
+        const root = rootRef.current!;
+        const q = gsap.utils.selector(root);
+        const [trunk] = q('[data-current="trunk"]');
+        const [branch] = q('[data-current="branch"]');
+        const [clamp] = q('[data-clamp]');
+        const [end] = q('[data-end]');
+        root.dataset.live = 'true';
+
+        // Alt bilgideki iletken, bu parçanın bittiği yerde (ekranın %90 hizası) başlar.
+        const cancelTrunk = scrubCurrent(trunk, { trigger: root, end: 'bottom 90%' });
+        const split = gsap.timeline({
+          scrollTrigger: {
+            trigger: clamp,
+            // `clamp`: yüksek ekranlarda sayfa erken bitse de kol ucuna ulaşır.
+            start: 'clamp(center 88%)',
+            end: 'clamp(center 68%)',
+            scrub: true,
+            onUpdate: (self) => {
+              clamp.toggleAttribute('data-lit', self.progress > 0);
+              end.toggleAttribute('data-lit', self.progress === 1);
+            },
+          },
+        });
+        const cancelBranch = addCurrent(split, branch);
+        const cancelReveal = revealOnScroll();
+
+        return () => {
+          cancelTrunk();
+          cancelBranch();
+          cancelReveal();
+          delete root.dataset.live;
+        };
       });
 
       // Hareket azaltılmışsa yelpaze açık hâliyle durur.
@@ -58,8 +91,12 @@ export function Catalog() {
 
   return (
     <section ref={rootRef} className={styles.catalog} aria-labelledby="catalog-title">
+      <CurrentRail axis="down" className={styles.trunk} name="trunk" />
+      <CurrentRail axis="right" className={styles.branch} name="branch" />
+      <span className={styles.clamp} data-clamp aria-hidden="true" />
+      <span className={styles.end} data-end aria-hidden="true" />
+
       <div className={styles.text} data-reveal>
-        <p className={eyebrow.eyebrow}>{t('home.catalog.eyebrow')}</p>
         <h2 id="catalog-title" className={styles.title}>
           {t('home.catalog.title')}
         </h2>
@@ -69,9 +106,9 @@ export function Catalog() {
             <li key={category}>{t(`home.catalog.categories.${category}`)}</li>
           ))}
         </ul>
-        <Link className={button.primary} to={ROUTES.products[locale]}>
+        <Button to={ROUTES.products[locale]}>
           {t('home.catalog.action')}
-        </Link>
+        </Button>
       </div>
 
       <div className={styles.fan} data-fan>

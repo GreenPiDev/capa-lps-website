@@ -84,12 +84,10 @@
   },
   "pages": {
     "about": {
-      "eyebrow": "Hakkımızda",
       "title": "Korumanın her aşamasında yanınızda.",
       "lead": "IEC 62305 standartları, çalışma yaklaşımımızın temel ilkesidir."
     },
     "services": {
-      "eyebrow": "Hizmetler",
       "title": "Analizden sahaya bütüncül çözüm.",
       "lead": "Yapınızın özelliklerine ve kullanım amacına özel yıldırımdan korunma hizmetleri."
     },
@@ -98,12 +96,10 @@
       "lead": "Bağlantı elemanlarından yakalama uçlarına, ihtiyaç duyduğunuz malzemeler."
     },
     "blog": {
-      "eyebrow": "Blog",
       "title": "Yıldırımdan korunma üzerine yazılar.",
       "lead": "Sektörden bilgiler ve güncel paylaşımlar bu sayfada yer alacak."
     },
     "contact": {
-      "eyebrow": "İletişim",
       "title": "Yapınızı birlikte koruyalım.",
       "lead": "Soru, teklif ve keşif talepleriniz için bize ulaşın."
     }
@@ -140,20 +136,19 @@
     "action": "Bize ulaşın"
   },
   "notFound": {
-    "eyebrow": "404",
     "title": "Bu sayfa topraklanmış.",
     "lead": "Aradığınız sayfa taşınmış veya hiç var olmamış olabilir.",
     "action": "Ana sayfaya dön"
   },
   "footer": {
-    "tagline": "Yıldırımdan korunma sistemleri",
+    "ctaTitle": "Yıldırım beklemez. Siz de beklemeyin.",
+    "ctaAction": "İletişime geçin",
     "pages": "Sayfalar",
     "contact": "İletişim",
     "copyright": "© {{year}} {{brand}}. Tüm hakları saklıdır."
   },
   "home": {
     "hero": {
-      "eyebrow": "Yıldırımdan korunma sistemleri",
       "title": "Risk analizinden raporlamaya <accent>tam koruma</accent>.",
       "lead": "Risk analizinden projeye, malzeme tedarikinden montaja ve kontrol raporlamasına kadar yıldırımdan korunma sürecinin her aşamasında çözüm sunuyoruz.",
       "primary": "Bize ulaşın",
@@ -184,12 +179,10 @@
       }
     },
     "intro": {
-      "eyebrow": "Çapa LPS",
       "text": "IEC 62305 standartlarını çalışma yaklaşımımızın temel ilkesi olarak benimsiyoruz. Yapınızın özelliklerine ve kullanım amacına özel risk analizleri ve yıldırımdan korunma projeleri hazırlıyor, malzeme temininden saha montajına kadar süreci bütüncül şekilde yürütüyoruz.",
       "action": "Bizi tanıyın"
     },
     "process": {
-      "eyebrow": "Süreç",
       "title": "Beş adımda yıldırımdan korunma.",
       "steps": {
         "risk": {
@@ -215,12 +208,10 @@
       }
     },
     "services": {
-      "eyebrow": "Hizmetler",
       "title": "Yapınıza özel koruma çözümleri.",
       "view": "Hizmeti inceleyin"
     },
     "catalog": {
-      "eyebrow": "Ürün kataloğu",
       "title": "İhtiyacınız olan her malzeme, tek katalogda.",
       "text": "Bağlantı elemanlarından yakalama uçlarına kadar ürünler; ölçü, malzeme ve ürün kodlarıyla.",
       "action": "Kataloğu inceleyin",
@@ -230,11 +221,6 @@
         "earthing": "Topraklama sistemleri ve eşpotansiyel kuşaklama",
         "protection": "Yıldırımdan korunma sistemleri"
       }
-    },
-    "closing": {
-      "title": "Yıldırım beklemez. Siz de beklemeyin.",
-      "text": "Yapınız için risk analizi, proje veya malzeme talebinizi iletin; birlikte değerlendirelim.",
-      "action": "İletişime geçin"
     }
   },
   "services": {
@@ -267,8 +253,7 @@
             "text": "Aşırı gerilim koruma cihazlarıyla (SPD) elektrik ve elektronik sistemlerin korunması."
           }
         ]
-      },
-      "closing": "Yapınız için uygun yıldırımdan korunma sistemini birlikte belirleyelim."
+      }
     },
     "risk": {
       "title": "IEC 62305 risk analizi",
@@ -311,8 +296,7 @@
       "outcome": {
         "title": "Analiz sonunda ne elde edilir?",
         "text": "Yapıya özel risk değerlendirmesi; kullanılan temel verileri ve varsayımları, risk sonuçlarını ve ihtiyaç duyulan koruma önlemlerine ilişkin teknik değerlendirmeyi ortaya koyar. Böylece yıldırımdan korunma sistemleri ve iç sistemler için planlanacak çözümlere dayanak sağlar."
-      },
-      "closing": "Çapa LPS, IEC 62305-2:2024 risk analizi yaklaşımıyla yapınıza özel değerlendirme ve yıldırımdan korunma çözümleri sunar."
+      }
     },
     "project": {
       "title": "Teknik projelendirme",
@@ -351,8 +335,7 @@
       "outcome": {
         "title": "Projelendirme kapsamı",
         "text": "Projelendirme kapsamında yakalama sistemi, iniş iletkenleri, topraklama ve eşpotansiyel bağlantılar birlikte değerlendirilir. Gerekli görülen durumlarda iç sistemlerin korunmasına yönelik SPD çözümleri de sistem yaklaşımına dahil edilir."
-      },
-      "closing": "Çapa LPS, fabrikanızın yapısına ve saha koşullarına uygun yıldırımdan korunma çözümünün belirlenmesi için teknik projelendirme desteği sunar."
+      }
     },
     "earthing": {
       "title": "Topraklama sistemleri",
@@ -387,8 +370,7 @@
             "text": "Topraklama uygulamalarında kullanılan galvaniz kaplı yassı iletken."
           }
         ]
-      },
-      "closing": "Topraklama malzemesi ihtiyacınızı iletin, projenize uygun ürünleri birlikte belirleyelim."
+      }
     },
     "spd": {
       "title": "Aşırı gerilim koruması (SPD)",
@@ -423,8 +405,7 @@
       "highlight": {
         "title": "Doğru seçim",
         "text": "Bu tipler her tesiste aynı şekilde veya mutlaka birlikte kullanılmaz. SPD seçimi; tesisin besleme ve topraklama düzeni, yıldırımdan korunma sistemi, korunacak cihazlar ve kullanılacak cihazların teknik özellikleri dikkate alınarak yapılmalıdır. IEC standartları da SPD’lerin seçimi, yerleşimi ve koordinasyonunu sistem yaklaşımının parçası olarak ele alır."
-      },
-      "closing": "Çapa LPS, tesisin ihtiyaçlarına uygun SPD çözümlerinin belirlenmesi ve tedariki için destek sunar. Doğru seçilmiş ve koordineli bir SPD sistemi, elektriksel koruma yaklaşımının önemli bir parçasıdır."
+      }
     },
     "field": {
       "title": "Saha uygulama ve kontrol",
@@ -455,8 +436,7 @@
             "text": "Uygulamanın projeye uygunluğu ve bağlantıların durumu kontrol edilir."
           }
         ]
-      },
-      "closing": "Sahanız için uygulama ve kontrol ihtiyacınızı bize iletin."
+      }
     },
     "measurement": {
       "title": "Topraklama ölçüm ve raporlama",
@@ -487,8 +467,7 @@
             "text": "Ölçüm sonuçları ve tespitler rapor hâline getirilir."
           }
         ]
-      },
-      "closing": "Topraklama ölçümü ve raporlama talebiniz için bize ulaşın."
+      }
     }
   },
   "servicePage": {
@@ -504,7 +483,6 @@
   "about": {
     "statement": "Çapa LPS; risk analizinden projeye, malzeme tedarikinden montaja ve kontrol raporlamasına kadar yıldırımdan korunma sürecinin her aşamasında çözüm sunar. Yapıların özelliklerine ve kullanım amaçlarına özel, TS EN 62305’e uygun risk analizleri ve yıldırımdan korunma projeleri hazırlar.",
     "scope": {
-      "eyebrow": "Kapsam",
       "title": "Sunduğumuz hizmetler.",
       "items": {
         "external": {

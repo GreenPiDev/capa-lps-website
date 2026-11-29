@@ -1,11 +1,12 @@
 .hero {
+  --hero-bottom: max(24px, env(safe-area-inset-bottom));
   position: relative;
   isolation: isolate;
   display: grid;
   grid-template-rows: auto minmax(120px, 1fr) auto;
   min-height: 100svh;
   padding: calc(var(--header-height) + env(safe-area-inset-top))
-    max(var(--gutter), env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom))
+    max(var(--gutter), env(safe-area-inset-right)) var(--hero-bottom)
     max(var(--gutter), env(safe-area-inset-left));
   overflow: hidden;
   background: var(--color-night);
@@ -20,7 +21,6 @@
 }
 
 .title {
-  max-width: 13ch;
   font-size: clamp(2.375rem, 1.1rem + 5.6vw, 6.25rem);
   font-weight: 500;
   line-height: 1.02;
@@ -38,7 +38,6 @@
 }
 
 .lead {
-  max-width: 34rem;
   margin-top: clamp(16px, 3vh, 32px);
   color: var(--color-mist);
   font-size: clamp(1rem, 0.9rem + 0.4vw, 1.2rem);
@@ -54,8 +53,12 @@
 
 /* Alt şerit */
 
-.facts {
+.base {
+  --origin: 50%;
   position: relative;
+}
+
+.facts {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
   margin: 0;
@@ -85,18 +88,12 @@
 /* Mobilde hero tek ekrana sığar: metinler sıkışır, kalan yüksekliği model doldurur. */
 @media (max-width: 899px) {
   .hero {
-    padding-bottom: max(12px, env(safe-area-inset-bottom));
+    --hero-bottom: max(12px, env(safe-area-inset-bottom));
   }
 
   .content {
     max-width: none;
     padding-block: clamp(4px, 2svh, 32px) 0;
-  }
-
-  .content > :first-child {
-    margin-bottom: clamp(8px, 1.4svh, 16px);
-    font-size: 11px;
-    letter-spacing: 0.14em;
   }
 
   .title {
@@ -175,7 +172,8 @@
     margin-inline: 0;
   }
 
-  .facts {
+  .base {
+    --origin: 75%;
     grid-column: 1 / -1;
   }
 
@@ -188,6 +186,10 @@
 @media (min-width: 900px) {
   .hero {
     grid-template-rows: 1fr auto;
+  }
+
+  .base {
+    --origin: 68%;
   }
 
   .content {

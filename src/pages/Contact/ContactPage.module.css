@@ -78,7 +78,6 @@
 }
 
 .topicsTitle {
-  max-width: 16ch;
   margin: 0;
   font-size: clamp(1.75rem, 1.2rem + 2.4vw, 3.5rem);
   font-weight: 500;
@@ -87,7 +86,6 @@
 }
 
 .topicsText {
-  max-width: 32rem;
   margin-top: 16px;
   color: var(--color-mist);
   line-height: 1.6;

@@ -1,10 +1,17 @@
 .intro {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   padding: var(--section-space) max(var(--gutter), env(safe-area-inset-right)) var(--section-space)
     max(var(--gutter), env(safe-area-inset-left));
   background: var(--color-night);
+}
+
+.rail {
+  top: 0;
+  bottom: 0;
+  left: var(--rail-x);
 }
 
 .text {

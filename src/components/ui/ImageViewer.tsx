@@ -2,6 +2,7 @@ import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { ResponsiveImage } from '../../content/images';
 import { useScrollLock } from '../../hooks/useSmoothScroll';
+import { Button } from './Button';
 import styles from './ImageViewer.module.css';
 import { Picture } from './Picture';
 
@@ -37,12 +38,12 @@ export function ImageViewer({ image, alt }: { image: ResponsiveImage; alt: strin
         data-lenis-prevent
       >
         <div className={styles.bar}>
-          <button type="button" className={styles.control} aria-pressed={isZoomed} onClick={() => setIsZoomed((zoom) => !zoom)}>
+          <Button variant="ghost" size="sm" aria-pressed={isZoomed} onClick={() => setIsZoomed((zoom) => !zoom)}>
             {t(isZoomed ? 'viewer.zoomOut' : 'viewer.zoomIn')}
-          </button>
-          <button type="button" className={styles.control} onClick={() => dialogRef.current?.close()}>
+          </Button>
+          <Button variant="ghost" size="sm" onClick={() => dialogRef.current?.close()}>
             {t('viewer.close')}
-          </button>
+          </Button>
         </div>
         <div className={styles.stage} data-zoomed={isZoomed} tabIndex={0}>
           {isOpen && <Picture image={image} alt={alt} sizes="200vw" loading="eager" />}

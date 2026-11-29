@@ -13,7 +13,7 @@ export function PrivacyPage() {
 
   return (
     <>
-      <PageHero eyebrow={t('privacy.eyebrow')} title={t('privacy.title')} lead={t('privacy.lead')} />
+      <PageHero title={t('privacy.title')} lead={t('privacy.lead')} />
       <div className={styles.content}>
         {SECTIONS.map((section) => (
           <section key={section}>

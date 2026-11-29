@@ -84,12 +84,10 @@
   },
   "pages": {
     "about": {
-      "eyebrow": "About",
       "title": "With you at every stage of protection.",
       "lead": "The IEC 62305 standards are the core principle of the way we work."
     },
     "services": {
-      "eyebrow": "Services",
       "title": "An integrated solution, from analysis to site.",
       "lead": "Lightning protection services tailored to the characteristics and use of your structure."
     },
@@ -98,12 +96,10 @@
       "lead": "The materials you need, from connectors to air-termination rods."
     },
     "blog": {
-      "eyebrow": "Blog",
       "title": "Articles on lightning protection.",
       "lead": "Industry insights and updates will be published on this page."
     },
     "contact": {
-      "eyebrow": "Contact",
       "title": "Let's protect your structure together.",
       "lead": "Reach us with your questions, quotation and site survey requests."
     }
@@ -140,20 +136,19 @@
     "action": "Contact us"
   },
   "notFound": {
-    "eyebrow": "404",
     "title": "This page has been earthed.",
     "lead": "The page you are looking for may have moved or never existed.",
     "action": "Back to home"
   },
   "footer": {
-    "tagline": "Lightning protection systems",
+    "ctaTitle": "Lightning won't wait. Neither should you.",
+    "ctaAction": "Get in touch",
     "pages": "Pages",
     "contact": "Contact",
     "copyright": "© {{year}} {{brand}}. All rights reserved."
   },
   "home": {
     "hero": {
-      "eyebrow": "Lightning protection systems",
       "title": "<accent>Complete protection</accent>, from risk analysis to reporting.",
       "lead": "We provide solutions at every stage of lightning protection: risk analysis, design, material supply, installation and inspection reporting.",
       "primary": "Contact us",
@@ -184,12 +179,10 @@
       }
     },
     "intro": {
-      "eyebrow": "Çapa LPS",
       "text": "The IEC 62305 standards are the core principle of the way we work. We prepare risk analyses and lightning protection designs specific to the characteristics and use of your structure, and manage the whole process from material supply to installation on site.",
       "action": "Get to know us"
     },
     "process": {
-      "eyebrow": "Process",
       "title": "Lightning protection in five steps.",
       "steps": {
         "risk": {
@@ -215,12 +208,10 @@
       }
     },
     "services": {
-      "eyebrow": "Services",
       "title": "Protection tailored to your structure.",
       "view": "View service"
     },
     "catalog": {
-      "eyebrow": "Product catalogue",
       "title": "Every material you need, in one catalogue.",
       "text": "Products from connectors to air-termination rods, with sizes, materials and product codes.",
       "action": "Browse the catalogue",
@@ -230,11 +221,6 @@
         "earthing": "Earthing systems and equipotential bonding",
         "protection": "Lightning protection systems"
       }
-    },
-    "closing": {
-      "title": "Lightning won't wait. Neither should you.",
-      "text": "Send us your risk analysis, design or material request and let's assess it together.",
-      "action": "Get in touch"
     }
   },
   "services": {
@@ -267,8 +253,7 @@
             "text": "Protecting electrical and electronic systems with surge protective devices (SPD)."
           }
         ]
-      },
-      "closing": "Let us determine the right lightning protection system for your structure together."
+      }
     },
     "risk": {
       "title": "IEC 62305 risk analysis",
@@ -311,8 +296,7 @@
       "outcome": {
         "title": "What do you get at the end?",
         "text": "The structure-specific risk assessment sets out the main data and assumptions used, the risk results and a technical assessment of the required protection measures. It provides the basis for the solutions planned for lightning protection and internal systems."
-      },
-      "closing": "With the IEC 62305-2:2024 risk analysis approach, Çapa LPS offers assessments and lightning protection solutions specific to your structure."
+      }
     },
     "project": {
       "title": "Technical design",
@@ -351,8 +335,7 @@
       "outcome": {
         "title": "Design scope",
         "text": "The air-termination system, down-conductors, earthing and equipotential bonding are assessed together. Where necessary, SPD solutions for protecting internal systems are included in the system approach."
-      },
-      "closing": "Çapa LPS provides technical design support to determine the lightning protection solution suited to your plant and site conditions."
+      }
     },
     "earthing": {
       "title": "Earthing systems",
@@ -387,8 +370,7 @@
             "text": "Zinc-coated flat conductor used in earthing applications."
           }
         ]
-      },
-      "closing": "Tell us what earthing materials you need and let us identify the right products for your project."
+      }
     },
     "spd": {
       "title": "Surge protection (SPD)",
@@ -423,8 +405,7 @@
       "highlight": {
         "title": "Choosing correctly",
         "text": "These types are not used in the same way, or necessarily together, in every facility. SPDs should be selected considering the supply and earthing arrangement of the facility, the lightning protection system, the equipment to be protected and the technical properties of the devices. IEC standards also treat the selection, installation and coordination of SPDs as part of a system approach."
-      },
-      "closing": "Çapa LPS supports the selection and supply of SPD solutions suited to your facility. A correctly selected and coordinated SPD system is an important part of electrical protection."
+      }
     },
     "field": {
       "title": "Installation and inspection",
@@ -455,8 +436,7 @@
             "text": "Conformity with the design and the condition of the connections are checked."
           }
         ]
-      },
-      "closing": "Tell us about the installation and inspection needs of your site."
+      }
     },
     "measurement": {
       "title": "Earthing measurement and reporting",
@@ -487,8 +467,7 @@
             "text": "Measurement results and findings are compiled into a report."
           }
         ]
-      },
-      "closing": "Contact us for earthing measurement and reporting."
+      }
     }
   },
   "servicePage": {
@@ -504,7 +483,6 @@
   "about": {
     "statement": "Çapa LPS provides solutions at every stage of lightning protection, from risk analysis and design to material supply, installation and inspection reporting. It prepares risk analyses and lightning protection designs compliant with TS EN 62305, specific to the characteristics and use of each structure.",
     "scope": {
-      "eyebrow": "Scope",
       "title": "What we offer.",
       "items": {
         "external": {

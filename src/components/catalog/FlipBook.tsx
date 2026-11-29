@@ -13,6 +13,7 @@ import { gsap, MEDIA, MOTION, ScrollTrigger, useGSAP } from '../../animations/gs
 import { onPageReveal } from '../../animations/pageGate';
 import type { Catalog } from '../../content/catalog';
 import { useMediaQuery } from '../../hooks/useMediaQuery';
+import { Button } from '../ui/Button';
 import styles from './FlipBook.module.css';
 import { PageImage } from './PageImage';
 import { PageZoom } from './PageZoom';
@@ -408,15 +409,15 @@ export function FlipBook({ catalog, heading, actions }: FlipBookProps) {
       </div>
 
       <div className={styles.controls} data-enter>
-        <button
-          type="button"
-          className={styles.arrow}
+        <Button
+          variant="ghost"
+          size="icon"
           onClick={() => step(-1)}
           disabled={previousStart(start, isSpread) === null}
           aria-label={t('catalog.previous')}
         >
           <span aria-hidden="true">←</span>
-        </button>
+        </Button>
 
         <div className={styles.position}>
           <input
@@ -431,15 +432,15 @@ export function FlipBook({ catalog, heading, actions }: FlipBookProps) {
           <p aria-live="polite">{t('catalog.position', { page: label, total: pageCount })}</p>
         </div>
 
-        <button
-          type="button"
-          className={styles.arrow}
+        <Button
+          variant="ghost"
+          size="icon"
           onClick={() => step(1)}
           disabled={nextStart(start, isSpread, pageCount) === null}
           aria-label={t('catalog.next')}
         >
           <span aria-hidden="true">→</span>
-        </button>
+        </Button>
 
         <div className={styles.zoom}>
           <PageZoom catalog={catalog} page={visible[0]} onPageChange={(target) => go(target, start, false)} />
@@ -450,14 +451,14 @@ export function FlipBook({ catalog, heading, actions }: FlipBookProps) {
         <ul className={styles.sections} aria-label={t('catalog.sectionsLabel')} data-enter>
           {sections.map((section) => (
             <li key={section.label}>
-              <button
-                type="button"
-                className={styles.section}
+              <Button
+                variant={activeSection?.label === section.label ? 'primary' : 'ghost'}
+                size="sm"
                 aria-current={activeSection?.label === section.label ? 'true' : undefined}
                 onClick={() => go(section.start, start)}
               >
                 {t(section.label)}
-              </button>
+              </Button>
             </li>
           ))}
         </ul>

@@ -1,0 +1,63 @@
+.earthing {
+  --earthing-turn: 24px;
+  position: relative;
+  height: 144px;
+  margin: 0 calc(-1 * max(var(--gutter), env(safe-area-inset-right))) 0
+    calc(-1 * max(var(--gutter), env(safe-area-inset-left)));
+}
+
+.trunk {
+  top: 0;
+  left: var(--rail-x);
+  height: var(--earthing-turn);
+}
+
+/* Toprak yüzeyi */
+.earthing::before {
+  content: '';
+  position: absolute;
+  top: 56px;
+  right: 8%;
+  left: 8%;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--color-mist) 55%, transparent) 25% 75%,
+    transparent
+  );
+}
+
+.across {
+  top: calc(var(--earthing-turn) - 1px);
+  left: var(--rail-x);
+  width: calc(50% - var(--rail-x) + 1px);
+}
+
+.drop {
+  top: var(--earthing-turn);
+  left: 50%;
+  height: calc(56px - var(--earthing-turn));
+}
+
+.soil {
+  position: absolute;
+  top: 56px;
+  left: 50%;
+  width: min(100%, 220px);
+  height: 83px;
+  overflow: visible;
+  translate: -50% 0;
+  fill: none;
+  stroke: var(--color-cyan);
+}
+
+.ring {
+  stroke-width: 1.5;
+}
+
+.rod {
+  fill: var(--color-cyan);
+  stroke: none;
+  filter: drop-shadow(0 0 6px var(--color-cyan));
+}

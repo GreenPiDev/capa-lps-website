@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
-import { Link, useLocation } from 'react-router';
+import { useLocation } from 'react-router';
 import { PageHero } from '../../components/layout/PageHero/PageHero';
-import button from '../../components/ui/Button.module.css';
+import { Button } from '../../components/ui/Button';
 import { type MainKey, ROUTES } from '../../content/navigation';
 import { getLocaleFromPathname } from '../../i18n/locale';
 import styles from './UnderConstructionPage.module.css';
@@ -17,16 +17,16 @@ export function UnderConstructionPage({ id }: UnderConstructionPageProps) {
 
   return (
     <>
-      <PageHero eyebrow={t(`pages.${id}.eyebrow`)} title={t(`pages.${id}.title`)} lead={t(`pages.${id}.lead`)} />
+      <PageHero title={t(`pages.${id}.title`)} lead={t(`pages.${id}.lead`)} />
       <section className={styles.section} aria-labelledby="under-construction-title">
         <div className={styles.notice}>
           <h2 id="under-construction-title" className={styles.title}>
             {t('underConstruction.title')}
           </h2>
           <p className={styles.text}>{t('underConstruction.text')}</p>
-          <Link className={button.primary} to={ROUTES.contact[locale]}>
+          <Button to={ROUTES.contact[locale]}>
             {t('underConstruction.action')}
-          </Link>
+          </Button>
         </div>
       </section>
     </>

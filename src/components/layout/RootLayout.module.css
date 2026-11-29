@@ -4,7 +4,7 @@
   left: 8px;
   z-index: var(--z-skip-link);
   padding: 12px 20px;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-button);
   background: var(--color-white);
   color: var(--color-night);
   font-weight: 600;

@@ -1,8 +1,8 @@
 import { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Link, useLocation } from 'react-router';
+import { useLocation } from 'react-router';
 import { AREA_IDS, type Level, LEVELS } from '../../../shared/risk';
-import button from '../../components/ui/Button.module.css';
+import { Button } from '../../components/ui/Button';
 import { ROUTES } from '../../content/navigation';
 import { getLocaleFromPathname } from '../../i18n/locale';
 import type { Outcome } from './AssessmentPage';
@@ -77,12 +77,12 @@ export function ResultView({ outcome, onRestart }: { outcome: Outcome; onRestart
       )}
 
       <div className={styles.actions}>
-        <button type="button" className={button.ghost} onClick={onRestart}>
+        <Button variant="ghost" onClick={onRestart}>
           {t('actions.restart')}
-        </button>
-        <Link className={`${button.primary} ${styles.submit}`} to={ROUTES.contact[locale]}>
+        </Button>
+        <Button className={styles.submit} to={ROUTES.contact[locale]}>
           {t('actions.contact')}
-        </Link>
+        </Button>
       </div>
     </div>
   );

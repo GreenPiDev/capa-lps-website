@@ -20,7 +20,6 @@ export function AssessmentPage() {
   return (
     <>
       <PageHero
-        eyebrow={t('eyebrow')}
         title={t('title')}
         lead={t('lead')}
         note={t('disclaimer')}

@@ -82,7 +82,6 @@
   content: '';
   width: 24px;
   height: 3px;
-  border-radius: var(--radius-pill);
   background: color-mix(in srgb, var(--color-mist) 35%, transparent);
   transition: background-color var(--duration-fast) var(--ease-out);
 }
@@ -91,30 +90,9 @@
   background: var(--color-cyan);
 }
 
-.play {
-  display: grid;
-  place-items: center;
-  width: 48px;
-  height: 48px;
+.controls .play {
   margin-left: 12px;
-  border: 1px solid color-mix(in srgb, var(--color-mist) 40%, transparent);
-  border-radius: 50%;
   background: color-mix(in srgb, var(--color-night) 70%, transparent);
-  transition:
-    border-color var(--duration-fast) var(--ease-out),
-    color var(--duration-fast) var(--ease-out);
-}
-
-.play:disabled {
-  opacity: 0.5;
-  cursor: default;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .play:not(:disabled):hover {
-    border-color: var(--color-cyan);
-    color: var(--color-cyan);
-  }
 }
 
 /* Masaüstünde model sağda, başlığın yanında büyük durur; tuval ekranın tepesinden başlar. */

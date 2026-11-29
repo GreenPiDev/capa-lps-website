@@ -8,7 +8,6 @@ import { Picture } from '../../components/ui/Picture';
 import { ROUTES } from '../../content/navigation';
 import { SERVICES } from '../../content/services';
 import { getLocaleFromPathname } from '../../i18n/locale';
-import { Closing } from '../../sections/Closing/Closing';
 import styles from './ServicesPage.module.css';
 
 export function ServicesPage() {
@@ -29,7 +28,6 @@ export function ServicesPage() {
   return (
     <div ref={rootRef}>
       <PageHero
-        eyebrow={t('pages.services.eyebrow')}
         title={t('pages.services.title')}
         lead={t('pages.services.lead')}
       />
@@ -62,8 +60,6 @@ export function ServicesPage() {
           </li>
         ))}
       </ol>
-
-      <Closing />
     </div>
   );
 }

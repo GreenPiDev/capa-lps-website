@@ -4,7 +4,6 @@ import { gsap, MEDIA, useGSAP } from '../../animations/gsap';
 import { parallaxImages, revealOnScroll, revealTitle } from '../../animations/reveal';
 import { PageHero } from '../../components/layout/PageHero/PageHero';
 import { Diagram, type DiagramKind } from '../../components/ui/Diagram';
-import eyebrow from '../../components/ui/Eyebrow.module.css';
 import { ImageViewer } from '../../components/ui/ImageViewer';
 import { Picture } from '../../components/ui/Picture';
 import type { ServiceId } from '../../content/navigation';
@@ -12,7 +11,6 @@ import { getServiceCopy } from '../../content/serviceCopy';
 import { getService } from '../../content/services';
 import type { Locale } from '../../i18n/locale';
 import { AssessmentCta } from '../../sections/AssessmentCta/AssessmentCta';
-import { Closing } from '../../sections/Closing/Closing';
 import { OtherServices } from '../../sections/OtherServices/OtherServices';
 import styles from './ServicePage.module.css';
 
@@ -61,7 +59,7 @@ export function ServicePage({ id }: { id: ServiceId }) {
 
   return (
     <div ref={rootRef}>
-      <PageHero eyebrow={t('nav.items.services')} title={copy.heroTitle} lead={copy.lead} />
+      <PageHero title={copy.heroTitle} lead={copy.lead} />
 
       {banner && (
         <div className={styles.banner}>
@@ -120,10 +118,7 @@ export function ServicePage({ id }: { id: ServiceId }) {
       )}
 
       {full && (
-        <section className={styles.visual} aria-labelledby="service-visual">
-          <p id="service-visual" className={eyebrow.eyebrow}>
-            {t('servicePage.visual')}
-          </p>
+        <section className={styles.visual} aria-label={t('servicePage.visual')}>
           <div data-reveal>
             <ImageViewer image={full} alt={copy.imageAlt} />
           </div>
@@ -131,7 +126,6 @@ export function ServicePage({ id }: { id: ServiceId }) {
       )}
 
       <OtherServices current={id} />
-      <Closing text={copy.closing} />
     </div>
   );
 }

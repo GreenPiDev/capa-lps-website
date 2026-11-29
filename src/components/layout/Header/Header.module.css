@@ -187,7 +187,7 @@
   align-items: center;
   min-height: 44px;
   padding-inline: 14px;
-  border-radius: 12px;
+  border-radius: var(--radius-button);
   color: var(--color-white);
   font-size: 15px;
   font-weight: 500;
@@ -212,10 +212,6 @@
 
 .toggle {
   position: relative;
-  width: 48px;
-  height: 48px;
-  border: 1px solid color-mix(in srgb, var(--color-mist) 28%, transparent);
-  border-radius: 50%;
 }
 
 .toggle span {
@@ -282,7 +278,7 @@
     display: block;
   }
 
-  .toggle {
+  .actions .toggle {
     display: none;
   }
 

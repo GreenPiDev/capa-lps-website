@@ -50,15 +50,6 @@
   gap: 8px;
 }
 
-.control {
-  min-width: 44px;
-  min-height: 44px;
-  padding-inline: 20px;
-  border: 1px solid color-mix(in srgb, var(--color-mist) 40%, transparent);
-  border-radius: var(--radius-pill);
-  font-weight: 600;
-}
-
 .stage {
   display: grid;
   flex: 1;
@@ -84,11 +75,6 @@
   .preview:hover img {
     scale: 1.02;
   }
-
-  .control:hover {
-    border-color: var(--color-cyan);
-    color: var(--color-cyan);
-  }
 }
 
 @media (min-width: 760px) {
@@ -97,7 +83,7 @@
     right: 20px;
     bottom: 20px;
     padding-inline: 24px;
-    border-radius: var(--radius-pill);
+    border-radius: var(--radius-button);
   }
 
   .stage[data-zoomed='true'] img {

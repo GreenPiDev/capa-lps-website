@@ -18,7 +18,6 @@ export interface ServiceCopy {
   list: { title: string; items: TextBlock[] };
   highlight?: TextBlock;
   outcome?: TextBlock;
-  closing: string;
 }
 
 // Hizmet sayfaları paragraf ve madde listesi içerdiği için metinler tip güvenli biçimde doğrudan dil dosyasından okunur.

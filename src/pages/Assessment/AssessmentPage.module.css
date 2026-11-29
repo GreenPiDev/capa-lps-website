@@ -55,7 +55,7 @@
   width: 28px;
   height: 28px;
   border: 1px solid currentcolor;
-  border-radius: 50%;
+  border-radius: var(--radius-button);
   font-weight: 600;
 }
 
@@ -265,11 +265,6 @@
   margin-top: 32px;
   padding-top: 24px;
   border-top: 1px solid color-mix(in srgb, var(--color-mist) 18%, transparent);
-}
-
-.actions button:disabled {
-  opacity: 0.6;
-  cursor: default;
 }
 
 /* Geri düğmesi olmasa da ana düğme sağda kalır. */

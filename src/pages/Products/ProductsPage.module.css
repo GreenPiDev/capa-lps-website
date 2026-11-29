@@ -13,23 +13,11 @@
 }
 
 /* Açık katalogdan kapaklara dönüş. */
-.back {
+.catalog .back {
   position: relative;
   z-index: 3;
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 44px;
   margin-bottom: 8px;
-  padding: 8px 20px;
-  border: 1px solid color-mix(in srgb, var(--color-mist) 40%, transparent);
-  border-radius: var(--radius-pill);
   background: var(--color-night);
-  font-size: 14px;
-  font-weight: 600;
-  transition:
-    border-color var(--duration-fast) var(--ease-out),
-    color var(--duration-fast) var(--ease-out);
 }
 
 .pending {
@@ -37,7 +25,6 @@
   flex-direction: column;
   align-items: center;
   gap: 16px;
-  max-width: 48rem;
   margin-inline: auto;
   padding-block: clamp(48px, 12vh, 144px);
   text-align: center;
@@ -75,7 +62,6 @@
 }
 
 /* Dar ekranda kitabın ilk ekrana sığması için yalnızca başlık ve indirme düğmeleri görünür. */
-p.eyebrow,
 .lead {
   display: none;
 }
@@ -141,7 +127,6 @@ p.eyebrow,
 
   .lead {
     display: block;
-    max-width: 36rem;
     margin-top: 12px;
     color: var(--color-mist);
     line-height: 1.5;
@@ -163,12 +148,6 @@ p.eyebrow,
 @media (min-width: 900px) {
   .catalog {
     --catalog-offset: 80px;
-  }
-
-  p.eyebrow {
-    display: flex;
-    margin-bottom: clamp(12px, 2.4vh, 28px);
-    font-size: clamp(12px, 3.6cqi, 16px);
   }
 
   .title {
@@ -217,13 +196,6 @@ p.eyebrow,
   --catalog-offset: 162px;
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .back:hover {
-    border-color: var(--color-cyan);
-    color: var(--color-cyan);
-  }
-}
-
 @media (min-width: 600px) {
   .catalog[data-document='true'] {
     --catalog-offset: 116px;
@@ -238,11 +210,5 @@ p.eyebrow,
 
   .catalog[data-document='true'] {
     --catalog-offset: 132px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .back {
-    transition: none;
   }
 }

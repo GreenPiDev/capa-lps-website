@@ -2,7 +2,17 @@ import { useRef } from 'react';
 import { gsap, MEDIA, SplitText, useGSAP } from '../../animations/gsap';
 
 /** Kaydırdıkça kelime kelime aydınlanan paragraf. */
-export function ScrubText({ text, className }: { text: string; className: string }) {
+export function ScrubText({
+  text,
+  className,
+  start = 'top 85%',
+  end = 'bottom 60%',
+}: {
+  text: string;
+  className: string;
+  start?: string;
+  end?: string;
+}) {
   const ref = useRef<HTMLParagraphElement>(null);
 
   useGSAP(() => {
@@ -19,7 +29,7 @@ export function ScrubText({ text, className }: { text: string; className: string
               opacity: 1,
               ease: 'none',
               stagger: 0.1,
-              scrollTrigger: { trigger: ref.current, start: 'top 85%', end: 'bottom 60%', scrub: true },
+              scrollTrigger: { trigger: ref.current, start, end, scrub: true },
             },
           ),
       });

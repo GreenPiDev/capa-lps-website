@@ -1,6 +1,5 @@
 import { AssessmentCta } from '../../sections/AssessmentCta/AssessmentCta';
 import { Catalog } from '../../sections/Catalog/Catalog';
-import { Closing } from '../../sections/Closing/Closing';
 import { Hero } from '../../sections/Hero/Hero';
 import { Intro } from '../../sections/Intro/Intro';
 import { Process } from '../../sections/Process/Process';
@@ -12,11 +11,10 @@ export function HomePage() {
     <>
       <Hero />
       <Intro />
-      <Process />
+      <Process linked />
       <Services />
-      <AssessmentCta />
+      <AssessmentCta linked />
       <Catalog />
-      <Closing />
     </>
   );
 }

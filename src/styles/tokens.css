@@ -11,6 +11,11 @@
 
   --gutter: clamp(20px, 4.5vw, 72px);
 
+  /* Ana sayfa boyunca inen iletkenin sol kenara uzaklığı: iç boşluğun ortası, güvenli alan gözetilir. */
+  --rail-x: calc(max(var(--gutter), env(safe-area-inset-left)) - var(--gutter) / 2);
+  /* Aynı hizanın sağ kenardaki karşılığı. */
+  --rail-end: calc(max(var(--gutter), env(safe-area-inset-right)) - var(--gutter) / 2);
+
   /* Ortalanmış tek sütunlu sayfaların içerik genişliği. */
   --content-width: 60rem;
 
@@ -18,6 +23,8 @@
   --section-space: clamp(56px, 9vw, 144px);
 
   --radius-card: 20px;
+  /* Butonlar köşelidir; hap veya daire şekli kullanılmaz. */
+  --radius-button: 4px;
   --radius-pill: 999px;
 
   --z-header: 30;

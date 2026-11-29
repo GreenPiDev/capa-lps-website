@@ -1,0 +1,54 @@
+/* Konumlar alt şeride (`.base`) göredir; `--origin` modelin yatay merkezidir. */
+.across {
+  top: -1px;
+  right: calc(100% - var(--origin));
+  left: calc(var(--gutter) / -2);
+}
+
+.down {
+  top: 0;
+  bottom: calc(-1 * var(--hero-bottom));
+  left: calc(var(--gutter) / -2);
+}
+
+.origin {
+  position: absolute;
+  top: -6px;
+  left: var(--origin);
+  z-index: 2;
+  width: 12px;
+  height: 12px;
+  margin-left: -6px;
+  border: 2px solid var(--color-cyan);
+  border-radius: 50%;
+  background: var(--color-night);
+  pointer-events: none;
+}
+
+/* Modelden bağlantı noktasına inen kısa iletken */
+.origin::before {
+  content: '';
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  width: 2px;
+  height: 40px;
+  margin-left: -1px;
+  background: linear-gradient(transparent, var(--color-cyan));
+}
+
+/* Yıldırım toprağa vardığı anda bağlantı noktası parlar. Gecikme, sahnedeki ana darbeyle eşleşir. */
+@media (prefers-reduced-motion: no-preference) {
+  :global(section):has([data-stage='strike']) .origin {
+    animation: surge 1.4s var(--ease-out) 0.7s;
+  }
+}
+
+@keyframes surge {
+  15% {
+    background: var(--color-white);
+    box-shadow:
+      0 0 16px 4px var(--color-cyan),
+      0 0 48px 12px color-mix(in srgb, var(--color-cyan) 50%, transparent);
+  }
+}

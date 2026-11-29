@@ -14,7 +14,7 @@ import {
   PROVINCES,
   type QuestionId,
 } from '../../../shared/risk';
-import button from '../../components/ui/Button.module.css';
+import { Button } from '../../components/ui/Button';
 import { CONTACT } from '../../content/contact';
 import { ROUTES } from '../../content/navigation';
 import { SITE } from '../../content/site';
@@ -272,13 +272,13 @@ export function RiskForm({ onComplete }: { onComplete: (outcome: Outcome) => voi
 
       <div className={styles.actions}>
         {stepIndex > 0 && (
-          <button type="button" className={button.ghost} disabled={isSending} onClick={() => goTo(stepIndex - 1)}>
+          <Button variant="ghost" disabled={isSending} onClick={() => goTo(stepIndex - 1)}>
             {t('actions.back')}
-          </button>
+          </Button>
         )}
-        <button type="submit" className={`${button.primary} ${styles.submit}`} disabled={isSending}>
+        <Button type="submit" className={styles.submit} disabled={isSending}>
           {t(isSending ? 'actions.sending' : isLast ? 'actions.submit' : 'actions.next')}
-        </button>
+        </Button>
       </div>
     </form>
   );

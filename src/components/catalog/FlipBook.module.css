@@ -43,25 +43,6 @@
   list-style: none;
 }
 
-.section {
-  min-height: 44px;
-  padding: 8px 20px;
-  border: 1px solid color-mix(in srgb, var(--color-mist) 32%, transparent);
-  border-radius: var(--radius-pill);
-  color: var(--color-mist);
-  font-size: 14px;
-  font-weight: 500;
-  transition:
-    background-color var(--duration-fast) var(--ease-out),
-    color var(--duration-fast) var(--ease-out);
-}
-
-.section[aria-current='true'] {
-  border-color: transparent;
-  background: var(--color-cyan);
-  color: var(--color-night);
-}
-
 /*
  * Eylemler karşı tarafa geçerken kitabın ve kontrollerin altından kayar. Kapalı kitapta eylemlerin
  * tıklanabilmesi için boş alan dokunuşu geçirir; yalnızca görünen sayfalar dokunuş alır.
@@ -198,20 +179,6 @@
   width: min(100%, 760px);
 }
 
-.arrow {
-  flex: none;
-  width: 52px;
-  height: 52px;
-  border: 1px solid color-mix(in srgb, var(--color-mist) 40%, transparent);
-  border-radius: 50%;
-  font-size: 20px;
-}
-
-.arrow:disabled {
-  opacity: 0.35;
-  cursor: default;
-}
-
 .position {
   display: flex;
   flex: 1;
@@ -245,14 +212,6 @@
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .arrow:not(:disabled):hover,
-  .section:not([aria-current='true']):hover {
-    border-color: var(--color-cyan);
-    color: var(--color-cyan);
-  }
 }
 
 /* Yatay telefon: yükseklik az olduğu için başlık ve kitap yan yana durur. */
@@ -372,11 +331,5 @@
 
   .viewer[data-open] .panel {
     padding-inline-end: clamp(24px, 2.5vw, 48px);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .section {
-    transition: none;
   }
 }

@@ -1,13 +1,14 @@
 import { useRef } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
-import { Link, useLocation } from 'react-router';
+import { useLocation } from 'react-router';
+import { addCurrent } from '../../animations/current';
 import { gsap, MEDIA, SplitText, useGSAP } from '../../animations/gsap';
 import { isPageCovered, onPageReveal } from '../../animations/pageGate';
-import button from '../../components/ui/Button.module.css';
-import eyebrow from '../../components/ui/Eyebrow.module.css';
+import { Button } from '../../components/ui/Button';
 import { ROUTES } from '../../content/navigation';
 import { getLocaleFromPathname } from '../../i18n/locale';
 import styles from './Hero.module.css';
+import { HeroCurrent } from './HeroCurrent';
 import { HeroScene } from './HeroScene';
 
 const FACTS = ['standard', 'scope', 'spd'] as const;
@@ -61,6 +62,13 @@ export function Hero() {
         gsap.to(q('[data-anim="media"]'), { yPercent: 22, ease: 'none', scrollTrigger: { ...scrub } });
         gsap.to(q('[data-anim="content"]'), { y: -80, autoAlpha: 0.2, ease: 'none', scrollTrigger: { ...scrub } });
 
+        // İletken: kaydırma başlayınca akım modelin altından sola, oradan aşağı iner.
+        const current = gsap.timeline({
+          scrollTrigger: { trigger: rootRef.current, start: 'top top', end: 'bottom 70%', scrub: true },
+        });
+        const [across, down] = q('[data-axis]');
+        cancels.push(addCurrent(current, across, { duration: 3 }), addCurrent(current, down));
+
         const cleanup = () => cancels.forEach((cancel) => cancel());
         if (!finePointer) return cleanup;
 
@@ -86,9 +94,6 @@ export function Hero() {
   return (
     <section ref={rootRef} className={styles.hero} aria-labelledby="hero-title">
       <div className={styles.content} data-anim="content">
-        <p className={eyebrow.eyebrow} data-anim="fade">
-          {t('home.hero.eyebrow')}
-        </p>
         <h1 ref={titleRef} id="hero-title" className={styles.title}>
           <Trans i18nKey="home.hero.title" components={{ accent: <span className={styles.accent} /> }} />
         </h1>
@@ -97,25 +102,28 @@ export function Hero() {
         </p>
 
         <div className={styles.actions} data-anim="fade">
-          <Link className={button.primary} to={ROUTES.contact[locale]}>
+          <Button to={ROUTES.contact[locale]}>
             {t('home.hero.primary')}
-          </Link>
-          <Link className={button.ghost} to={ROUTES.services[locale]}>
+          </Button>
+          <Button variant="ghost" to={ROUTES.services[locale]}>
             {t('home.hero.secondary')}
-          </Link>
+          </Button>
         </div>
       </div>
 
       <HeroScene />
 
-      <ul className={styles.facts}>
-        {FACTS.map((fact) => (
-          <li key={fact} data-anim="fade">
-            <strong>{t(`home.hero.facts.${fact}.value`)}</strong>
-            <span>{t(`home.hero.facts.${fact}.label`)}</span>
-          </li>
-        ))}
-      </ul>
+      <div className={styles.base}>
+        <ul className={styles.facts}>
+          {FACTS.map((fact) => (
+            <li key={fact} data-anim="fade">
+              <strong>{t(`home.hero.facts.${fact}.value`)}</strong>
+              <span>{t(`home.hero.facts.${fact}.label`)}</span>
+            </li>
+          ))}
+        </ul>
+        <HeroCurrent />
+      </div>
     </section>
   );
 }

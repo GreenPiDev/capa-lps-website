@@ -1,4 +1,8 @@
 .catalog {
+  /* Yelpazeye ayrılan kolun yüksekliği ve ucunun yatay konumu */
+  --branch-y: calc(var(--section-space) / 2);
+  --origin: 50%;
+  position: relative;
   display: grid;
   gap: clamp(48px, 6vw, 96px);
   align-items: center;
@@ -8,6 +12,76 @@
   background: var(--color-night);
 }
 
+.trunk {
+  top: 0;
+  bottom: 0;
+  left: var(--rail-x);
+}
+
+.branch {
+  bottom: calc(var(--branch-y) - 1px);
+  left: var(--rail-x);
+  width: calc(var(--origin) - var(--rail-x));
+}
+
+/* Bağlantı klemensi: iki vidalı küçük gövde */
+.clamp,
+.end {
+  position: absolute;
+  z-index: 2;
+  border: 2px solid var(--color-cyan);
+  background: var(--color-cyan);
+  box-shadow: 0 0 14px var(--color-cyan);
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out);
+}
+
+.clamp {
+  bottom: calc(var(--branch-y) - 14px);
+  left: calc(var(--rail-x) - 8px);
+  width: 16px;
+  height: 28px;
+  border-radius: 4px;
+}
+
+.clamp::before,
+.clamp::after {
+  content: '';
+  position: absolute;
+  left: 3px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-night);
+}
+
+.clamp::before {
+  top: 3px;
+}
+
+.clamp::after {
+  bottom: 3px;
+}
+
+.end {
+  bottom: calc(var(--branch-y) - 6px);
+  left: calc(var(--origin) - 6px);
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.catalog[data-live] .clamp:not([data-lit]),
+.catalog[data-live] .end:not([data-lit]) {
+  background-color: var(--color-mist);
+  box-shadow: none;
+}
+
+.catalog[data-live] .end:not([data-lit]) {
+  background-color: var(--color-night);
+}
+
 .text {
   display: flex;
   flex-direction: column;
@@ -15,7 +89,6 @@
 }
 
 .title {
-  max-width: 14ch;
   margin: 0;
   font-size: clamp(2rem, 1.2rem + 3vw, 4.25rem);
   font-weight: 500;
@@ -25,7 +98,6 @@
 }
 
 .lead {
-  max-width: 32rem;
   margin-top: 20px;
   color: var(--color-mist);
   line-height: 1.65;
@@ -66,6 +138,7 @@
 
 @media (min-width: 900px) {
   .catalog {
+    --origin: 72%;
     grid-template-columns: 1fr 1.2fr;
   }
 }

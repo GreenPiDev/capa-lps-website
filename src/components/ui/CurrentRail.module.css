@@ -1,0 +1,82 @@
+.rail {
+  position: absolute;
+  z-index: 1;
+  display: block;
+  background: var(--current-track, color-mix(in srgb, var(--color-mist) 16%, transparent));
+  pointer-events: none;
+}
+
+.rail[data-axis='down'] {
+  width: 2px;
+  margin-left: -1px;
+}
+
+.rail[data-axis='right'],
+.rail[data-axis='left'] {
+  height: 2px;
+}
+
+.fill,
+.runner {
+  position: absolute;
+  inset: 0;
+}
+
+.fill {
+  background: var(--current, var(--color-cyan));
+  box-shadow: 0 0 14px var(--current, var(--color-cyan));
+}
+
+.rail[data-axis='down'] .fill {
+  transform-origin: top;
+}
+
+.rail[data-axis='right'] .fill {
+  transform-origin: left;
+}
+
+.rail[data-axis='left'] .fill {
+  transform-origin: right;
+}
+
+/* Akımın ucu: yalnızca o parça çizilirken görünür. */
+.head {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--current-core, var(--color-white));
+  box-shadow:
+    0 0 10px 2px var(--current, var(--color-cyan)),
+    0 0 28px 6px color-mix(in srgb, var(--current, var(--color-cyan)) 45%, transparent);
+  opacity: 0;
+  transition: opacity var(--duration-fast) linear;
+}
+
+.rail[data-active] .head {
+  opacity: 1;
+}
+
+.rail[data-axis='down'] .head {
+  bottom: -4px;
+  left: -3px;
+}
+
+.rail[data-axis='right'] .head {
+  top: -3px;
+  right: -4px;
+}
+
+/*
+  Sola ilerleyen parçada uç taşıyıcı hattın solunda durur ve içeri doğru kaydırılır.
+  Sağdan kaydırılsaydı sayfada yatay taşma oluşurdu.
+*/
+.rail[data-axis='left'] .runner {
+  right: 100%;
+  left: -100%;
+}
+
+.rail[data-axis='left'] .head {
+  top: -3px;
+  right: -4px;
+}

@@ -1,18 +1,16 @@
 import { useLayoutEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Link, useSearchParams } from 'react-router';
+import { useSearchParams } from 'react-router';
 import { ScrollTrigger } from '../../animations/gsap';
 import { CatalogShelf } from '../../components/catalog/CatalogShelf';
 import { FlipBook } from '../../components/catalog/FlipBook';
-import button from '../../components/ui/Button.module.css';
-import eyebrow from '../../components/ui/Eyebrow.module.css';
+import { Button } from '../../components/ui/Button';
 import { getBrandLogo } from '../../content/brandLogos';
-import { BRAND_NAMES, getCatalog } from '../../content/catalog';
+import { getCatalog } from '../../content/catalog';
 import { CITEL_SHELF } from '../../content/citel';
 import { type ProductKey, ROUTES } from '../../content/navigation';
 import { useSmoothScroll } from '../../hooks/useSmoothScroll';
 import type { Locale } from '../../i18n/locale';
-import { Closing } from '../../sections/Closing/Closing';
 import styles from './ProductsPage.module.css';
 import { ProductTabs } from './ProductTabs';
 
@@ -55,8 +53,6 @@ export function ProductsPage({ tab }: { tab: ProductKey }) {
 
   const heading = (
     <>
-      {/* Üst etiket yalnızca açık katalogda, markayı belirtmek için görünür. */}
-      {selected && <p className={`${eyebrow.eyebrow} ${styles.eyebrow}`}>{BRAND_NAMES[tab]}</p>}
       <h1 className={selected ? `${styles.title} ${styles.documentTitle}` : styles.title}>{title}</h1>
       {/* Seçili katalogda başlık yeterlidir, marka açıklaması gösterilmez. */}
       {!selected && <p className={styles.lead}>{brandLead}</p>}
@@ -67,7 +63,7 @@ export function ProductsPage({ tab }: { tab: ProductKey }) {
     <ul className={styles.downloads}>
       {catalog?.downloads.map((pdf, index) => (
         <li key={pdf.language}>
-          <a className={index === 0 ? button.primary : button.ghost} href={pdf.href} download={pdf.fileName}>
+          <Button variant={index === 0 ? 'primary' : 'ghost'} href={pdf.href} download={pdf.fileName}>
             <svg className={styles.icon} viewBox="0 0 24 24" aria-hidden="true">
               <path d="M12 4v11m0 0-5-5m5 5 5-5M5 20h14" />
             </svg>
@@ -75,7 +71,7 @@ export function ProductsPage({ tab }: { tab: ProductKey }) {
               {t(`catalog.download.${pdf.language}`)}
               <small className={styles.size}>{t('catalog.fileInfo', { size: pdf.megabytes })}</small>
             </span>
-          </a>
+          </Button>
         </li>
       ))}
     </ul>
@@ -88,10 +84,10 @@ export function ProductsPage({ tab }: { tab: ProductKey }) {
         {logo && <img key={`logo-${tab}`} className={styles.watermark} src={logo} alt="" aria-hidden="true" />}
         <ProductTabs active={tab} locale={locale} />
         {selected && (
-          <Link ref={backRef} className={styles.back} to={ROUTES[tab][locale]}>
+          <Button ref={backRef} variant="ghost" size="sm" className={styles.back} to={ROUTES[tab][locale]}>
             <span aria-hidden="true">←</span>
             {t('catalog.shelf.back')}
-          </Link>
+          </Button>
         )}
         {shelf && !selected ? (
           <CatalogShelf items={shelf} heading={heading} />
@@ -103,14 +99,12 @@ export function ProductsPage({ tab }: { tab: ProductKey }) {
             {heading}
             <p className={styles.status}>{t('catalog.brand.pendingTitle')}</p>
             <p className={styles.note}>{t('catalog.brand.pendingText')}</p>
-            <Link className={button.primary} to={ROUTES.contact[locale]}>
+            <Button to={ROUTES.contact[locale]}>
               {t('catalog.brand.contact')}
-            </Link>
+            </Button>
           </div>
         )}
       </section>
-
-      <Closing />
     </>
   );
 }

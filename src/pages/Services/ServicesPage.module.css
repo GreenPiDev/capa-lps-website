@@ -56,7 +56,6 @@
 }
 
 .text {
-  max-width: 32rem;
   color: var(--color-mist);
   line-height: 1.65;
 }

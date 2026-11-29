@@ -1,6 +1,5 @@
 import { useTranslation } from 'react-i18next';
 import { Link, useLocation } from 'react-router';
-import eyebrow from '../../components/ui/Eyebrow.module.css';
 import { ROUTES, type ServiceId } from '../../content/navigation';
 import { SERVICES } from '../../content/services';
 import { getLocaleFromPathname } from '../../i18n/locale';
@@ -11,10 +10,7 @@ export function OtherServices({ current }: { current: ServiceId }) {
   const locale = getLocaleFromPathname(useLocation().pathname);
 
   return (
-    <nav className={styles.section} aria-labelledby="other-services-title">
-      <h2 id="other-services-title" className={eyebrow.onLight}>
-        {t('servicePage.others')}
-      </h2>
+    <nav className={styles.section} aria-label={t('servicePage.others')}>
       <ul className={styles.list}>
         {SERVICES.filter(({ id }) => id !== current).map(({ id }) => (
           <li key={id}>

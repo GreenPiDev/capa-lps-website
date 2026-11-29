@@ -7,6 +7,7 @@ import { useHeaderScroll } from '../../../hooks/useHeaderScroll';
 import { useMediaQuery } from '../../../hooks/useMediaQuery';
 import { useScrollLock } from '../../../hooks/useSmoothScroll';
 import { getLocaleFromPathname } from '../../../i18n/locale';
+import { Button } from '../../ui/Button';
 import styles from './Header.module.css';
 import { LanguageSwitch } from './LanguageSwitch';
 import { MobileMenu } from './MobileMenu';
@@ -103,9 +104,10 @@ export function Header() {
 
         <div className={styles.actions}>
           <LanguageSwitch />
-          <button
+          <Button
             ref={toggleRef}
-            type="button"
+            variant="ghost"
+            size="icon"
             className={styles.toggle}
             aria-expanded={isMenuOpen}
             aria-controls={MOBILE_MENU_ID}
@@ -114,7 +116,7 @@ export function Header() {
           >
             <span />
             <span />
-          </button>
+          </Button>
         </div>
       </header>
 

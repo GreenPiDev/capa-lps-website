@@ -1,9 +1,10 @@
 import { useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useLocation } from 'react-router';
+import { addCurrent, PROCESS_HORIZONTAL, scrubCurrent } from '../../animations/current';
 import { gsap, MEDIA, useGSAP } from '../../animations/gsap';
 import { parallaxImages, revealOnScroll, revealTitle } from '../../animations/reveal';
-import eyebrow from '../../components/ui/Eyebrow.module.css';
+import { CurrentRail } from '../../components/ui/CurrentRail';
 import { Picture } from '../../components/ui/Picture';
 import { ROUTES } from '../../content/navigation';
 import { FEATURED_SERVICES, OTHER_SERVICES } from '../../content/services';
@@ -34,6 +35,31 @@ export function Services() {
         };
       });
 
+      // İletken: yatay süreçten gelen akım sol kenara döner ve aşağı iner.
+      mm.add({ across: `${PROCESS_HORIZONTAL} and ${MEDIA.motion}`, motion: MEDIA.motion }, (context) => {
+        const { across, motion } = context.conditions as Record<'across' | 'motion', boolean>;
+        if (!motion) return;
+
+        const root = rootRef.current!;
+        const q = gsap.utils.selector(root);
+        const [stub] = q('[data-current="stub"]');
+        const [turn] = q('[data-current="turn"]');
+        const [trunk] = q('[data-current="trunk"]');
+
+        // Yatay süreçten gelen akım biraz daha iner, sola döner ve oradan devam eder.
+        const turnEnd = () => `top+=${turn.offsetTop} 45%`;
+        const cancels = [scrubCurrent(trunk, { trigger: root, start: across ? turnEnd : 'top 70%' })];
+
+        if (across) {
+          const corner = gsap.timeline({
+            scrollTrigger: { trigger: root, start: 'top 70%', end: turnEnd, scrub: true },
+          });
+          cancels.push(addCurrent(corner, stub, { duration: 0.2 }), addCurrent(corner, turn));
+        }
+
+        return () => cancels.forEach((cancel) => cancel());
+      });
+
       // Alttaki kart, üstüne gelen kart yaklaştıkça geri çekilir.
       mm.add(`${STACK} and ${MEDIA.motion}`, () => {
         const items = gsap.utils.toArray<HTMLElement>('[data-stack]');
@@ -51,8 +77,11 @@ export function Services() {
 
   return (
     <section ref={rootRef} className={styles.services} aria-labelledby="services-title">
+      <CurrentRail axis="down" className={styles.stub} name="stub" />
+      <CurrentRail axis="left" className={styles.turn} name="turn" />
+      <CurrentRail axis="down" className={styles.trunk} name="trunk" />
+
       <header className={styles.head}>
-        <p className={eyebrow.onLight}>{t('home.services.eyebrow')}</p>
         <h2 ref={titleRef} id="services-title" className={styles.title}>
           {t('home.services.title')}
         </h2>

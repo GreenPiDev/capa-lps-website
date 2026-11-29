@@ -5,6 +5,11 @@
 }
 
 html {
+  /*
+    Kaydırma kilitliyken de scrollbar'ın yeri ayrılır. Aksi hâlde yükleme ekranı sırasında ölçülen
+    sabitlenmiş bölümler scrollbar kadar geniş kalır ve sayfa yatay taşar.
+  */
+  scrollbar-gutter: stable;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
 }

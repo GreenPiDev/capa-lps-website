@@ -1,5 +1,4 @@
 {
-  "eyebrow": "Preliminary risk assessment",
   "title": "Lightning Risk Preliminary Assessment",
   "lead": "Describe your structure in a few questions, see your priority level right away and receive the report by email.",
   "disclaimer": "This preliminary assessment does not replace a formal risk analysis under IEC 62305-2:2024. Contact us for a detailed analysis.",
@@ -242,7 +241,6 @@
     }
   },
   "cta": {
-    "eyebrow": "Preliminary risk assessment",
     "title": "How prepared is your structure?",
     "text": "Answer a few questions and see your priority level right away.",
     "action": "Start the assessment"
@@ -264,7 +262,6 @@
     "ignoreLine": "This email was sent because your address was entered in a form on the {{brand}} website. If the request was not yours, please ignore it."
   },
   "privacy": {
-    "eyebrow": "Personal data",
     "title": "Privacy Notice",
     "lead": "How the personal data you share in the risk assessment form is processed.",
     "sections": {

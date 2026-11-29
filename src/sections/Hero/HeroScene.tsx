@@ -5,6 +5,7 @@ import { onPageReveal } from '../../animations/pageGate';
 import { Picture } from '../../components/ui/Picture';
 import { IMAGES } from '../../content/images';
 import { useMediaQuery } from '../../hooks/useMediaQuery';
+import { Button } from '../../components/ui/Button';
 import styles from './HeroScene.module.css';
 
 // three.js ve modeller ayrı parça olarak, sayfa açıldıktan sonra yüklenir.
@@ -136,7 +137,7 @@ export function HeroScene() {
   }
 
   return (
-    <div ref={rootRef} className={styles.scene}>
+    <div ref={rootRef} className={styles.scene} data-stage={stage}>
       <SceneBoundary fallback={fallback}>
         <div className={styles.media} data-anim="media">
           <div className={styles.depth} data-depth>
@@ -177,11 +178,11 @@ export function HeroScene() {
               onClick={() => show(index)}
             />
           ))}
-          <button type="button" className={styles.play} aria-label={t('home.hero.scene.play')} disabled={!isReady} onClick={strike}>
+          <Button variant="ghost" size="icon" className={styles.play} aria-label={t('home.hero.scene.play')} disabled={!isReady} onClick={strike}>
             <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
               <path d="M8 5.5v13l11-6.5z" fill="currentColor" />
             </svg>
-          </button>
+          </Button>
         </div>
       </SceneBoundary>
     </div>

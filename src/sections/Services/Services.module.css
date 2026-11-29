@@ -1,4 +1,10 @@
 .services {
+  --turn-y: calc(var(--section-space) / 2);
+  /* Açık zeminde iletken mavidir. */
+  --current: var(--color-blue);
+  --current-core: var(--color-night);
+  --current-track: color-mix(in srgb, var(--color-blue) 16%, transparent);
+  position: relative;
   padding: var(--section-space) max(var(--gutter), env(safe-area-inset-right)) var(--section-space)
     max(var(--gutter), env(safe-area-inset-left));
   background: var(--color-white);
@@ -9,8 +15,31 @@
   margin-bottom: clamp(32px, 5vw, 72px);
 }
 
+.trunk {
+  top: 0;
+  bottom: 0;
+  left: var(--rail-x);
+}
+
+/* Yatay süreçten gelen akımın sol kenara dönüşü: sağdan biraz iner, başlığın üstünden sola geçer. */
+.services .stub,
+.services .turn {
+  display: none;
+}
+
+.stub {
+  top: 0;
+  right: calc(var(--rail-end) - 1px);
+  height: var(--turn-y);
+}
+
+.turn {
+  top: calc(var(--turn-y) - 1px);
+  right: calc(var(--rail-end) - 1px);
+  left: calc(var(--rail-x) - 1px);
+}
+
 .title {
-  max-width: 16ch;
   margin: 0;
   font-size: clamp(2rem, 1.2rem + 3.4vw, 4.75rem);
   font-weight: 500;
@@ -62,7 +91,6 @@
 }
 
 .cardText {
-  max-width: 32rem;
   color: var(--color-mist);
   line-height: 1.65;
 }
@@ -186,5 +214,17 @@
 
   .item:nth-child(4) {
     top: calc(var(--header-height) + 68px);
+  }
+}
+
+/* Kırılım `animations/current.ts` içindeki `PROCESS_HORIZONTAL` ile aynıdır. */
+@media (min-width: 900px) and (min-height: 600px) and (prefers-reduced-motion: no-preference) {
+  .services .stub,
+  .services .turn {
+    display: block;
+  }
+
+  .services .trunk {
+    top: var(--turn-y);
   }
 }

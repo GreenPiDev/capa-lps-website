@@ -2,7 +2,7 @@ import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { Catalog } from '../../content/catalog';
 import { useScrollLock } from '../../hooks/useSmoothScroll';
-import button from '../ui/Button.module.css';
+import { Button } from '../ui/Button';
 import viewer from '../ui/ImageViewer.module.css';
 import { PageImage } from './PageImage';
 import styles from './PageZoom.module.css';
@@ -42,9 +42,9 @@ export function PageZoom({ catalog, page, onPageChange }: PageZoomProps) {
 
   return (
     <>
-      <button type="button" className={button.ghost} onClick={open}>
+      <Button variant="ghost" onClick={open}>
         {t('catalog.zoom')}
-      </button>
+      </Button>
 
       <dialog
         ref={dialogRef}
@@ -54,17 +54,17 @@ export function PageZoom({ catalog, page, onPageChange }: PageZoomProps) {
         data-lenis-prevent
       >
         <div className={viewer.bar}>
-          <button
-            type="button"
-            className={viewer.control}
+          <Button
+            variant="ghost"
+            size="sm"
             aria-pressed={isZoomed}
             onClick={() => setIsZoomed((zoom) => !zoom)}
           >
             {t(isZoomed ? 'viewer.zoomOut' : 'viewer.zoomIn')}
-          </button>
-          <button type="button" className={viewer.control} onClick={() => dialogRef.current?.close()}>
+          </Button>
+          <Button variant="ghost" size="sm" onClick={() => dialogRef.current?.close()}>
             {t('viewer.close')}
-          </button>
+          </Button>
         </div>
 
         <div ref={stageRef} className={styles.stage} data-zoomed={isZoomed} tabIndex={0}>
@@ -73,25 +73,25 @@ export function PageZoom({ catalog, page, onPageChange }: PageZoomProps) {
 
         {current !== null && (
           <div className={styles.nav}>
-            <button
-              type="button"
-              className={viewer.control}
+            <Button
+              variant="ghost"
+              size="icon"
               disabled={current <= 1}
               onClick={() => show(current - 1)}
               aria-label={t('catalog.previous')}
             >
               <span aria-hidden="true">←</span>
-            </button>
+            </Button>
             <p>{t('catalog.position', { page: current, total: catalog.pageCount })}</p>
-            <button
-              type="button"
-              className={viewer.control}
+            <Button
+              variant="ghost"
+              size="icon"
               disabled={current >= catalog.pageCount}
               onClick={() => show(current + 1)}
               aria-label={t('catalog.next')}
             >
               <span aria-hidden="true">→</span>
-            </button>
+            </Button>
           </div>
         )}
       </dialog>
