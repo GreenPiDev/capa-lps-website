@@ -24,15 +24,25 @@
   pointer-events: none;
 }
 
-.bolt {
+.lightning {
   position: absolute;
-  top: -4%;
-  right: -6%;
-  width: auto;
-  height: 108%;
-  fill: color-mix(in srgb, var(--color-blue) 12%, transparent);
-  stroke: color-mix(in srgb, var(--color-cyan) 45%, transparent);
-  stroke-width: 2;
+  top: -2%;
+  right: -34%;
+  height: 104%;
+  opacity: 0.78;
+}
+
+/* Dar ekranlarda metnin arkasında kaldığı için geri çekilir. */
+@media (max-width: 899px) {
+  .backdrop {
+    opacity: 0.55;
+  }
+}
+
+@media (min-width: 900px) {
+  .lightning {
+    right: -2%;
+  }
 }
 
 .title {
@@ -83,6 +93,11 @@
 
 .centered .lead {
   margin-inline: auto;
+}
+
+/* Ortalanmış sayfalarda içerik çizimin üzerine geldiği için arka plan sönükleşir. */
+.centered .backdrop {
+  opacity: 0.55;
 }
 
 .body {

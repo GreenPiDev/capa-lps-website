@@ -1,0 +1,86 @@
+.art {
+  aspect-ratio: 3 / 5;
+  pointer-events: none;
+  /* Kanal üstten ve alttan zemine karışır; maskede yalnızca saydamlık okunur. */
+  mask-image: linear-gradient(180deg, transparent, var(--color-night) 18%, var(--color-night) 74%, transparent 98%);
+}
+
+.art svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.aura,
+.glow {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.aura {
+  stroke: var(--color-blue);
+  stroke-width: 22;
+  opacity: 0.55;
+  filter: blur(22px);
+}
+
+.glow {
+  stroke: var(--color-cyan);
+  stroke-width: 6;
+  opacity: 0.65;
+  filter: blur(5px);
+}
+
+.aura [data-level='1'],
+.glow [data-level='1'] {
+  opacity: 0.4;
+}
+
+.aura circle {
+  fill: var(--color-blue);
+}
+
+.glow circle {
+  fill: var(--color-cyan);
+  stroke: none;
+}
+
+.core {
+  fill: var(--color-white);
+}
+
+.core [data-level='1'] {
+  opacity: 0.7;
+}
+
+.core [data-level='2'] {
+  fill: var(--color-cyan);
+  opacity: 0.45;
+}
+
+.rod {
+  fill: var(--color-mist);
+}
+
+.conductor {
+  fill: none;
+  stroke: color-mix(in srgb, var(--color-cyan) 55%, transparent);
+  stroke-width: 1.5;
+}
+
+.spark {
+  fill: var(--color-white);
+}
+
+.ring {
+  fill: none;
+  stroke: color-mix(in srgb, var(--color-cyan) 40%, transparent);
+  stroke-width: 1;
+}
+
+.ring:last-of-type {
+  stroke: color-mix(in srgb, var(--color-cyan) 18%, transparent);
+}

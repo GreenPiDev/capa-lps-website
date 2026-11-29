@@ -1,7 +1,7 @@
 import { type ReactNode, useRef } from 'react';
 import { gsap, MEDIA, MOTION, SplitText, useGSAP } from '../../../animations/gsap';
 import { isPageCovered, onPageReveal } from '../../../animations/pageGate';
-import { BOLT_PATH } from '../../ui/boltPath';
+import { LightningArt } from '../../ui/LightningArt';
 import styles from './PageHero.module.css';
 
 interface PageHeroProps {
@@ -13,7 +13,7 @@ interface PageHeroProps {
   children?: ReactNode;
 }
 
-/** İç sayfaların ortak girişi: satır satır açılan başlık ve kaydırdıkça ayrışan arka plan. */
+/** İç sayfaların ortak girişi: satır satır açılan başlık ve yıldırımlı, kaydırdıkça ayrışan arka plan. */
 export function PageHero({ title, lead, note, children }: PageHeroProps) {
   const rootRef = useRef<HTMLElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
@@ -55,6 +55,19 @@ export function PageHero({ title, lead, note, children }: PageHeroProps) {
           });
         }
 
+        // Yıldırım yukarıdan iner, bir kez daha parlayıp sakin hâline döner.
+        const strike = gsap
+          .timeline({ delay: 0.35, paused: true })
+          .fromTo(
+            '[data-lightning]',
+            { autoAlpha: 0, clipPath: 'inset(0% -50% 100% -50%)' },
+            { autoAlpha: 1, clipPath: 'inset(0% -50% 0% -50%)', duration: 0.45, ease: 'power2.in' },
+          )
+          .to('[data-lightning]', { opacity: 0.35, duration: 0.12 })
+          .to('[data-lightning]', { opacity: 1, duration: 0.08 })
+          .to('[data-lightning]', { opacity: 0.78, duration: 1.4, ease: 'power2.out' });
+        cancels.push(onPageReveal(() => strike.play()));
+
         // Paralaks: arka plan içerikten yavaş hareket eder.
         gsap.to('[data-parallax]', {
           yPercent: 28,
@@ -75,9 +88,7 @@ export function PageHero({ title, lead, note, children }: PageHeroProps) {
       aria-labelledby="page-title"
     >
       <div className={styles.backdrop} data-parallax aria-hidden="true">
-        <svg className={styles.bolt} viewBox="0 0 600 1000">
-          <path d={BOLT_PATH} />
-        </svg>
+        <LightningArt className={styles.lightning} />
       </div>
       <div className={styles.intro}>
         <h1 ref={titleRef} id="page-title" className={styles.title}>
