@@ -22,7 +22,7 @@ function homeImage(name: string, widths: readonly number[], width: number, heigh
 
 /** Firmanın hazırladığı, içinde başlık ve etiket bulunan görselin tamamı. */
 function fullImage(name: string): ResponsiveImage {
-  return responsive(`/images/services/${name}-full`, [960, 1672], 1672, 941);
+  return responsive(`/images/services/${name}-full`, [960, 1672, 2560], 1672, 941);
 }
 
 export const FULL_IMAGES = {
@@ -33,14 +33,14 @@ export const FULL_IMAGES = {
 } as const;
 
 export const IMAGES = {
-  hero: homeImage('hero', [480, 850], 850, 941),
-  risk: homeImage('risk', [480, 900], 900, 556),
-  project: homeImage('project', [461], 461, 443),
-  supply: homeImage('supply', [640, 1100, 1615], 1615, 455),
-  install: homeImage('install', [492], 492, 286),
-  report: homeImage('report', [480, 692], 692, 611),
-  earthing: homeImage('earthing', [480, 790], 790, 455),
-  spd: homeImage('spd', [640, 1100, 1672], 1672, 517),
+  hero: homeImage('hero', [480, 850, 1280, 1700], 850, 941),
+  risk: homeImage('risk', [480, 900, 1400, 1800], 900, 556),
+  project: homeImage('project', [461, 922], 461, 443),
+  supply: homeImage('supply', [640, 1100, 1615, 2400], 1615, 455),
+  install: homeImage('install', [492, 984], 492, 286),
+  report: homeImage('report', [480, 692, 1384], 692, 611),
+  earthing: homeImage('earthing', [480, 790, 1580], 790, 455),
+  spd: homeImage('spd', [640, 1100, 1672, 2400], 1672, 517),
 } as const;
 
 /** Katalog sayfaları dile göre değişir. */
