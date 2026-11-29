@@ -40,7 +40,7 @@ Site tam mobil uyumlu (full responsive) olmak zorundadır. Bu kural her bölüm 
 - Koda gömülü statik metin yoktur. `alt`, `aria-label` dahil her metin `src/locales/<dil>/` dosyalarından gelir.
 - Diller Türkçe (`/`) ve İngilizce (`/en`); dilin tek kaynağı adrestir. Anahtarlar `tr` ile birebir aynı olur (`npm run i18n:check`). Sayfa adresleri `src/content/navigation.ts` içindedir.
 - Dile bağlı olmayan marka verileri (marka adı, logo) `src/content/site.ts` içinde tutulur.
-- İletişim bilgileri (e-posta, telefon, adres) yalnızca `src/content/contact.ts` içinden kullanılır. Telefon ve adres şimdilik yer tutucudur.
+- İletişim bilgileri (e-posta, telefon, adres) yalnızca `src/content/contact.ts` içinden kullanılır.
 - Hizmet metinleri `services.<id>` altındadır; `system`, `field`, `measurement` taslaktır ve firma onayı bekler.
 - Giriş animasyonları yükleme ekranı ve perde kalkınca başlar (`src/animations/pageGate.ts`).
 - GSAP, React içinde `useGSAP` ve `scope` ile yazılır. Eklentiler `src/animations/gsap.ts` içinden import edilir.
