@@ -5,7 +5,7 @@
  */
 .viewer {
   /* Kitap hem genişliğe hem ekran yüksekliğine sığar, ilk ekranda tamamı görünür. */
-  --book: min(100%, max(220px, (100svh - var(--header-height) - var(--catalog-offset, 0px) - 250px) * 0.7075));
+  --book: min(100%, max(220px, (100svh - var(--header-height) - var(--catalog-offset, 0px) - 250px) * var(--page-ratio)));
 
   display: grid;
   grid-template-areas:
@@ -97,7 +97,7 @@
   grid-template-columns: 1fr;
   grid-template-rows: minmax(0, 1fr);
   width: var(--book);
-  aspect-ratio: 1055 / 1491;
+  aspect-ratio: var(--page-ratio);
   perspective: 2400px;
   cursor: grab;
   touch-action: pan-y pinch-zoom;
@@ -111,7 +111,7 @@
 
 .book[data-spread='true'] {
   grid-template-columns: 1fr 1fr;
-  aspect-ratio: 2110 / 1491;
+  aspect-ratio: calc(var(--page-ratio) * 2);
 }
 
 .slot,
@@ -258,7 +258,7 @@
 /* Yatay telefon: yükseklik az olduğu için başlık ve kitap yan yana durur. */
 @media (max-width: 899.98px) and (orientation: landscape) and (max-height: 599.98px) {
   .viewer {
-    --book: min(100%, max(180px, (100svh - var(--header-height) - var(--catalog-offset, 0px) - 24px) * 0.7075));
+    --book: min(100%, max(180px, (100svh - var(--header-height) - var(--catalog-offset, 0px) - 24px) * var(--page-ratio)));
 
     grid-template-areas:
       'heading book'
@@ -283,7 +283,7 @@
   /* Orta sütun kitabın kendisidir. Kitap iki satıra yayıldığı için başlık ve eylemler dikeyde ortalanır. */
   .viewer {
     --book: 100%;
-    --book-column: max(560px, (100svh - var(--header-height) - var(--catalog-offset, 0px) - 160px) * 1.415);
+    --book-column: max(560px, (100svh - var(--header-height) - var(--catalog-offset, 0px) - 160px) * var(--page-ratio) * 2);
 
     grid-template-areas:
       '. book .'

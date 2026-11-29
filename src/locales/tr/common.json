@@ -551,7 +551,7 @@
       },
       "productsCitel": {
         "title": "CITEL PARAFUDR SİSTEMLERİ",
-        "lead": "CITEL parafudr ürün ailesi."
+        "lead": "Kullanım alanınıza uygun kataloğu seçin."
       },
       "productsAitefuse": {
         "title": "AITEFUSE Sigorta Ürünleri",
@@ -566,6 +566,24 @@
       "surge": "Aşırı gerilim koruması",
       "bonding": "Eşpotansiyel kuşaklama",
       "lightning": "Yıldırımdan korunma ve topraklama"
+    },
+    "shelf": {
+      "label": "CITEL katalogları",
+      "back": "Tüm kataloglar"
+    },
+    "citel": {
+      "data-centers": "DATA CENTERLAR İÇİN PARAFUDR SİSTEMLERİ",
+      "energy-storage": "ENERJİ DEPOLAMA SİSTEMLERİ İÇİN PARAFUDR SİSTEMLERİ",
+      "ev-charging": "ARAÇ ŞARJ ÜNİTELERİ İÇİN PARAFUDR SİSTEMLERİ",
+      "industrial-machinery": "ENDÜSTRİYEL ROBOTLAR İÇİN PARAFUDR SİSTEMLERİ",
+      "its": "TRAFİK SİNYALİZASYON VE OTOMATİK GEÇİŞ SİSTEMLERİ İÇİN PARAFUDR SİSTEMLERİ",
+      "led-lighting": "LED AYDINLATMALAR İÇİN PARAFUDR SİSTEMLERİ",
+      "oil-and-gas": "PETROKİMYA SEKTÖRÜ İÇİN PARAFUDR SİSTEMLERİ",
+      "pv-systems": "GÜNEŞ ENERJİ SİSTEMLERİ İÇİN PARAFUDR SİSTEMLERİ",
+      "power-generation": "ELEKTRİK ÜRETİM TESİSLERİ İÇİN PARAFUDR SİSTEMLERİ",
+      "security-systems": "GÜVENLİK SİSTEMLERİ İÇİN PARAFUDR SİSTEMLERİ",
+      "water-treatment": "SU ARITMA SİSTEMLERİ İÇİN PARAFUDR SİSTEMLERİ",
+      "wireless": "HABERLEŞME KULELERİ VE TELSİZ SİSTEMLERİ İÇİN PARAFUDR SİSTEMLERİ"
     }
   }
 }

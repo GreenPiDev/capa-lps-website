@@ -551,7 +551,7 @@
       },
       "productsCitel": {
         "title": "CITEL Surge Protection Products",
-        "lead": "The CITEL surge protection range."
+        "lead": "Choose the catalogue for your application."
       },
       "productsAitefuse": {
         "title": "AITEFUSE Fuse Products",
@@ -566,6 +566,24 @@
       "surge": "Surge protection",
       "bonding": "Equipotential bonding",
       "lightning": "Lightning protection and earthing"
+    },
+    "shelf": {
+      "label": "CITEL catalogues",
+      "back": "All catalogues"
+    },
+    "citel": {
+      "data-centers": "SPDs for Data Centers",
+      "energy-storage": "SPDs for Energy Storage",
+      "ev-charging": "SPDs for EV Charging",
+      "industrial-machinery": "SPDs for Industrial Machinery",
+      "its": "SPDs for ITS",
+      "led-lighting": "SPDs for LED Lighting",
+      "oil-and-gas": "SPDs for Oil and Gas",
+      "pv-systems": "SPDs for PV Systems",
+      "power-generation": "SPDs for Power Generation",
+      "security-systems": "SPDs for Security Systems",
+      "water-treatment": "SPDs for Water and WWT",
+      "wireless": "SPDs for Wireless Installations"
     }
   }
 }

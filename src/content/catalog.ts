@@ -8,7 +8,7 @@ type SectionLabel =
   | `home.catalog.categories.${'connectors' | 'earthing' | 'protection'}`
   | `catalog.sections.${'surge' | 'bonding' | 'lightning'}`;
 
-interface CatalogDownload {
+export interface CatalogDownload {
   language: Locale;
   href: string;
   fileName: string;
@@ -17,6 +17,8 @@ interface CatalogDownload {
 
 export interface Catalog {
   pageCount: number;
+  /** Büyük sayfa görselinin piksel ölçüsü; görüntüleyicinin sayfa oranı da buradan gelir. */
+  pageSize: { width: number; height: number };
   /** Bölümlerin başladığı sayfalar. */
   sections: readonly { label: SectionLabel; start: number }[];
   pageImage: (page: number) => ResponsiveImage;
@@ -33,11 +35,16 @@ export const BRAND_NAMES: Record<ProductKey, string> = {
   productsTe: 'TE Connectivity',
 };
 
+const A4 = { width: 1055, height: 1491 };
+
 // Katalog dosyaları `public/catalog/` altındadır; sayfa görselleri `<klasör>/<sayfa>-<boyut>.webp` adıyla durur.
-function pageImages(folder: string): Catalog['pageImage'] {
-  return (page) => {
-    const path = (size: string) => `/catalog/${folder}/${page}-${size}.webp`;
-    return { src: path('full'), srcSet: `${path('600')} 600w, ${path('full')} 1055w`, width: 1055, height: 1491 };
+export function pageImages(folder: string, { width, height } = A4): Pick<Catalog, 'pageSize' | 'pageImage'> {
+  return {
+    pageSize: { width, height },
+    pageImage: (page) => {
+      const path = (size: string) => `/catalog/${folder}/${page}-${size}.webp`;
+      return { src: path('full'), srcSet: `${path('600')} 600w, ${path('full')} ${width}w`, width, height };
+    },
   };
 }
 
@@ -65,7 +72,7 @@ function capaCatalog(locale: Locale, other: Locale): Catalog {
       { label: 'home.catalog.categories.earthing', start: 16 },
       { label: 'home.catalog.categories.protection', start: 36 },
     ],
-    pageImage: pageImages(locale),
+    ...pageImages(locale),
     downloads: [CAPA_DOWNLOADS[locale], CAPA_DOWNLOADS[other]],
   };
 }
@@ -81,7 +88,7 @@ const BRAND_CATALOGS: Partial<Record<ProductKey, Catalog>> = {
       { label: 'catalog.sections.bonding', start: 117 },
       { label: 'catalog.sections.lightning', start: 123 },
     ],
-    pageImage: pageImages('dehn/pages'),
+    ...pageImages('dehn/pages'),
     downloads: [
       {
         language: 'en',

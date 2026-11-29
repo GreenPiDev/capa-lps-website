@@ -12,6 +12,26 @@
   background: linear-gradient(180deg, var(--color-night), var(--color-navy));
 }
 
+/* Açık katalogdan kapaklara dönüş. */
+.back {
+  position: relative;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  margin-bottom: 8px;
+  padding: 8px 20px;
+  border: 1px solid color-mix(in srgb, var(--color-mist) 40%, transparent);
+  border-radius: var(--radius-pill);
+  background: var(--color-night);
+  font-size: 14px;
+  font-weight: 600;
+  transition:
+    border-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
+}
+
 .pending {
   display: flex;
   flex-direction: column;
@@ -76,6 +96,11 @@ p.eyebrow,
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+/* Tek dosyalı katalogda indirme düğmesi satırı doldurur. */
+.downloads li:only-child {
+  grid-column: 1 / -1;
 }
 
 .downloads a {
@@ -178,5 +203,46 @@ p.eyebrow,
 
   .size {
     font-size: 0.75em;
+  }
+}
+
+/* Katalog adları marka başlığından uzundur; dönüş düğmesinin yüksekliği de kitap ölçüsünden düşülür. */
+.title.documentTitle {
+  font-size: clamp(1.0625rem, 4.4vw, 1.5rem);
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+.catalog[data-document='true'] {
+  --catalog-offset: 162px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .back:hover {
+    border-color: var(--color-cyan);
+    color: var(--color-cyan);
+  }
+}
+
+@media (min-width: 600px) {
+  .catalog[data-document='true'] {
+    --catalog-offset: 116px;
+  }
+}
+
+@media (min-width: 900px) {
+  .title.documentTitle {
+    font-size: clamp(1.5rem, min(8.4cqi, 4.8vh), 2.75rem);
+    line-height: 1.18;
+  }
+
+  .catalog[data-document='true'] {
+    --catalog-offset: 132px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .back {
+    transition: none;
   }
 }

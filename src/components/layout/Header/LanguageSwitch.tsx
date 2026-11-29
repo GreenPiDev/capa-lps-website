@@ -6,7 +6,7 @@ import styles from './LanguageSwitch.module.css';
 
 export function LanguageSwitch() {
   const { t } = useTranslation();
-  const { pathname } = useLocation();
+  const { pathname, search } = useLocation();
   const current = getLocaleFromPathname(pathname);
   const routeKey = getRouteKey(pathname) ?? 'home';
 
@@ -16,7 +16,8 @@ export function LanguageSwitch() {
         <li key={locale}>
           <Link
             className={styles.link}
-            to={ROUTES[routeKey][locale]}
+            // Açık katalog gibi adres parametreleri dil değişiminde korunur.
+            to={{ pathname: ROUTES[routeKey][locale], search }}
             lang={locale}
             hrefLang={locale}
             aria-current={locale === current ? 'true' : undefined}

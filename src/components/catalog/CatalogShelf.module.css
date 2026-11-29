@@ -1,0 +1,210 @@
+.shelf {
+  max-width: 1240px;
+  margin-inline: auto;
+}
+
+.header {
+  max-width: 48rem;
+  margin: clamp(20px, 4vw, 48px) auto clamp(28px, 4vw, 56px);
+  text-align: center;
+}
+
+/* Son satır eksik kalırsa kapaklar ortalanır. */
+.grid {
+  --columns: 2;
+  --gap-x: 14px;
+
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 32px var(--gap-x);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  width: calc((100% - (var(--columns) - 1) * var(--gap-x)) / var(--columns));
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.cover {
+  position: relative;
+  display: block;
+  width: 100%;
+  margin-bottom: 14px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--color-white);
+  aspect-ratio: 1055 / 1366;
+  box-shadow: 0 16px 40px color-mix(in srgb, var(--color-blue) 22%, transparent);
+  transition:
+    transform var(--duration-base) var(--ease-out),
+    box-shadow var(--duration-base) var(--ease-out);
+}
+
+/* Kapağın üstünde beliren ince çerçeve. */
+.cover::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 2px solid var(--color-cyan);
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity var(--duration-base) var(--ease-out);
+}
+
+.cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--duration-base) var(--ease-out);
+}
+
+/* Açılabildiğini gösteren işaret; dokunmatik ekranda da hep görünür. */
+.badge {
+  position: absolute;
+  z-index: 1;
+  bottom: 8px;
+  left: 8px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--color-night);
+  color: var(--color-white);
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
+}
+
+.name {
+  margin-bottom: 6px;
+  color: var(--color-cyan);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.title {
+  color: var(--color-white);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.45;
+  letter-spacing: 0.02em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.card:focus-visible .cover::after {
+  opacity: 1;
+}
+
+.card:focus-visible .badge,
+.card:active .badge {
+  background: var(--color-cyan);
+  color: var(--color-night);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card:hover .cover {
+    box-shadow: 0 28px 56px color-mix(in srgb, var(--color-blue) 44%, transparent);
+    transform: translateY(-8px);
+  }
+
+  .card:hover .cover::after {
+    opacity: 1;
+  }
+
+  .card:hover .cover img {
+    transform: scale(1.04);
+  }
+
+  .card:hover .badge {
+    background: var(--color-cyan);
+    color: var(--color-night);
+  }
+}
+
+@media (min-width: 600px) {
+  .grid {
+    --columns: 3;
+    --gap-x: 24px;
+
+    row-gap: 44px;
+  }
+
+  .name {
+    font-size: 13px;
+  }
+
+  .title {
+    font-size: 13px;
+  }
+
+  .badge {
+    bottom: 12px;
+    left: 12px;
+    width: 44px;
+    height: 44px;
+  }
+}
+
+@media (min-width: 900px) {
+  .grid {
+    --columns: 4;
+    --gap-x: clamp(24px, 2.6vw, 40px);
+
+    row-gap: 56px;
+  }
+
+  .title {
+    font-size: 14px;
+  }
+}
+
+@media (min-width: 1600px) {
+  .shelf {
+    max-width: 1560px;
+  }
+
+  .grid {
+    --columns: 6;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cover,
+  .cover::after,
+  .cover img,
+  .badge {
+    transition: none;
+  }
+
+  .card:hover .cover,
+  .card:hover .cover img {
+    transform: none;
+  }
+}
+
+/* Başlık paragrafları ortalanır; kaydırılan sayfada açıklama dar ekranda da görünür. */
+.header p {
+  justify-content: center;
+  margin-inline: auto;
+}
+
+.header p:last-child {
+  display: block;
+  margin-top: 12px;
+  color: var(--color-mist);
+  line-height: 1.5;
+}

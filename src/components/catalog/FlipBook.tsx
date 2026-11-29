@@ -1,4 +1,5 @@
 import {
+  type CSSProperties,
   type KeyboardEvent,
   type PointerEvent,
   type ReactNode,
@@ -348,7 +349,12 @@ export function FlipBook({ catalog, heading, actions }: FlipBookProps) {
     number === null ? null : <PageImage key={number} catalog={catalog} page={number} sizes={PAGE_SIZES} />;
 
   return (
-    <div ref={rootRef} className={styles.viewer} data-open={isOpen}>
+    <div
+      ref={rootRef}
+      className={styles.viewer}
+      data-open={isOpen}
+      style={{ '--page-ratio': catalog.pageSize.width / catalog.pageSize.height } as CSSProperties}
+    >
       <div ref={headingRef} className={`${styles.panel} ${styles.heading}`}>
         <div data-intro>{heading}</div>
       </div>
@@ -440,20 +446,22 @@ export function FlipBook({ catalog, heading, actions }: FlipBookProps) {
         </div>
       </div>
 
-      <ul className={styles.sections} aria-label={t('catalog.sectionsLabel')} data-enter>
-        {sections.map((section) => (
-          <li key={section.label}>
-            <button
-              type="button"
-              className={styles.section}
-              aria-current={activeSection?.label === section.label ? 'true' : undefined}
-              onClick={() => go(section.start, start)}
-            >
-              {t(section.label)}
-            </button>
-          </li>
-        ))}
-      </ul>
+      {sections.length > 0 && (
+        <ul className={styles.sections} aria-label={t('catalog.sectionsLabel')} data-enter>
+          {sections.map((section) => (
+            <li key={section.label}>
+              <button
+                type="button"
+                className={styles.section}
+                aria-current={activeSection?.label === section.label ? 'true' : undefined}
+                onClick={() => go(section.start, start)}
+              >
+                {t(section.label)}
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
     </div>
   );
 }
