@@ -217,9 +217,10 @@
       "action": "Kataloğu inceleyin",
       "pageAlt": "Ürün kataloğundan örnek sayfa {{number}}",
       "categories": {
-        "connectors": "Bağlantı elemanları ve kelepçeler",
-        "earthing": "Topraklama sistemleri ve eşpotansiyel kuşaklama",
-        "protection": "Yıldırımdan korunma sistemleri"
+        "external": "Dış yıldırımlık sistemleri",
+        "earthing": "Topraklama sistemleri",
+        "welding": "Termokaynak sistemleri",
+        "aviation": "Uçak ikaz sistemleri"
       }
     }
   },
@@ -542,7 +543,8 @@
     "sections": {
       "surge": "Aşırı gerilim koruması",
       "bonding": "Eşpotansiyel kuşaklama",
-      "lightning": "Yıldırımdan korunma ve topraklama"
+      "lightning": "Yıldırımdan korunma ve topraklama",
+      "standards": "Standartlar"
     },
     "shelf": {
       "label": "CITEL katalogları",

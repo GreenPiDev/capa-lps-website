@@ -12,7 +12,7 @@ import { ROUTES } from '../../content/navigation';
 import { getLocaleFromPathname } from '../../i18n/locale';
 import styles from './Catalog.module.css';
 
-const CATEGORIES = ['connectors', 'earthing', 'protection'] as const;
+const CATEGORIES = ['external', 'earthing', 'welding', 'aviation'] as const;
 // Yelpazede ortadaki sayfa en üstte durur.
 const PAGES = [
   { index: 2, shift: -52, angle: -9 },
@@ -115,7 +115,7 @@ export function Catalog() {
         {PAGES.map(({ index, shift, angle }) => (
           <div key={index} className={styles.page} data-page data-shift={shift} data-angle={angle}>
             <Picture
-              image={catalogImage(locale, index)}
+              image={catalogImage(index)}
               alt={t('home.catalog.pageAlt', { number: index })}
               sizes="(min-width: 900px) 320px, 52vw"
             />

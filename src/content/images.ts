@@ -45,7 +45,7 @@ export const IMAGES = {
   spd: homeImage('spd', [640, 1100, 1672, 2400], 1672, 517),
 } as const;
 
-/** Katalog sayfaları dile göre değişir. */
-export function catalogImage(locale: 'tr' | 'en', index: 1 | 2 | 3): ResponsiveImage {
-  return homeImage(`catalog-${locale}-${index}`, [360, 640], 1055, 1491);
+/** Ürün kataloğundan örnek sayfalar; katalog yalnızca Türkçedir. */
+export function catalogImage(index: 1 | 2 | 3): ResponsiveImage {
+  return homeImage(`catalog-2027-${index}`, [360, 640], 1055, 1481);
 }

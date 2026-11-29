@@ -5,8 +5,8 @@ import { SITE } from './site';
 
 /** Bölüm etiketlerinin çeviri anahtarları. */
 type SectionLabel =
-  | `home.catalog.categories.${'connectors' | 'earthing' | 'protection'}`
-  | `catalog.sections.${'surge' | 'bonding' | 'lightning'}`;
+  | `home.catalog.categories.${'external' | 'earthing' | 'welding' | 'aviation'}`
+  | `catalog.sections.${'surge' | 'bonding' | 'lightning' | 'standards'}`;
 
 export interface CatalogDownload {
   language: Locale;
@@ -48,36 +48,26 @@ export function pageImages(folder: string, { width, height } = A4): Pick<Catalog
   };
 }
 
-const CAPA_DOWNLOADS: Record<Locale, CatalogDownload> = {
-  tr: {
-    language: 'tr',
-    href: '/catalog/capa-lps-catalog-tr.pdf',
-    fileName: 'capa-lps-urun-katalogu-tr.pdf',
-    megabytes: 9,
-  },
-  en: {
-    language: 'en',
-    href: '/catalog/capa-lps-catalog-en.pdf',
-    fileName: 'capa-lps-product-catalogue-en.pdf',
-    megabytes: 9,
-  },
+// Çapa kataloğu yalnızca Türkçedir; İngilizce sayfada da aynı katalog gösterilir.
+const CAPA_CATALOG: Catalog = {
+  pageCount: 131,
+  sections: [
+    { label: 'home.catalog.categories.external', start: 5 },
+    { label: 'home.catalog.categories.earthing', start: 40 },
+    { label: 'home.catalog.categories.welding', start: 87 },
+    { label: 'home.catalog.categories.aviation', start: 122 },
+    { label: 'catalog.sections.standards', start: 127 },
+  ],
+  ...pageImages('capa/pages', { width: 1055, height: 1481 }),
+  downloads: [
+    {
+      language: 'tr',
+      href: '/catalog/capa/capa-lps-urun-katalogu-2027.pdf',
+      fileName: 'capa-lps-urun-katalogu-2027.pdf',
+      megabytes: 19,
+    },
+  ],
 };
-
-// Sayfanın dilindeki Çapa kataloğu gösterilir; indirmede de o dil önce gelir.
-function capaCatalog(locale: Locale, other: Locale): Catalog {
-  return {
-    pageCount: 43,
-    sections: [
-      { label: 'home.catalog.categories.connectors', start: 4 },
-      { label: 'home.catalog.categories.earthing', start: 16 },
-      { label: 'home.catalog.categories.protection', start: 36 },
-    ],
-    ...pageImages(locale),
-    downloads: [CAPA_DOWNLOADS[locale], CAPA_DOWNLOADS[other]],
-  };
-}
-
-const CAPA_CATALOGS: Record<Locale, Catalog> = { tr: capaCatalog('tr', 'en'), en: capaCatalog('en', 'tr') };
 
 // Dış markaların katalogları tek dildedir. Dosyası henüz gelmeyen marka bu listede yer almaz.
 const BRAND_CATALOGS: Partial<Record<ProductKey, Catalog>> = {
@@ -101,7 +91,7 @@ const BRAND_CATALOGS: Partial<Record<ProductKey, Catalog>> = {
 };
 
 /** Sekmenin kataloğu; yoksa `null` döner ve sekmede bilgi notu görünür. */
-export function getCatalog(tab: ProductKey, locale: Locale): Catalog | null {
-  if (tab === 'products') return CAPA_CATALOGS[locale];
+export function getCatalog(tab: ProductKey): Catalog | null {
+  if (tab === 'products') return CAPA_CATALOG;
   return BRAND_CATALOGS[tab] ?? null;
 }

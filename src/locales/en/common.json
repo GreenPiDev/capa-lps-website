@@ -217,9 +217,10 @@
       "action": "Browse the catalogue",
       "pageAlt": "Sample page {{number}} from the product catalogue",
       "categories": {
-        "connectors": "Connectors and clamps",
-        "earthing": "Earthing systems and equipotential bonding",
-        "protection": "Lightning protection systems"
+        "external": "External lightning protection",
+        "earthing": "Earthing systems",
+        "welding": "Exothermic welding systems",
+        "aviation": "Aircraft obstruction lighting"
       }
     }
   },
@@ -542,7 +543,8 @@
     "sections": {
       "surge": "Surge protection",
       "bonding": "Equipotential bonding",
-      "lightning": "Lightning protection and earthing"
+      "lightning": "Lightning protection and earthing",
+      "standards": "Standards"
     },
     "shelf": {
       "label": "CITEL catalogues",

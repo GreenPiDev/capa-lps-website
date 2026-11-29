@@ -25,7 +25,7 @@ export function ProductsPage({ tab }: { tab: ProductKey }) {
   const lenisRef = useSmoothScroll();
   const shelf = tab === 'productsCitel' ? CITEL_SHELF : null;
   const selected = shelf?.find((item) => item.slug === searchParams.get('catalog'));
-  const catalog = selected?.catalog ?? getCatalog(tab, locale);
+  const catalog = selected?.catalog ?? getCatalog(tab);
   const logo = getBrandLogo(tab);
   const backRef = useRef<HTMLAnchorElement>(null);
   const slug = selected?.slug;
