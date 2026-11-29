@@ -23,6 +23,14 @@ React 19, Vite, TypeScript (`strict`), i18next + react-i18next, GSAP + `@gsap/re
 - Çizim yalnızca gerektiğinde yapılır (`frameloop="demand"`); sahne ekran dışındayken veya sekme gizliyken durur. Animasyon ekleyen kod `invalidate()` çağırır.
 - `scene/` arayüz renklerini `readToken` ile token'lardan alır; model dokularının ve malzemelerinin renkleri görsel içeriğidir, palet kuralının dışındadır. İletkenler turuncudur (kullanıcı isteği).
 
+## Risk Ön Değerlendirmesi
+
+- Sayfa `/risk-assessment`, aydınlatma metni `/privacy-notice`. IEC 62305-2 hesabı değildir; öyle sunulmaz.
+- Soru, doğrulama ve puanlama kuralları `shared/risk.ts` içindedir; arayüz ve `api/` birlikte kullanır. Metinler `risk.json` dosyalarındadır.
+- `api/risk-assessment.ts` (Vercel Function) e-postaları Resend ile gönderir, veri saklamaz. Ortam değişkenleri `.env.example` içindedir.
+- `api/` ve `shared/` içindeki göreli importlar `.js` uzantılı yazılır (Node ESM). `npm run dev` API'yi çalıştırmaz.
+- E-posta şablonu CSS değişkeni kullanamadığı için palet HEX değerleri `api/_lib/emails.ts` içinde tekrarlanır.
+
 ## Mobil Uyumluluk
 
 Site tam mobil uyumlu (full responsive) olmak zorundadır. Bu kural her bölüm ve bileşen için geçerlidir.

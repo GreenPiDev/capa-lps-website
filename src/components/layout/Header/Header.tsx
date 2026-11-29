@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useLocation } from 'react-router';
-import { getRouteKey, isServiceId, MAIN_CONTENT_ID, NAV_KEYS, ROUTES } from '../../../content/navigation';
+import { getRouteKey, getSection, HEADER_KEYS, isProductKey, MAIN_CONTENT_ID, ROUTES } from '../../../content/navigation';
 import { SITE } from '../../../content/site';
 import { useHeaderScroll } from '../../../hooks/useHeaderScroll';
 import { useMediaQuery } from '../../../hooks/useMediaQuery';
@@ -10,17 +10,18 @@ import { getLocaleFromPathname } from '../../../i18n/locale';
 import styles from './Header.module.css';
 import { LanguageSwitch } from './LanguageSwitch';
 import { MobileMenu } from './MobileMenu';
+import { ProductsMenu } from './ProductsMenu';
 
 const MOBILE_MENU_ID = 'mobile-menu';
 // `Header.module.css` içindeki kırılımla aynı olmalıdır.
-const COLLAPSED_QUERY = '(max-width: 1023.98px)';
+const COLLAPSED_QUERY = '(max-width: 1279.98px)';
 
 export function Header() {
   const { t } = useTranslation();
   const { pathname } = useLocation();
   const locale = getLocaleFromPathname(pathname);
   const routeKey = getRouteKey(pathname);
-  const section = isServiceId(routeKey) ? 'services' : routeKey;
+  const section = getSection(routeKey);
   const isCollapsed = useMediaQuery(COLLAPSED_QUERY);
   const { isScrolled, isHidden } = useHeaderScroll();
   const toggleRef = useRef<HTMLButtonElement>(null);
@@ -65,7 +66,7 @@ export function Header() {
         data-scrolled={isScrolled && !isMenuOpen}
         data-hidden={isHidden && !isMenuOpen}
         // Katalog sayfasında kitap ilk ekrana sığsın diye logo baştan küçük durur.
-        data-compact={routeKey === 'products'}
+        data-compact={isProductKey(routeKey)}
       >
         <Link
           className={styles.logo}
@@ -78,7 +79,8 @@ export function Header() {
 
         <nav className={styles.nav} aria-label={t('nav.label')}>
           <ul className={styles.navList}>
-            {NAV_KEYS.map((key) => {
+            {HEADER_KEYS.map((key) => {
+              if (key === 'products') return <ProductsMenu key={key} locale={locale} routeKey={routeKey} />;
               const label = t(`nav.items.${key}`);
               return (
                 <li key={key}>

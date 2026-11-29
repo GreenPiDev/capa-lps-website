@@ -1,0 +1,449 @@
+.panel {
+  container-type: inline-size;
+  padding: clamp(16px, 3vw, 40px);
+  border: 1px solid color-mix(in srgb, var(--color-mist) 16%, transparent);
+  border-radius: var(--radius-card);
+  background: var(--color-night);
+}
+
+.form,
+.result {
+  scroll-margin-top: calc(var(--header-height) + env(safe-area-inset-top) + 32px);
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 4px;
+  margin: 0 0 32px;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 52px;
+  padding: 8px 2px;
+  border-bottom: 2px solid color-mix(in srgb, var(--color-mist) 24%, transparent);
+  color: var(--color-mist);
+  font-size: 13px;
+  line-height: 1.3;
+  text-align: center;
+}
+
+.step:disabled {
+  cursor: default;
+}
+
+.step[data-done='true'] {
+  border-bottom-color: var(--color-blue);
+  color: var(--color-white);
+}
+
+.step[aria-current='step'] {
+  border-bottom-color: var(--color-cyan);
+  color: var(--color-cyan);
+}
+
+.stepNumber {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid currentcolor;
+  border-radius: 50%;
+  font-weight: 600;
+}
+
+/* Dar ekranda yalnızca numaralar görünür; adım adı başlıkta yazar, ekran okuyucu etiketi okur. */
+.stepLabel {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.step {
+  position: relative;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  animation: enter var(--duration-base) var(--ease-out);
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    translate: 0 12px;
+  }
+}
+
+.titleGroup {
+  display: grid;
+  gap: 8px;
+}
+
+.count {
+  color: var(--color-mist);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.heading {
+  margin: 0;
+  font-size: clamp(1.5rem, 1.2rem + 1.4vw, 2.25rem);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.heading:focus {
+  outline: none;
+}
+
+.intro {
+  color: var(--color-mist);
+  line-height: 1.6;
+}
+
+.group {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.label {
+  display: block;
+  margin-bottom: 12px;
+  padding: 0;
+  font-weight: 600;
+}
+
+.options {
+  display: grid;
+  gap: 10px;
+}
+
+.option {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  min-height: 64px;
+  padding: 16px;
+  border: 1px solid color-mix(in srgb, var(--color-mist) 40%, transparent);
+  border-radius: 14px;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out);
+}
+
+.option:has(input:checked) {
+  border-color: var(--color-cyan);
+  background: var(--color-navy);
+}
+
+.option:has(input:focus-visible) {
+  outline: 2px solid var(--color-cyan);
+  outline-offset: 2px;
+}
+
+.option input,
+.consent input {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 1px 0 0;
+  accent-color: var(--color-blue);
+}
+
+.optionLabel,
+.optionText {
+  display: block;
+}
+
+.optionLabel {
+  font-weight: 600;
+}
+
+.optionText {
+  margin-top: 4px;
+  color: var(--color-mist);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.fields {
+  display: grid;
+  gap: 20px;
+}
+
+.field {
+  min-width: 0;
+}
+
+.optional {
+  color: var(--color-mist);
+  font-weight: 400;
+}
+
+/* 16 px altı yazı, iOS'ta odaklanınca sayfayı yakınlaştırır. */
+.input {
+  width: 100%;
+  min-height: 52px;
+  padding: 12px 16px;
+  border: 1px solid color-mix(in srgb, var(--color-mist) 40%, transparent);
+  border-radius: 14px;
+  background: var(--color-night);
+  color: var(--color-white);
+  font: inherit;
+  font-size: 16px;
+  color-scheme: dark;
+}
+
+.input:focus-visible {
+  border-color: var(--color-cyan);
+  outline-offset: 2px;
+}
+
+.input[aria-invalid='true'] {
+  border: 2px solid var(--color-cyan);
+}
+
+.error {
+  margin-top: 8px;
+  color: var(--color-cyan);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.consent label {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  min-height: 44px;
+  color: var(--color-mist);
+  line-height: 1.6;
+  cursor: pointer;
+}
+
+.privacy {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-left: 32px;
+  color: var(--color-cyan);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.alert {
+  margin-top: 24px;
+  padding: 14px 16px;
+  border-left: 3px solid var(--color-cyan);
+  background: var(--color-navy);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid color-mix(in srgb, var(--color-mist) 18%, transparent);
+}
+
+.actions button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+/* Geri düğmesi olmasa da ana düğme sağda kalır. */
+.submit {
+  flex: 1 1 14rem;
+  margin-left: auto;
+}
+
+.overall {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.level {
+  color: var(--color-cyan);
+}
+
+.meter {
+  display: flex;
+  gap: 4px;
+  max-width: 240px;
+}
+
+.meter span {
+  flex: 1;
+  height: 8px;
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--color-mist) 24%, transparent);
+}
+
+.meter span[data-filled='true'] {
+  background: var(--color-cyan);
+}
+
+.subheading {
+  margin: 40px 0 16px;
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.areas,
+.factors {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.areas {
+  display: grid;
+  gap: 12px;
+}
+
+.areas li {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  border-radius: 14px;
+  background: var(--color-navy);
+}
+
+.areas strong {
+  font-size: 1.35rem;
+  font-weight: 500;
+}
+
+.factors li {
+  padding-block: 16px;
+  border-bottom: 1px solid color-mix(in srgb, var(--color-mist) 18%, transparent);
+}
+
+.factors p {
+  margin-top: 6px;
+  color: var(--color-mist);
+  line-height: 1.6;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .option:hover {
+    border-color: var(--color-cyan);
+  }
+}
+
+/* Düzen, ekran yerine panelin genişliğine göre değişir. */
+@container (min-width: 520px) {
+  .options,
+  .areas {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .option {
+    flex-direction: column;
+  }
+
+  .fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .submit {
+    flex-grow: 0;
+  }
+}
+
+@container (min-width: 600px) {
+  .stepLabel {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+    white-space: normal;
+  }
+}
+
+/* Basık masaüstü ekranlarda form, giriş metniyle birlikte tek ekrana sığar. */
+@media (min-width: 900px) and (max-height: 1000px) {
+  .panel {
+    padding: 20px 32px;
+  }
+
+  .steps {
+    margin-bottom: 16px;
+  }
+
+  .step {
+    flex-direction: row;
+    justify-content: center;
+    min-height: 48px;
+    padding-block: 6px;
+  }
+
+  .body {
+    gap: 16px;
+  }
+
+  .titleGroup {
+    display: flex;
+    flex-direction: row-reverse;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .heading {
+    font-size: 1.35rem;
+  }
+
+  .label {
+    margin-bottom: 8px;
+  }
+
+  .option {
+    flex-direction: row;
+    min-height: 0;
+    padding: 12px;
+  }
+
+  .input {
+    min-height: 48px;
+  }
+
+  .actions {
+    margin-top: 16px;
+    padding-top: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .body {
+    animation: none;
+  }
+
+  .option {
+    transition: none;
+  }
+}

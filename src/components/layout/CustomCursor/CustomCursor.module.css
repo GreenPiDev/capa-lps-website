@@ -1,0 +1,88 @@
+/* Karışım modu en dıştaki öğede olmalıdır; içteki öğelerde sayfanın renklerine ulaşamaz. */
+.cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: var(--z-cursor);
+  mix-blend-mode: difference;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--duration-fast) var(--ease-out);
+}
+
+.cursor[data-visible='true'] {
+  opacity: 1;
+}
+
+/* Konumu GSAP verir; boyut değişimleri içteki dairede yapılır. */
+.follower {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.circle {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: var(--color-white);
+  transition:
+    width var(--duration-fast) var(--ease-out),
+    height var(--duration-fast) var(--ease-out),
+    scale var(--duration-fast) var(--ease-out);
+}
+
+/* Tıklanabilir öğeler: daire büyür, altındaki içerik negatif görünür. */
+.cursor[data-state='active'] .circle {
+  width: 56px;
+  height: 56px;
+}
+
+/* Sürüklenebilir alanlar: dairenin içinde yön okları belirir. */
+.cursor[data-state='drag'] .circle {
+  width: 64px;
+  height: 64px;
+}
+
+.circle::before,
+.circle::after {
+  content: '';
+  position: absolute;
+  top: calc(50% - 4px);
+  width: 8px;
+  height: 8px;
+  border: solid var(--color-night);
+  opacity: 0;
+  rotate: 45deg;
+  transition: opacity var(--duration-fast) var(--ease-out);
+}
+
+.circle::before {
+  left: 12px;
+  border-width: 0 0 2px 2px;
+}
+
+.circle::after {
+  right: 12px;
+  border-width: 2px 2px 0 0;
+}
+
+.cursor[data-state='drag'] .circle::before,
+.cursor[data-state='drag'] .circle::after {
+  opacity: 1;
+}
+
+.cursor[data-pressed='true'] .circle {
+  scale: 0.8;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor,
+  .circle,
+  .circle::before,
+  .circle::after {
+    transition: none;
+  }
+}

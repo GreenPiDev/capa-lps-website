@@ -1,3 +1,4 @@
+import { AssessmentCta } from '../../sections/AssessmentCta/AssessmentCta';
 import { Catalog } from '../../sections/Catalog/Catalog';
 import { Closing } from '../../sections/Closing/Closing';
 import { Hero } from '../../sections/Hero/Hero';
@@ -13,6 +14,7 @@ export function HomePage() {
       <Intro />
       <Process />
       <Services />
+      <AssessmentCta />
       <Catalog />
       <Closing />
     </>

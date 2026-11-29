@@ -4,7 +4,6 @@
   z-index: var(--z-header);
   display: flex;
   align-items: center;
-  justify-content: space-between;
   gap: 16px;
   height: calc(var(--header-height) + env(safe-area-inset-top));
   padding: env(safe-area-inset-top) max(var(--gutter), env(safe-area-inset-right)) 0
@@ -74,6 +73,7 @@
 
 .nav {
   display: none;
+  margin-left: auto;
 }
 
 .navList {
@@ -126,10 +126,88 @@
   translate: 0 100%;
 }
 
+/* Ürünler açılır listesi */
+.dropdown {
+  position: relative;
+}
+
+.chevron {
+  width: 10px;
+  height: 7px;
+  margin-left: 6px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: rotate var(--duration-fast) var(--ease-out);
+}
+
+.dropdown[data-open='true'] .chevron {
+  rotate: 180deg;
+}
+
+/* Üst boşluk dolgu ile verilir; fare bağlantıdan listeye geçerken liste kapanmaz. */
+.panel {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  padding-top: 8px;
+  visibility: hidden;
+  opacity: 0;
+  translate: 0 -6px;
+  transition:
+    opacity var(--duration-fast) var(--ease-out),
+    translate var(--duration-fast) var(--ease-out),
+    visibility 0s var(--duration-fast);
+}
+
+.dropdown[data-open='true'] .panel {
+  visibility: visible;
+  opacity: 1;
+  translate: 0 0;
+  transition:
+    opacity var(--duration-fast) var(--ease-out),
+    translate var(--duration-fast) var(--ease-out);
+}
+
+.panelList {
+  min-width: 220px;
+  margin: 0;
+  padding: 8px;
+  border: 1px solid color-mix(in srgb, var(--color-mist) 18%, transparent);
+  border-radius: var(--radius-card);
+  background: var(--color-night);
+  box-shadow: 0 24px 60px color-mix(in srgb, var(--color-blue) 24%, transparent);
+  list-style: none;
+}
+
+.panelLink {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 14px;
+  border-radius: 12px;
+  color: var(--color-white);
+  font-size: 15px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.panelLink:focus-visible {
+  color: var(--color-cyan);
+}
+
+.panelLink[aria-current='page'] {
+  background: var(--color-white);
+  color: var(--color-night);
+}
+
 .actions {
   display: flex;
   align-items: center;
   gap: 10px;
+  margin-left: auto;
 }
 
 .toggle {
@@ -175,6 +253,11 @@
   .link:hover .roll > span + span {
     translate: 0 0;
   }
+
+  .panelLink:not([aria-current='page']):hover {
+    background: var(--color-navy);
+    color: var(--color-cyan);
+  }
 }
 
 /* Dar telefonlarda logo, dil seçici ve menü düğmesi tek satıra sığar. */
@@ -194,7 +277,7 @@
 }
 
 /* Kırılım `Header.tsx` ve `MobileMenu.module.css` ile aynıdır. */
-@media (min-width: 1024px) {
+@media (min-width: 1280px) {
   .nav {
     display: block;
   }
@@ -203,8 +286,14 @@
     display: none;
   }
 
+  /* Menü ve dil seçici birlikte sağda durur. */
+  .actions {
+    margin-left: 0;
+  }
+
+  /* Büyük logo menünün üzerine binmeyecek kadar büyür. */
   .logo {
-    --logo-size: clamp(93px, 11vw - 16px, 168px);
+    --logo-size: clamp(93px, 22vw - 170px, 168px);
   }
 }
 
@@ -213,6 +302,9 @@
   .logo img,
   .link::after,
   .roll > span,
+  .chevron,
+  .panel,
+  .dropdown[data-open='true'] .panel,
   .toggle span {
     transition: none;
   }

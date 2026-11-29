@@ -24,6 +24,7 @@ dist-ssr
 *.sw?
 .vercel
 .env*
+!.env.example
 
 # Yerel çalışma klasörü
 /CAPA/

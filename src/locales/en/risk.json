@@ -1,0 +1,345 @@
+{
+  "eyebrow": "Preliminary risk assessment",
+  "title": "Lightning Risk Preliminary Assessment",
+  "lead": "Describe your structure in a few questions, see your priority level right away and receive the report by email.",
+  "disclaimer": "This preliminary assessment does not replace a formal risk analysis under IEC 62305-2:2024. Contact us for a detailed analysis.",
+  "formLabel": "Preliminary assessment form",
+  "stepsLabel": "Form steps",
+  "stepCount": "Step {{current}} / {{total}}",
+  "steps": {
+    "facility": "Facility profile",
+    "exposure": "Exposure",
+    "impact": "Operational impact",
+    "protection": "Protection status",
+    "contact": "Contact"
+  },
+  "actions": {
+    "back": "Back",
+    "next": "Continue",
+    "submit": "Show and send my result",
+    "sending": "Sending…",
+    "restart": "New assessment",
+    "contact": "Ask for a detailed analysis"
+  },
+  "province": {
+    "label": "Province of the structure (Türkiye)",
+    "placeholder": "Select a province"
+  },
+  "questions": {
+    "buildingType": {
+      "label": "Structure type",
+      "options": {
+        "industrial": {
+          "label": "Industrial facility",
+          "description": "Production, warehouse or workshop"
+        },
+        "commercial": {
+          "label": "Commercial building",
+          "description": "Office, retail, hotel or mall"
+        },
+        "other": {
+          "label": "Other structures",
+          "description": "Public, education, healthcare or residential"
+        }
+      }
+    },
+    "height": {
+      "label": "Structure height",
+      "options": {
+        "under10": {
+          "label": "Under 10 m",
+          "description": "Low-rise structure"
+        },
+        "from10to30": {
+          "label": "10–30 m",
+          "description": "Mid-rise structure"
+        },
+        "over30": {
+          "label": "Over 30 m",
+          "description": "Tall structure, chimney or tower"
+        }
+      }
+    },
+    "environment": {
+      "label": "Surroundings",
+      "options": {
+        "dense": {
+          "label": "Among buildings",
+          "description": "Similar or taller structures nearby"
+        },
+        "partlyOpen": {
+          "label": "Partly open",
+          "description": "Prominent in its surroundings"
+        },
+        "exposed": {
+          "label": "Open or dominant",
+          "description": "Hilltop, coast or open land"
+        }
+      }
+    },
+    "occupancy": {
+      "label": "Occupancy",
+      "options": {
+        "low": {
+          "label": "Low",
+          "description": "Few people or occasional use"
+        },
+        "medium": {
+          "label": "Medium",
+          "description": "Regular staff or visitors"
+        },
+        "high": {
+          "label": "High",
+          "description": "Crowded or continuous use"
+        }
+      }
+    },
+    "criticality": {
+      "label": "Operational criticality",
+      "options": {
+        "standard": {
+          "label": "Standard",
+          "description": "Short interruptions are tolerable"
+        },
+        "important": {
+          "label": "Important",
+          "description": "Interruption is costly"
+        },
+        "critical": {
+          "label": "Critical",
+          "description": "Continuous operation is required"
+        }
+      }
+    },
+    "lps": {
+      "label": "Lightning protection system",
+      "options": {
+        "present": {
+          "label": "Present",
+          "description": "A system is installed"
+        },
+        "unknown": {
+          "label": "Unknown",
+          "description": "Existence or condition is unclear"
+        },
+        "none": {
+          "label": "Not present",
+          "description": "No system is installed"
+        }
+      }
+    },
+    "spd": {
+      "label": "Surge protection (SPD)",
+      "options": {
+        "present": {
+          "label": "Present",
+          "description": "SPDs are in use"
+        },
+        "unknown": {
+          "label": "Unknown",
+          "description": "Status is not confirmed"
+        },
+        "none": {
+          "label": "Not present",
+          "description": "No SPDs are in use"
+        }
+      }
+    },
+    "earthing": {
+      "label": "Earthing checks",
+      "options": {
+        "tested": {
+          "label": "Carried out regularly",
+          "description": "Measurement and inspection records exist"
+        },
+        "unknown": {
+          "label": "Unknown",
+          "description": "Last check or its result is unclear"
+        },
+        "notTested": {
+          "label": "Not carried out",
+          "description": "No periodic checks"
+        }
+      }
+    }
+  },
+  "contact": {
+    "title": "Contact details for your report",
+    "text": "The result is shown on this page and sent to your email address. Your request and contact details are also forwarded to the {{brand}} team.",
+    "fields": {
+      "name": "Full name",
+      "company": "Company name",
+      "email": "Email address",
+      "phone": "Phone"
+    },
+    "optional": "(optional)",
+    "consent": "I have read the privacy notice and agree to the processing of my details to deliver the assessment result and to be contacted about my request.",
+    "privacyLink": "Read the privacy notice (opens in a new tab)",
+    "honeypot": "Leave this field empty"
+  },
+  "errors": {
+    "step": "Answer all questions in this step to continue.",
+    "name": "Enter your full name.",
+    "company": "Enter the company name.",
+    "email": "Enter a valid email address.",
+    "phone": "Enter a valid phone number or leave the field empty.",
+    "consent": "Tick the consent box to continue.",
+    "invalid": "The details could not be validated. Check the fields and try again.",
+    "unavailable": "Sending is currently unavailable. Please write to {{email}}.",
+    "failed": "Sending could not be completed. Try again shortly or write to {{email}}."
+  },
+  "levels": {
+    "low": "Low",
+    "medium": "Medium",
+    "high": "High"
+  },
+  "areas": {
+    "exposure": "Exposure",
+    "impact": "Operational impact",
+    "gap": "Protection gap"
+  },
+  "result": {
+    "overallTitle": "Assessment priority",
+    "summaries": {
+      "low": "Your answers show few notable factors. This does not mean the structure is free of risk; keep up periodic checks.",
+      "medium": "Your answers include factors that should be examined. We recommend planning a formal risk analysis.",
+      "high": "Your answers indicate that the structure should be examined as a priority. We recommend not delaying a formal risk analysis."
+    },
+    "areasTitle": "Levels by area",
+    "factorsTitle": "Factors raising the result",
+    "noFactors": "None of your answers raises the result.",
+    "emailSent": "The report was sent to {{email}}. If you cannot find it, check your spam folder.",
+    "emailFailed": "We received your request, but the report could not be sent to {{email}}."
+  },
+  "factors": {
+    "height": {
+      "from10to30": "The height of the structure increases the likelihood of a lightning strike.",
+      "over30": "Above 30 m the likelihood of a strike rises markedly and the side faces must also be assessed."
+    },
+    "environment": {
+      "partlyOpen": "Structures that stand out from their surroundings are more exposed to lightning.",
+      "exposed": "An open or dominant location increases lightning exposure."
+    },
+    "occupancy": {
+      "medium": "Regular human presence increases the severity of possible consequences.",
+      "high": "With high occupancy, life safety must be assessed as a priority."
+    },
+    "criticality": {
+      "important": "Because interruptions are costly, protecting electrical and electronic systems matters.",
+      "critical": "The need for continuous operation calls for a coordinated surge protection plan."
+    },
+    "lps": {
+      "unknown": "The existence and condition of the lightning protection system should be verified on site.",
+      "none": "No lightning protection system is installed; the need should be determined by a risk analysis."
+    },
+    "spd": {
+      "unknown": "The presence and suitability of surge protective devices should be verified.",
+      "none": "Without SPDs, equipment and systems are exposed to surges."
+    },
+    "earthing": {
+      "unknown": "The current condition of the earthing system should be verified by measurement.",
+      "notTested": "Without periodic measurements and checks, the condition of the earthing cannot be monitored."
+    }
+  },
+  "cta": {
+    "eyebrow": "Preliminary risk assessment",
+    "title": "How prepared is your structure?",
+    "text": "Answer a few questions and see your priority level right away.",
+    "action": "Start the assessment"
+  },
+  "email": {
+    "visitorSubject": "{{brand}} | Your lightning risk preliminary assessment",
+    "visitorIntro": "Below is your preliminary assessment report, prepared from the information you shared on our website.",
+    "companySubject": "New risk assessment: {{company}} ({{level}} priority)",
+    "companyTitle": "New assessment request",
+    "companyIntro": "A new request arrived from the website. Replying to this email goes directly to the requester.",
+    "contactTitle": "Contact details",
+    "languageLabel": "Form language",
+    "languages": {
+      "tr": "Turkish",
+      "en": "English"
+    },
+    "answersTitle": "Your answers",
+    "contactLine": "For questions and a detailed risk analysis, write to {{email}} or reply to this email.",
+    "ignoreLine": "This email was sent because your address was entered in a form on the {{brand}} website. If the request was not yours, please ignore it."
+  },
+  "privacy": {
+    "eyebrow": "Personal data",
+    "title": "Privacy Notice",
+    "lead": "How the personal data you share in the risk assessment form is processed.",
+    "sections": {
+      "controller": {
+        "title": "Data controller",
+        "text": "Under the Turkish Personal Data Protection Law No. 6698 (KVKK), the data controller is {{brand}}."
+      },
+      "data": {
+        "title": "Data processed",
+        "text": "Full name, company name, email address, optional phone number and your form answers about the structure."
+      },
+      "purpose": {
+        "title": "Purpose and legal basis",
+        "text": "Your data is processed, based on your explicit consent, to deliver the assessment result and to contact you about your request."
+      },
+      "transfer": {
+        "title": "Transfers",
+        "text": "Data is processed through service providers used to host the website and send emails (Vercel and Resend), whose servers may be located abroad. It is not otherwise shared with third parties except where required by law."
+      },
+      "retention": {
+        "title": "Retention",
+        "text": "The website does not store form data in a database. The data remains in the email correspondence about your request for as long as needed to conclude it and to meet legal obligations."
+      },
+      "rights": {
+        "title": "Your rights",
+        "text": "Under Article 11 of the KVKK you may access your data, request its correction or deletion, object to processing and withdraw your consent. Send requests to {{email}}."
+      }
+    }
+  },
+  "article": {
+    "title": "Why Carry Out a Lightning Risk Analysis According to IEC 62305-2:2024?",
+    "intro": {
+      "question": "How can lightning affect human safety, the structure and the operation of critical systems in a facility?",
+      "body": "Lightning protection design starts with this question. An IEC 62305-2:2024 risk analysis uses data specific to the structure and facility to assess which protection measures are needed and how far they reduce the risk."
+    },
+    "changes": {
+      "title": "What changed in the 2024 edition?",
+      "items": {
+        "singleRisk": {
+          "title": "Single risk (R).",
+          "text": "Losses arising from injury or death of people and from physical damage such as fire are assessed under a single risk value through the relevant risk components."
+        },
+        "frequency": {
+          "title": "Frequency of damage (F).",
+          "text": "The expected annual frequency of lightning damage that may interrupt the service of electrical and electronic systems is assessed separately. This guides design decisions in facilities where interruption matters, such as production lines, automation systems and data centres."
+        },
+        "density": {
+          "title": "Ground strike-point density (N<sub>SG</sub>).",
+          "text": "The expected annual number of dangerous events is calculated using the annual number of ground strike points per square kilometre instead of the lightning flash density N<sub>G</sub> of the previous edition."
+        },
+        "warning": {
+          "title": "Thunderstorm warning systems (TWS).",
+          "text": "Temporary measures triggered by a warning system complying with IEC 62793 can be taken into account to reduce certain risk components, including direct strikes to people in open areas."
+        }
+      }
+    },
+    "method": {
+      "title": "How is the risk calculated?",
+      "intro": "The basic logic for each risk component is number of dangerous events × probability of damage × amount of loss. Flashes to and near the structure, and flashes to and near the lines entering the facility, are considered separately. The total risk R is the sum of the components that apply to the structure and, where defined, to its risk zones.",
+      "formulaIntro": "The expected annual number of dangerous events due to direct strikes to the structure is calculated as follows:",
+      "formulaText": "Here A<sub>D</sub> is the equivalent collection area of the structure (m²), C<sub>D</sub> is the location factor reflecting the effect of surrounding structures and position, and N<sub>SG</sub> is the local ground strike-point density.",
+      "factors": "The calculation considers the use of the structure, people inside the building and in open areas, fire and explosion risk, power and communication lines, the criticality of internal systems and existing protection measures. This shows which risk component determines the result and which measure will reduce the risk."
+    },
+    "design": {
+      "title": "How does the result shape the design?",
+      "items": {
+        "within": "If R ≤ R<sub>T</sub>, the risk in the assessed scenario is within the tolerable limit.",
+        "above": "If R > R<sub>T</sub>, effective protection measures are selected and the risk is recalculated.",
+        "continuity": "For continuity of service, the frequency of damage F is also compared with the relevant tolerable frequency of damage F<sub>T</sub>."
+      },
+      "text": "Earthing resistance, building height and a protection radius stated in a catalogue are not enough on their own to determine the lightning protection needs of a facility. The risk analysis shows which need each measure is selected for, such as an external lightning protection system (LPS), equipotential bonding and coordinated surge protection (SPD)."
+    },
+    "closing": {
+      "service": "At {{brand}} we survey your facility on site, prepare the lightning risk analysis within the scope of IEC 62305-2:2024 and turn the results into practicable protection measures.",
+      "contact": "To have the existing protection of your facility assessed or to request a quote for a new project, contact us at <mail>{{email}}</mail>."
+    }
+  }
+}

@@ -1,0 +1,40 @@
+.section {
+  padding: var(--section-space) max(var(--gutter), env(safe-area-inset-right)) var(--section-space)
+    max(var(--gutter), env(safe-area-inset-left));
+  background: var(--color-night);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 28px;
+  padding: clamp(24px, 4vw, 56px);
+  border: 1px solid color-mix(in srgb, var(--color-cyan) 40%, transparent);
+  border-radius: var(--radius-card);
+  background: var(--color-navy);
+}
+
+.title {
+  margin: 12px 0 0;
+  font-size: clamp(1.75rem, 1.2rem + 2.4vw, 3.5rem);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.text {
+  max-width: 34rem;
+  margin-top: 16px;
+  color: var(--color-mist);
+  line-height: 1.6;
+}
+
+@media (min-width: 900px) {
+  .card {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}

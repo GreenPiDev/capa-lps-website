@@ -11,9 +11,12 @@
     "label": "Main menu",
     "items": {
       "home": "Home",
+      "assessment": "Risk Assessment",
+      "privacy": "Privacy Notice",
       "about": "About",
       "services": "Services",
       "products": "Products",
+      "blog": "Blog",
       "contact": "Contact"
     }
   },
@@ -42,9 +45,37 @@
       "title": "Products | {{brand}}",
       "description": "{{brand}} catalogue of lightning protection and earthing materials."
     },
+    "productsDehn": {
+      "title": "DEHN Surge and Lightning Protection Products | {{brand}}",
+      "description": "DEHN Surge and Lightning Protection Products: product catalogues from {{brand}}."
+    },
+    "productsCitel": {
+      "title": "CITEL Surge Protection Products | {{brand}}",
+      "description": "CITEL Surge Protection Products: product catalogues from {{brand}}."
+    },
+    "productsAitefuse": {
+      "title": "AITEFUSE Fuse Products | {{brand}}",
+      "description": "AITEFUSE Fuse Products: product catalogues from {{brand}}."
+    },
+    "productsTe": {
+      "title": "TE Connectivity Products | {{brand}}",
+      "description": "TE Connectivity Products: product catalogues from {{brand}}."
+    },
+    "blog": {
+      "title": "Blog | {{brand}}",
+      "description": "The {{brand}} blog page is under construction."
+    },
     "contact": {
       "title": "Contact | {{brand}}",
       "description": "Get in touch with {{brand}}."
+    },
+    "assessment": {
+      "title": "Lightning Risk Preliminary Assessment | {{brand}}",
+      "description": "See the lightning risk priority of your structure in a few questions and receive the report by email."
+    },
+    "privacy": {
+      "title": "Privacy Notice | {{brand}}",
+      "description": "Notice on the processing of personal data."
     },
     "notFound": {
       "title": "Page not found | {{brand}}",
@@ -64,8 +95,13 @@
     },
     "products": {
       "eyebrow": "Products",
-      "title": "Lightning protection and earthing materials.",
+      "title": "Çapa LPS Lightning Protection Products",
       "lead": "The materials you need, from connectors to air-termination rods."
+    },
+    "blog": {
+      "eyebrow": "Blog",
+      "title": "Articles on lightning protection.",
+      "lead": "Industry insights and updates will be published on this page."
     },
     "contact": {
       "eyebrow": "Contact",
@@ -98,6 +134,11 @@
         "products": "Product and quotation request"
       }
     }
+  },
+  "underConstruction": {
+    "title": "This page is under construction.",
+    "text": "We are preparing the content and it will be here soon. Feel free to contact us for information.",
+    "action": "Contact us"
   },
   "notFound": {
     "eyebrow": "404",
@@ -142,13 +183,6 @@
           "label": "Surge protective device supply"
         }
       }
-    },
-    "strip": {
-      "iec": "IEC 62305",
-      "ts": "TS EN 62305",
-      "risk": "Risk Analysis",
-      "earthing": "Earthing",
-      "spd": "Surge Protection"
     },
     "intro": {
       "eyebrow": "Çapa LPS",
@@ -503,6 +537,35 @@
       "tr": "Turkish catalogue",
       "en": "English catalogue"
     },
-    "fileInfo": "Download PDF · {{size}} MB"
+    "fileInfo": "Download PDF · {{size}} MB",
+    "tabsLabel": "Product brands",
+    "brand": {
+      "pendingTitle": "The catalogue will be added soon.",
+      "pendingText": "Contact us about this brand’s products.",
+      "contact": "Contact us"
+    },
+    "brands": {
+      "productsDehn": {
+        "title": "DEHN Surge and Lightning Protection Products",
+        "lead": "Surge protection, lightning protection and earthing products."
+      },
+      "productsCitel": {
+        "title": "CITEL Surge Protection Products",
+        "lead": "The CITEL surge protection range."
+      },
+      "productsAitefuse": {
+        "title": "AITEFUSE Fuse Products",
+        "lead": "The AITEFUSE fuse range."
+      },
+      "productsTe": {
+        "title": "TE Connectivity Products",
+        "lead": "The TE Connectivity product range."
+      }
+    },
+    "sections": {
+      "surge": "Surge protection",
+      "bonding": "Equipotential bonding",
+      "lightning": "Lightning protection and earthing"
+    }
   }
 }

@@ -1,0 +1,345 @@
+{
+  "eyebrow": "Risk ön değerlendirmesi",
+  "title": "Yıldırım Risk Ön Değerlendirmesi",
+  "lead": "Yapınızı birkaç soruda tanımlayın; öncelik düzeyinizi hemen görün, raporunuz e-postanıza gelsin.",
+  "disclaimer": "Bu ön değerlendirme, IEC 62305-2:2024 kapsamındaki resmî risk analizinin yerine geçmez. Detaylı analiz için bize ulaşın.",
+  "formLabel": "Ön değerlendirme formu",
+  "stepsLabel": "Form adımları",
+  "stepCount": "Adım {{current}} / {{total}}",
+  "steps": {
+    "facility": "Tesis profili",
+    "exposure": "Maruziyet",
+    "impact": "Operasyonel etki",
+    "protection": "Koruma durumu",
+    "contact": "İletişim"
+  },
+  "actions": {
+    "back": "Geri",
+    "next": "Devam et",
+    "submit": "Sonucu göster ve gönder",
+    "sending": "Gönderiliyor…",
+    "restart": "Yeni değerlendirme",
+    "contact": "Detaylı analiz için ulaşın"
+  },
+  "province": {
+    "label": "Yapının bulunduğu il",
+    "placeholder": "İl seçin"
+  },
+  "questions": {
+    "buildingType": {
+      "label": "Yapı türü",
+      "options": {
+        "industrial": {
+          "label": "Endüstriyel tesis",
+          "description": "Üretim, depo veya atölye"
+        },
+        "commercial": {
+          "label": "Ticari yapı",
+          "description": "Ofis, mağaza, otel veya AVM"
+        },
+        "other": {
+          "label": "Diğer yapılar",
+          "description": "Kamu, eğitim, sağlık veya konut"
+        }
+      }
+    },
+    "height": {
+      "label": "Yapı yüksekliği",
+      "options": {
+        "under10": {
+          "label": "10 m altı",
+          "description": "Alçak yapı"
+        },
+        "from10to30": {
+          "label": "10–30 m",
+          "description": "Orta yükseklikte yapı"
+        },
+        "over30": {
+          "label": "30 m üzeri",
+          "description": "Yüksek yapı, baca veya kule"
+        }
+      }
+    },
+    "environment": {
+      "label": "Çevresel konum",
+      "options": {
+        "dense": {
+          "label": "Yapılar arasında",
+          "description": "Çevrede benzer veya daha yüksek yapılar var"
+        },
+        "partlyOpen": {
+          "label": "Kısmen açık",
+          "description": "Çevresine göre belirgin bir yapı"
+        },
+        "exposed": {
+          "label": "Açık veya hâkim",
+          "description": "Tepe, kıyı veya açık arazi"
+        }
+      }
+    },
+    "occupancy": {
+      "label": "İnsan yoğunluğu",
+      "options": {
+        "low": {
+          "label": "Düşük",
+          "description": "Az sayıda veya aralıklı kullanım"
+        },
+        "medium": {
+          "label": "Orta",
+          "description": "Düzenli çalışan veya ziyaretçi"
+        },
+        "high": {
+          "label": "Yüksek",
+          "description": "Kalabalık veya sürekli kullanım"
+        }
+      }
+    },
+    "criticality": {
+      "label": "Operasyonun kritikliği",
+      "options": {
+        "standard": {
+          "label": "Standart",
+          "description": "Kısa kesintiler tolere edilebilir"
+        },
+        "important": {
+          "label": "Önemli",
+          "description": "Kesintinin maliyeti yüksek"
+        },
+        "critical": {
+          "label": "Kritik",
+          "description": "Kesintisiz çalışma gerekli"
+        }
+      }
+    },
+    "lps": {
+      "label": "Yıldırımdan korunma sistemi",
+      "options": {
+        "present": {
+          "label": "Var",
+          "description": "Yapıda kurulu bir sistem bulunuyor"
+        },
+        "unknown": {
+          "label": "Bilinmiyor",
+          "description": "Sistemin varlığı veya durumu belirsiz"
+        },
+        "none": {
+          "label": "Yok",
+          "description": "Kurulu bir sistem bulunmuyor"
+        }
+      }
+    },
+    "spd": {
+      "label": "Aşırı gerilim koruması (SPD)",
+      "options": {
+        "present": {
+          "label": "Var",
+          "description": "SPD kullanılıyor"
+        },
+        "unknown": {
+          "label": "Bilinmiyor",
+          "description": "Durumu teyit edilmedi"
+        },
+        "none": {
+          "label": "Yok",
+          "description": "SPD kullanılmıyor"
+        }
+      }
+    },
+    "earthing": {
+      "label": "Topraklama kontrolü",
+      "options": {
+        "tested": {
+          "label": "Düzenli yapılıyor",
+          "description": "Ölçüm ve kontrol kayıtları var"
+        },
+        "unknown": {
+          "label": "Bilinmiyor",
+          "description": "Son kontrol veya sonucu belirsiz"
+        },
+        "notTested": {
+          "label": "Yapılmıyor",
+          "description": "Periyodik kontrol yok"
+        }
+      }
+    }
+  },
+  "contact": {
+    "title": "Raporunuz için iletişim bilgileri",
+    "text": "Sonuç bu sayfada gösterilir ve e-posta adresinize gönderilir. Talebiniz ve iletişim bilgileriniz {{brand}} ekibine de iletilir.",
+    "fields": {
+      "name": "Ad soyad",
+      "company": "Firma adı",
+      "email": "E-posta adresi",
+      "phone": "Telefon"
+    },
+    "optional": "(isteğe bağlı)",
+    "consent": "Aydınlatma metnini okudum; bilgilerimin değerlendirme sonucunun iletilmesi ve talebimle ilgili benimle iletişime geçilmesi amacıyla işlenmesini kabul ediyorum.",
+    "privacyLink": "Aydınlatma metnini oku (yeni sekmede açılır)",
+    "honeypot": "Bu alanı boş bırakın"
+  },
+  "errors": {
+    "step": "Devam etmek için bu adımdaki tüm soruları yanıtlayın.",
+    "name": "Adınızı ve soyadınızı yazın.",
+    "company": "Firma adını yazın.",
+    "email": "Geçerli bir e-posta adresi yazın.",
+    "phone": "Geçerli bir telefon numarası yazın veya alanı boş bırakın.",
+    "consent": "Devam etmek için onay kutusunu işaretleyin.",
+    "invalid": "Bilgiler doğrulanamadı. Alanları kontrol edip tekrar deneyin.",
+    "unavailable": "Gönderim şu anda kullanılamıyor. Lütfen {{email}} adresine yazın.",
+    "failed": "Gönderim tamamlanamadı. Biraz sonra tekrar deneyin veya {{email}} adresine yazın."
+  },
+  "levels": {
+    "low": "Düşük",
+    "medium": "Orta",
+    "high": "Yüksek"
+  },
+  "areas": {
+    "exposure": "Maruziyet",
+    "impact": "Operasyonel etki",
+    "gap": "Koruma açığı"
+  },
+  "result": {
+    "overallTitle": "Değerlendirme önceliği",
+    "summaries": {
+      "low": "Yanıtlarınıza göre öne çıkan etken sayısı sınırlı. Bu, yapının risksiz olduğu anlamına gelmez; periyodik kontrolleri sürdürün.",
+      "medium": "Yanıtlarınızda incelenmesi gereken etkenler var. Resmî bir risk analizi planlamanızı öneririz.",
+      "high": "Yanıtlarınız, yapının öncelikli olarak incelenmesi gerektiğini gösteriyor. Resmî bir risk analizini geciktirmemenizi öneririz."
+    },
+    "areasTitle": "Alan bazında düzeyler",
+    "factorsTitle": "Sonucu yükselten etkenler",
+    "noFactors": "Yanıtlarınızda sonucu yükselten bir etken yok.",
+    "emailSent": "Rapor {{email}} adresine gönderildi. Göremiyorsanız istenmeyen e-posta klasörünü kontrol edin.",
+    "emailFailed": "Talebiniz bize ulaştı, ancak rapor {{email}} adresine gönderilemedi."
+  },
+  "factors": {
+    "height": {
+      "from10to30": "Yapı yüksekliği yıldırım alma olasılığını artırır.",
+      "over30": "30 m üzerindeki yapılarda yıldırım alma olasılığı belirgin biçimde artar ve yan yüzeyler de değerlendirilmelidir."
+    },
+    "environment": {
+      "partlyOpen": "Çevresine göre belirgin olan yapılar yıldırıma daha açıktır.",
+      "exposed": "Açık veya hâkim konum, yıldırım maruziyetini artırır."
+    },
+    "occupancy": {
+      "medium": "Düzenli insan varlığı, olası sonuçların ağırlığını artırır.",
+      "high": "Yoğun insan varlığında can güvenliği öncelikli olarak değerlendirilmelidir."
+    },
+    "criticality": {
+      "important": "Kesintinin maliyeti yüksek olduğundan elektrik ve elektronik sistemlerin korunması önemlidir.",
+      "critical": "Kesintisiz çalışma gereksinimi, bütüncül bir darbe koruması planı gerektirir."
+    },
+    "lps": {
+      "unknown": "Yıldırımdan korunma sisteminin varlığı ve durumu yerinde doğrulanmalıdır.",
+      "none": "Kurulu bir yıldırımdan korunma sistemi bulunmuyor; ihtiyaç risk analiziyle belirlenmelidir."
+    },
+    "spd": {
+      "unknown": "Aşırı gerilim koruma cihazlarının varlığı ve uygunluğu doğrulanmalıdır.",
+      "none": "SPD bulunmadığından cihaz ve sistemler aşırı gerilimlere açıktır."
+    },
+    "earthing": {
+      "unknown": "Topraklama sisteminin son durumu ölçümle doğrulanmalıdır.",
+      "notTested": "Periyodik ölçüm ve kontrol yapılmadığından topraklamanın durumu izlenemiyor."
+    }
+  },
+  "cta": {
+    "eyebrow": "Risk ön değerlendirmesi",
+    "title": "Yapınız ne kadar hazır?",
+    "text": "Birkaç soruyu yanıtlayın, öncelik düzeyinizi hemen görün.",
+    "action": "Ön değerlendirmeyi başlat"
+  },
+  "email": {
+    "visitorSubject": "{{brand}} | Yıldırım risk ön değerlendirme raporunuz",
+    "visitorIntro": "Web sitemizde paylaştığınız bilgilere göre hazırlanan ön değerlendirme raporunuz aşağıdadır.",
+    "companySubject": "Yeni risk ön değerlendirmesi: {{company}} ({{level}} öncelik)",
+    "companyTitle": "Yeni ön değerlendirme talebi",
+    "companyIntro": "Web sitesi üzerinden yeni bir talep geldi. Bu e-postayı yanıtladığınızda yanıt doğrudan talep sahibine gider.",
+    "contactTitle": "İletişim bilgileri",
+    "languageLabel": "Formun dili",
+    "languages": {
+      "tr": "Türkçe",
+      "en": "İngilizce"
+    },
+    "answersTitle": "Verilen yanıtlar",
+    "contactLine": "Sorularınız ve detaylı risk analizi için {{email}} adresine yazabilir veya bu e-postayı yanıtlayabilirsiniz.",
+    "ignoreLine": "Bu e-posta, {{brand}} web sitesindeki forma adresiniz yazıldığı için gönderildi. Talep size ait değilse dikkate almayın."
+  },
+  "privacy": {
+    "eyebrow": "Kişisel veriler",
+    "title": "Aydınlatma Metni",
+    "lead": "Risk ön değerlendirme formunda paylaştığınız kişisel verilerin nasıl işlendiği.",
+    "sections": {
+      "controller": {
+        "title": "Veri sorumlusu",
+        "text": "6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) kapsamında veri sorumlusu {{brand}} firmasıdır."
+      },
+      "data": {
+        "title": "İşlenen veriler",
+        "text": "Ad soyad, firma adı, e-posta adresi, isteğe bağlı telefon numarası ve yapınıza ilişkin form yanıtları."
+      },
+      "purpose": {
+        "title": "İşleme amacı ve hukuki sebep",
+        "text": "Verileriniz; ön değerlendirme sonucunun size iletilmesi ve talebinizle ilgili sizinle iletişime geçilmesi amacıyla, açık rızanıza dayanılarak işlenir."
+      },
+      "transfer": {
+        "title": "Aktarım",
+        "text": "Veriler, sitenin barındırılması ve e-postaların gönderilmesi için yararlanılan, sunucuları yurt dışında bulunabilen hizmet sağlayıcılar (Vercel ve Resend) üzerinden işlenir. Bunun dışında yasal zorunluluklar hariç üçüncü kişilerle paylaşılmaz."
+      },
+      "retention": {
+        "title": "Saklama",
+        "text": "Web sitesi form verilerini bir veritabanında saklamaz. Veriler, talebinize ilişkin e-posta yazışmalarında, talebin sonuçlanması ve yasal yükümlülükler için gereken süre boyunca tutulur."
+      },
+      "rights": {
+        "title": "Haklarınız",
+        "text": "KVKK’nın 11. maddesi uyarınca verilerinize erişme, düzeltilmesini veya silinmesini isteme, işlemeye itiraz etme ve rızanızı geri alma haklarına sahipsiniz. Başvurularınızı {{email}} adresine iletebilirsiniz."
+      }
+    }
+  },
+  "article": {
+    "title": "IEC 62305-2:2024’e Göre Yıldırım Risk Analizi Neden Yapılmalıdır?",
+    "intro": {
+      "question": "Bir tesiste yıldırım, insan güvenliğini, yapıyı ve kritik sistemlerin çalışmasını nasıl etkileyebilir?",
+      "body": "Yıldırımdan korunma tasarımı bu soruyla başlar. IEC 62305-2:2024 risk analizi, yapıya ve tesise özgü verilerle hangi koruma önlemlerine ihtiyaç duyulduğunu ve bu önlemlerin riski ne ölçüde azalttığını değerlendirmeyi sağlar."
+    },
+    "changes": {
+      "title": "2024 baskısında neler değişti?",
+      "items": {
+        "singleRisk": {
+          "title": "Tek risk (R).",
+          "text": "İnsanların yaralanması veya hayatını kaybetmesi ile yangın gibi fiziksel hasarlardan doğan kayıplar, ilgili risk bileşenleri üzerinden tek bir risk değeri altında değerlendirilir."
+        },
+        "frequency": {
+          "title": "Hasar sıklığı (F).",
+          "text": "Elektrik ve elektronik sistemlerde hizmet kesintisine yol açabilecek yıldırım kaynaklı hasarların beklenen yıllık sıklığı ayrıca değerlendirilir. Bu değerlendirme, üretim hatları, otomasyon sistemleri ve veri merkezleri gibi kesintinin önemli olduğu tesislerde tasarım kararlarına yön verir."
+        },
+        "density": {
+          "title": "Yere yıldırım temas noktası yoğunluğu (N<sub>SG</sub>).",
+          "text": "Tehlikeli olayların beklenen yıllık sayısı hesaplanırken önceki baskıdaki yıldırım boşalması yoğunluğu N<sub>G</sub> yerine, kilometrekare başına yıllık yere temas noktası sayısı kullanılır."
+        },
+        "warning": {
+          "title": "Fırtına uyarı sistemleri (TWS).",
+          "text": "IEC 62793’e uygun bir uyarı sistemiyle devreye alınan geçici tedbirler, açık alandaki kişilere doğrudan yıldırım isabeti dâhil belirli risk bileşenlerini azaltmak için hesaba katılabilir."
+        }
+      }
+    },
+    "method": {
+      "title": "Risk nasıl hesaplanır?",
+      "intro": "Her risk bileşeni için temel hesap mantığı tehlikeli olay sayısı × hasar olasılığı × kayıp büyüklüğü şeklindedir. Yapıya ve yapının yakınına düşen yıldırımlar ile tesise giren hatlara ve bu hatların yakınına düşen yıldırımlar ayrı ayrı ele alınır. Toplam risk R, yapıya ve varsa risk bölgelerine uygulanabilen bileşenlerin toplanmasıyla elde edilir.",
+      "formulaIntro": "Yapıya doğrudan yıldırım isabetinden kaynaklanan tehlikeli olayların beklenen yıllık sayısı şu bağıntıyla hesaplanır:",
+      "formulaText": "Burada A<sub>D</sub> yapının eşdeğer toplama alanını (m²), C<sub>D</sub> çevredeki yapıların ve konumun etkisini yansıtan konum katsayısını, N<sub>SG</sub> ise yerel yıldırım temas noktası yoğunluğunu ifade eder.",
+      "factors": "Hesapta yapının kullanım amacı, bina içinde ve açık alanlarda bulunan kişiler, yangın ve patlama riski, enerji ve haberleşme hatları, iç sistemlerin kritikliği ve mevcut koruma önlemleri değerlendirilir. Böylece hangi risk bileşeninin sonucu belirlediği ve hangi önlemin riski azaltacağı görülebilir."
+    },
+    "design": {
+      "title": "Hesap sonucu tasarıma nasıl yansır?",
+      "items": {
+        "within": "R ≤ R<sub>T</sub> ise değerlendirilen senaryoda risk, tolere edilebilir sınır içindedir.",
+        "above": "R > R<sub>T</sub> ise etkili koruma önlemleri seçilir ve risk yeniden hesaplanır.",
+        "continuity": "Hizmet sürekliliği açısından hasar sıklığı F, ilgili tolere edilebilir hasar sıklığı F<sub>T</sub> ile ayrıca karşılaştırılır."
+      },
+      "text": "Topraklama direnci, bina yüksekliği ve katalogda belirtilen koruma yarıçapı, tek başına bir tesisin yıldırımdan korunma ihtiyacını belirlemeye yetmez. Risk analizi, dış yıldırımdan korunma sistemi (LPS), eşpotansiyel kuşaklama ve koordineli aşırı gerilim koruması (SPD) gibi önlemlerin hangi ihtiyaç için seçileceğini ortaya koyar."
+    },
+    "closing": {
+      "service": "{{brand}} olarak tesisinizde saha keşfi yapıyor, IEC 62305-2:2024 kapsamında yıldırım risk analizini hazırlıyor ve sonuçları uygulanabilir koruma önlemlerine dönüştürüyoruz.",
+      "contact": "Tesisinizin mevcut korumasını değerlendirmek veya yeni projeniz için teklif almak üzere <mail>{{email}}</mail> adresinden bize ulaşabilirsiniz."
+    }
+  }
+}

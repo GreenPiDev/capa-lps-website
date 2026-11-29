@@ -3,7 +3,7 @@ import { createContext, type RefObject, useContext, useEffect } from 'react';
 
 export const SmoothScrollContext = createContext<RefObject<Lenis | null> | null>(null);
 
-function useSmoothScroll(): RefObject<Lenis | null> {
+export function useSmoothScroll(): RefObject<Lenis | null> {
   const context = useContext(SmoothScrollContext);
   if (!context) throw new Error('useSmoothScroll, SmoothScrollProvider içinde kullanılmalı.');
   return context;

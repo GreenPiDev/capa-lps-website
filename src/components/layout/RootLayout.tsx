@@ -2,10 +2,11 @@ import { useEffect, useLayoutEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Outlet, useLocation } from 'react-router';
 import { ScrollTrigger } from '../../animations/gsap';
-import { getRouteKey, isServiceId, MAIN_CONTENT_ID } from '../../content/navigation';
+import { getRouteKey, isProductKey, isServiceId, MAIN_CONTENT_ID, PRODUCT_KEYS } from '../../content/navigation';
 import { SITE } from '../../content/site';
 import { getLocaleFromPathname } from '../../i18n/locale';
 import { SmoothScrollProvider } from '../../providers/SmoothScrollProvider';
+import { CustomCursor } from './CustomCursor/CustomCursor';
 import { Footer } from './Footer/Footer';
 import { Header } from './Header/Header';
 import { PageTransition } from './PageTransition/PageTransition';
@@ -53,10 +54,13 @@ export function RootLayout() {
 
   // Sayfa değişince odak yeni içeriğe taşınır (ekran okuyucu ve klavye kullanımı için).
   useEffect(() => {
-    if (previousRouteRef.current === routeId) return;
+    const previous = previousRouteRef.current;
+    if (previous === routeId) return;
     previousRouteRef.current = routeId;
+    // Ürün sekmeleri arasında odak sekmede kalır.
+    if (isProductKey(routeKey) && PRODUCT_KEYS.some((key) => key === previous)) return;
     mainRef.current?.focus({ preventScroll: true });
-  }, [routeId]);
+  }, [routeId, routeKey]);
 
   return (
     <SmoothScrollProvider routeId={routeId}>
@@ -72,6 +76,7 @@ export function RootLayout() {
       <Footer />
       <PageTransition />
       <Preloader />
+      <CustomCursor />
     </SmoothScrollProvider>
   );
 }

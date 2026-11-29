@@ -1,9 +1,57 @@
 .catalog {
+  position: relative;
+  isolation: isolate;
+
+  /* Sekme satırlarının kapladığı yükseklik; kitap ölçüsünden düşülür. */
+  --catalog-offset: 110px;
+
   min-height: 100svh;
   padding: calc(var(--header-height) + env(safe-area-inset-top) + 8px)
     max(var(--gutter), env(safe-area-inset-right)) clamp(32px, 6vw, 80px)
     max(var(--gutter), env(safe-area-inset-left));
   background: linear-gradient(180deg, var(--color-night), var(--color-navy));
+}
+
+.pending {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  max-width: 48rem;
+  margin-inline: auto;
+  padding-block: clamp(48px, 12vh, 144px);
+  text-align: center;
+}
+
+.status {
+  margin-top: 8px;
+  color: var(--color-cyan);
+  font-size: clamp(1.125rem, 1rem + 0.6vw, 1.5rem);
+  font-weight: 500;
+}
+
+.note {
+  color: var(--color-mist);
+  line-height: 1.6;
+}
+
+/*
+ * Marka logosu: sol üstte, içeriğin arkasında duran tek renkli saydam gölge.
+ * Farklı oranlardaki logolar aynı kutuya sol üstten hizalanarak sığdırılır.
+ */
+.watermark {
+  position: absolute;
+  z-index: -1;
+  top: calc(var(--header-height) + env(safe-area-inset-top) + 8px);
+  left: max(var(--gutter), env(safe-area-inset-left));
+  width: min(68%, 720px);
+  height: clamp(140px, 36vh, 360px);
+  object-fit: contain;
+  object-position: left top;
+  filter: brightness(0) invert(1);
+  opacity: 0.08;
+  pointer-events: none;
+  user-select: none;
 }
 
 /* Dar ekranda kitabın ilk ekrana sığması için yalnızca başlık ve indirme düğmeleri görünür. */
@@ -62,6 +110,10 @@ p.eyebrow,
 }
 
 @media (min-width: 600px) {
+  .catalog {
+    --catalog-offset: 64px;
+  }
+
   .lead {
     display: block;
     max-width: 36rem;
@@ -84,6 +136,10 @@ p.eyebrow,
 
 /* Geniş ekranda bütün ölçüler, bulunduğu alanın genişliğine göre ölçeklenir. */
 @media (min-width: 900px) {
+  .catalog {
+    --catalog-offset: 80px;
+  }
+
   p.eyebrow {
     display: flex;
     margin-bottom: clamp(12px, 2.4vh, 28px);

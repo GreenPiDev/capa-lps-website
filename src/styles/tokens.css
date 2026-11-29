@@ -11,6 +11,9 @@
 
   --gutter: clamp(20px, 4.5vw, 72px);
 
+  /* Ortalanmış tek sütunlu sayfaların içerik genişliği. */
+  --content-width: 60rem;
+
   --header-height: clamp(72px, 4vw + 56px, 96px);
   --section-space: clamp(56px, 9vw, 144px);
 
@@ -22,6 +25,7 @@
   --z-skip-link: 40;
   --z-page-transition: 50;
   --z-preloader: 60;
+  --z-cursor: 70;
 
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --duration-fast: 0.3s;

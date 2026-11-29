@@ -2,7 +2,7 @@ import type { CSSProperties } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useLocation } from 'react-router';
 import { CONTACT } from '../../../content/contact';
-import { getRouteKey, isServiceId, NAV_KEYS, ROUTES } from '../../../content/navigation';
+import { getRouteKey, getSection, HEADER_KEYS, ROUTES } from '../../../content/navigation';
 import { getLocaleFromPathname } from '../../../i18n/locale';
 import styles from './MobileMenu.module.css';
 
@@ -17,13 +17,13 @@ export function MobileMenu({ id, isOpen, onNavigate }: MobileMenuProps) {
   const { pathname } = useLocation();
   const locale = getLocaleFromPathname(pathname);
   const routeKey = getRouteKey(pathname);
-  const section = isServiceId(routeKey) ? 'services' : routeKey;
+  const section = getSection(routeKey);
 
   return (
     <div id={id} className={styles.menu} data-open={isOpen} inert={!isOpen} data-lenis-prevent>
       <nav aria-label={t('nav.label')}>
         <ul className={styles.list}>
-          {NAV_KEYS.map((key, index) => (
+          {HEADER_KEYS.map((key, index) => (
             <li key={key} className={styles.item} style={{ '--index': index } as CSSProperties}>
               <Link
                 className={styles.link}

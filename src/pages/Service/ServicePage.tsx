@@ -11,6 +11,7 @@ import type { ServiceId } from '../../content/navigation';
 import { getServiceCopy } from '../../content/serviceCopy';
 import { getService } from '../../content/services';
 import type { Locale } from '../../i18n/locale';
+import { AssessmentCta } from '../../sections/AssessmentCta/AssessmentCta';
 import { Closing } from '../../sections/Closing/Closing';
 import { OtherServices } from '../../sections/OtherServices/OtherServices';
 import styles from './ServicePage.module.css';
@@ -101,6 +102,8 @@ export function ServicePage({ id }: { id: ServiceId }) {
           ))}
         </ol>
       </section>
+
+      {id === 'risk' && <AssessmentCta />}
 
       {(copy.highlight || copy.outcome) && (
         <section className={styles.notes}>

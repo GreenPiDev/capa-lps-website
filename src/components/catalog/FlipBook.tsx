@@ -10,9 +10,8 @@ import {
 import { useTranslation } from 'react-i18next';
 import { gsap, MEDIA, MOTION, ScrollTrigger, useGSAP } from '../../animations/gsap';
 import { onPageReveal } from '../../animations/pageGate';
-import { CATALOG_PAGE_COUNT, CATALOG_SECTIONS, catalogPageImage } from '../../content/catalog';
+import type { Catalog } from '../../content/catalog';
 import { useMediaQuery } from '../../hooks/useMediaQuery';
-import type { Locale } from '../../i18n/locale';
 import styles from './FlipBook.module.css';
 import { PageImage } from './PageImage';
 import { PageZoom } from './PageZoom';
@@ -46,15 +45,16 @@ interface Drag {
 }
 
 interface FlipBookProps {
-  locale: Locale;
+  catalog: Catalog;
   // Kapalı kitapta ikisi de kapağın yanında durur. Kitap açılınca çok geniş ekranda biri sola, diğeri sağa,
   // daha dar ekranda ikisi birden kitabın altına kayar.
   heading: ReactNode;
   actions: ReactNode;
 }
 
-export function FlipBook({ locale, heading, actions }: FlipBookProps) {
+export function FlipBook({ catalog, heading, actions }: FlipBookProps) {
   const { t } = useTranslation();
+  const { pageCount, sections } = catalog;
   const isSpread = useMediaQuery(SPREAD_QUERY);
   const isWide = useMediaQuery(WIDE_QUERY);
   const rootRef = useRef<HTMLDivElement>(null);
@@ -78,8 +78,8 @@ export function FlipBook({ locale, heading, actions }: FlipBookProps) {
     setTurn(null);
   }
 
-  const start = viewStart(turn ? turn.to : page, isSpread);
-  const faces = facesOf(start, isSpread);
+  const start = viewStart(turn ? turn.to : page, isSpread, pageCount);
+  const faces = facesOf(start, isSpread, pageCount);
 
   const isOpen = start !== 1;
 
@@ -177,7 +177,7 @@ export function FlipBook({ locale, heading, actions }: FlipBookProps) {
 
   /** Hedef görünüme geçer; `animate` kapalıysa veya hareket azaltılmışsa sayfa doğrudan değişir. */
   const go = (target: number, from: number, animate = true) => {
-    const to = viewStart(target, isSpread);
+    const to = viewStart(target, isSpread, pageCount);
     if (to === from) return;
     setPage(from);
     if (!animate || window.matchMedia(MEDIA.reduced).matches) {
@@ -192,7 +192,7 @@ export function FlipBook({ locale, heading, actions }: FlipBookProps) {
 
   // Süren bir çevirme varken gelen istek, o çevirmenin hedefinden devam eder.
   const step = (direction: 1 | -1) => {
-    const target = (direction === 1 ? nextStart : previousStart)(start, isSpread);
+    const target = (direction === 1 ? nextStart : previousStart)(start, isSpread, pageCount);
     if (target !== null) go(target, start);
   };
 
@@ -236,18 +236,18 @@ export function FlipBook({ locale, heading, actions }: FlipBookProps) {
 
   // Komşu görünümlerin görselleri önceden indirilir, çevirirken boş sayfa görünmez.
   useEffect(() => {
-    [previousStart(start, isSpread), nextStart(start, isSpread)].forEach((neighbour) => {
+    [previousStart(start, isSpread), nextStart(start, isSpread, pageCount)].forEach((neighbour) => {
       if (neighbour === null) return;
-      Object.values(facesOf(neighbour, isSpread)).forEach((number: number | null) => {
+      Object.values(facesOf(neighbour, isSpread, pageCount)).forEach((number: number | null) => {
         if (number === null) return;
         const image = new Image();
-        const source = catalogPageImage(locale, number);
+        const source = catalog.pageImage(number);
         image.sizes = PAGE_SIZES;
         image.srcset = source.srcSet;
         image.src = source.src;
       });
     });
-  }, [start, isSpread, locale]);
+  }, [start, isSpread, pageCount, catalog]);
 
   const handlePointerDown = (event: PointerEvent<HTMLDivElement>) => {
     if (!event.isPrimary || event.button !== 0) return;
@@ -261,9 +261,9 @@ export function FlipBook({ locale, heading, actions }: FlipBookProps) {
 
     if (!drag.active) {
       if (Math.abs(dx) < DRAG_START || Math.abs(dx) < Math.abs(event.clientY - drag.y)) return;
-      const current = turn ? turn.to : viewStart(page, isSpread);
+      const current = turn ? turn.to : viewStart(page, isSpread, pageCount);
       const direction = dx < 0 ? 1 : -1;
-      const target = (direction === 1 ? nextStart : previousStart)(current, isSpread);
+      const target = (direction === 1 ? nextStart : previousStart)(current, isSpread, pageCount);
       if (target === null) return;
       drag.active = true;
       drag.direction = direction;
@@ -306,7 +306,7 @@ export function FlipBook({ locale, heading, actions }: FlipBookProps) {
       ArrowRight: () => step(1),
       ArrowLeft: () => step(-1),
       Home: () => go(1, start, false),
-      End: () => go(CATALOG_PAGE_COUNT, start, false),
+      End: () => go(pageCount, start, false),
     };
     const action = actions[event.key];
     if (!action) return;
@@ -316,12 +316,12 @@ export function FlipBook({ locale, heading, actions }: FlipBookProps) {
 
   // Geniş ekranda iki sayfa birlikte göründüğü için sürgünün tek adımı bir sonraki görünüme geçirir.
   const handleSlider = (target: number) => {
-    if (viewStart(target, isSpread) === start && target !== visible[0]) step(target > visible[0] ? 1 : -1);
+    if (viewStart(target, isSpread, pageCount) === start && target !== visible[0]) step(target > visible[0] ? 1 : -1);
     else go(target, start, false);
   };
 
   // Çevirme sırasında alttaki sayfalar ve dönen yaprağın iki yüzü.
-  const fromFaces = turn ? facesOf(turn.from, isSpread) : null;
+  const fromFaces = turn ? facesOf(turn.from, isSpread, pageCount) : null;
   let under = faces;
   let front: number | null = null;
   let back: number | null = null;
@@ -342,10 +342,10 @@ export function FlipBook({ locale, heading, actions }: FlipBookProps) {
 
   const visible = [faces.left, faces.right].filter((number): number is number => number !== null);
   const label = visible.join('–');
-  const activeSection = [...CATALOG_SECTIONS].reverse().find((section) => section.start <= Math.max(...visible));
+  const activeSection = [...sections].reverse().find((section) => section.start <= Math.max(...visible));
 
   const renderFace = (number: number | null) =>
-    number === null ? null : <PageImage key={number} locale={locale} page={number} sizes={PAGE_SIZES} />;
+    number === null ? null : <PageImage key={number} catalog={catalog} page={number} sizes={PAGE_SIZES} />;
 
   return (
     <div ref={rootRef} className={styles.viewer} data-open={isOpen}>
@@ -362,24 +362,10 @@ export function FlipBook({ locale, heading, actions }: FlipBookProps) {
         </div>
       </div>
 
-      <ul className={styles.sections} aria-label={t('catalog.sectionsLabel')} data-enter>
-        {CATALOG_SECTIONS.map((section) => (
-          <li key={section.id}>
-            <button
-              type="button"
-              className={styles.section}
-              aria-current={activeSection?.id === section.id ? 'true' : undefined}
-              onClick={() => go(section.start, start)}
-            >
-              {t(`home.catalog.categories.${section.id}`)}
-            </button>
-          </li>
-        ))}
-      </ul>
-
       <div ref={stageRef} className={styles.stage} data-enter>
         <div
           className={styles.book}
+          data-cursor="drag"
           data-spread={isSpread}
           tabIndex={0}
           role="group"
@@ -431,29 +417,43 @@ export function FlipBook({ locale, heading, actions }: FlipBookProps) {
             className={styles.slider}
             type="range"
             min={1}
-            max={CATALOG_PAGE_COUNT}
+            max={pageCount}
             value={visible[0]}
             onChange={(event) => handleSlider(Number(event.target.value))}
             aria-label={t('catalog.sliderLabel')}
           />
-          <p aria-live="polite">{t('catalog.position', { page: label, total: CATALOG_PAGE_COUNT })}</p>
+          <p aria-live="polite">{t('catalog.position', { page: label, total: pageCount })}</p>
         </div>
 
         <button
           type="button"
           className={styles.arrow}
           onClick={() => step(1)}
-          disabled={nextStart(start, isSpread) === null}
+          disabled={nextStart(start, isSpread, pageCount) === null}
           aria-label={t('catalog.next')}
         >
           <span aria-hidden="true">→</span>
         </button>
 
         <div className={styles.zoom}>
-          <PageZoom locale={locale} page={visible[0]} onPageChange={(target) => go(target, start, false)} />
+          <PageZoom catalog={catalog} page={visible[0]} onPageChange={(target) => go(target, start, false)} />
         </div>
       </div>
 
+      <ul className={styles.sections} aria-label={t('catalog.sectionsLabel')} data-enter>
+        {sections.map((section) => (
+          <li key={section.label}>
+            <button
+              type="button"
+              className={styles.section}
+              aria-current={activeSection?.label === section.label ? 'true' : undefined}
+              onClick={() => go(section.start, start)}
+            >
+              {t(section.label)}
+            </button>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }

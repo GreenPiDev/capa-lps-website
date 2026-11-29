@@ -1,0 +1,23 @@
+.content {
+  display: grid;
+  gap: 40px;
+  padding: var(--section-space) max(var(--gutter), env(safe-area-inset-right)) var(--section-space)
+    max(var(--gutter), env(safe-area-inset-left));
+  background: var(--color-navy);
+}
+
+.content section {
+  max-width: 44rem;
+}
+
+.content h2 {
+  margin: 0 0 12px;
+  font-size: 1.35rem;
+  font-weight: 600;
+}
+
+.content p {
+  color: var(--color-mist);
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}

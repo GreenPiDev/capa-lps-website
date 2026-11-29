@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { type ReactNode, useRef } from 'react';
 import { gsap, MEDIA, MOTION, SplitText, useGSAP } from '../../../animations/gsap';
 import { isPageCovered, onPageReveal } from '../../../animations/pageGate';
 import { BOLT_PATH } from '../../ui/boltPath';
@@ -8,10 +8,14 @@ interface PageHeroProps {
   eyebrow: string;
   title: string;
   lead: string;
+  /** Giriş metninin altında kısa uyarı. */
+  note?: string;
+  /** Metnin altındaki ana içerik; verilirse bölüm ortalanmış tek sütun olur. */
+  children?: ReactNode;
 }
 
 /** İç sayfaların ortak girişi: satır satır açılan başlık ve kaydırdıkça ayrışan arka plan. */
-export function PageHero({ eyebrow, title, lead }: PageHeroProps) {
+export function PageHero({ eyebrow, title, lead, note, children }: PageHeroProps) {
   const rootRef = useRef<HTMLElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
 
@@ -66,21 +70,33 @@ export function PageHero({ eyebrow, title, lead }: PageHeroProps) {
   );
 
   return (
-    <section ref={rootRef} className={styles.hero} aria-labelledby="page-title">
+    <section
+      ref={rootRef}
+      className={children ? `${styles.hero} ${styles.centered}` : styles.hero}
+      aria-labelledby="page-title"
+    >
       <div className={styles.backdrop} data-parallax aria-hidden="true">
         <svg className={styles.bolt} viewBox="0 0 600 1000">
           <path d={BOLT_PATH} />
         </svg>
       </div>
-      <p className={styles.eyebrow} data-fade>
-        {eyebrow}
-      </p>
-      <h1 ref={titleRef} id="page-title" className={styles.title}>
-        {title}
-      </h1>
-      <p className={styles.lead} data-fade>
-        {lead}
-      </p>
+      <div className={styles.intro}>
+        <p className={styles.eyebrow} data-fade>
+          {eyebrow}
+        </p>
+        <h1 ref={titleRef} id="page-title" className={styles.title}>
+          {title}
+        </h1>
+        <p className={styles.lead} data-fade>
+          {lead}
+        </p>
+        {note && (
+          <p className={styles.note} data-fade>
+            {note}
+          </p>
+        )}
+      </div>
+      {children && <div className={styles.body}>{children}</div>}
     </section>
   );
 }

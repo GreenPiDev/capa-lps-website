@@ -1,13 +1,12 @@
 import { useTranslation } from 'react-i18next';
-import { catalogPageImage } from '../../content/catalog';
-import type { Locale } from '../../i18n/locale';
+import type { Catalog } from '../../content/catalog';
 
-export function PageImage({ locale, page, sizes }: { locale: Locale; page: number; sizes: string }) {
+export function PageImage({ catalog, page, sizes }: { catalog: Catalog; page: number; sizes: string }) {
   const { t } = useTranslation();
 
   return (
     <img
-      {...catalogPageImage(locale, page)}
+      {...catalog.pageImage(page)}
       sizes={sizes}
       alt={t('catalog.pageAlt', { page })}
       decoding="sync"

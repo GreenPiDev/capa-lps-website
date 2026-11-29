@@ -1,21 +1,20 @@
 import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { CATALOG_PAGE_COUNT } from '../../content/catalog';
+import type { Catalog } from '../../content/catalog';
 import { useScrollLock } from '../../hooks/useSmoothScroll';
-import type { Locale } from '../../i18n/locale';
 import button from '../ui/Button.module.css';
 import viewer from '../ui/ImageViewer.module.css';
 import { PageImage } from './PageImage';
 import styles from './PageZoom.module.css';
 
 interface PageZoomProps {
-  locale: Locale;
+  catalog: Catalog;
   page: number;
   onPageChange: (page: number) => void;
 }
 
 /** Tabloları rahat okumak için tek sayfayı tam ekran açar; yakınlaştırılıp gezilebilir. */
-export function PageZoom({ locale, page, onPageChange }: PageZoomProps) {
+export function PageZoom({ catalog, page, onPageChange }: PageZoomProps) {
   const { t } = useTranslation();
   const dialogRef = useRef<HTMLDialogElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
@@ -69,7 +68,7 @@ export function PageZoom({ locale, page, onPageChange }: PageZoomProps) {
         </div>
 
         <div ref={stageRef} className={styles.stage} data-zoomed={isZoomed} tabIndex={0}>
-          {current !== null && <PageImage locale={locale} page={current} sizes="200vw" />}
+          {current !== null && <PageImage catalog={catalog} page={current} sizes="200vw" />}
         </div>
 
         {current !== null && (
@@ -83,11 +82,11 @@ export function PageZoom({ locale, page, onPageChange }: PageZoomProps) {
             >
               <span aria-hidden="true">←</span>
             </button>
-            <p>{t('catalog.position', { page: current, total: CATALOG_PAGE_COUNT })}</p>
+            <p>{t('catalog.position', { page: current, total: catalog.pageCount })}</p>
             <button
               type="button"
               className={viewer.control}
-              disabled={current >= CATALOG_PAGE_COUNT}
+              disabled={current >= catalog.pageCount}
               onClick={() => show(current + 1)}
               aria-label={t('catalog.next')}
             >

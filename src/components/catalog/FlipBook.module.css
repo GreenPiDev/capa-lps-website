@@ -5,7 +5,7 @@
  */
 .viewer {
   /* Kitap hem genişliğe hem ekran yüksekliğine sığar, ilk ekranda tamamı görünür. */
-  --book: min(100%, max(220px, (100svh - var(--header-height) - 250px) * 0.7075));
+  --book: min(100%, max(220px, (100svh - var(--header-height) - var(--catalog-offset, 0px) - 250px) * 0.7075));
 
   display: grid;
   grid-template-areas:
@@ -258,7 +258,7 @@
 /* Yatay telefon: yükseklik az olduğu için başlık ve kitap yan yana durur. */
 @media (max-width: 899.98px) and (orientation: landscape) and (max-height: 599.98px) {
   .viewer {
-    --book: min(100%, max(180px, (100svh - var(--header-height) - 24px) * 0.7075));
+    --book: min(100%, max(180px, (100svh - var(--header-height) - var(--catalog-offset, 0px) - 24px) * 0.7075));
 
     grid-template-areas:
       'heading book'
@@ -283,13 +283,13 @@
   /* Orta sütun kitabın kendisidir. Kitap iki satıra yayıldığı için başlık ve eylemler dikeyde ortalanır. */
   .viewer {
     --book: 100%;
-    --book-column: max(560px, (100svh - var(--header-height) - 160px) * 1.415);
+    --book-column: max(560px, (100svh - var(--header-height) - var(--catalog-offset, 0px) - 160px) * 1.415);
 
     grid-template-areas:
-      '. sections .'
       '. book .'
       '. book .'
       '. controls .'
+      '. sections .'
       '. heading .'
       '. actions .';
     grid-template-columns: minmax(0, 1fr) minmax(0, var(--book-column)) minmax(0, 1fr);
@@ -305,12 +305,12 @@
   }
 
   .viewer[data-open='false'] .heading {
-    grid-area: 2 / 2;
+    grid-area: 1 / 2;
     align-self: end;
   }
 
   .viewer[data-open='false'] .actions {
-    grid-area: 3 / 2;
+    grid-area: 2 / 2;
     align-self: start;
   }
 
@@ -344,10 +344,10 @@
     --side: clamp(220px, 19vw, 360px);
 
     grid-template-areas:
-      '. sections .'
       '. book .'
       '. book .'
-      '. controls .';
+      '. controls .'
+      '. sections .';
     grid-template-columns:
       minmax(var(--side), 1fr)
       minmax(0, var(--book-column))
@@ -360,13 +360,13 @@
    * Yan sütunlar yalnızca kitabın iki yanında yer ayırır.
    */
   .viewer[data-open] .heading {
-    grid-area: 2 / 2;
+    grid-area: 1 / 2;
     align-self: end;
     padding-top: 0;
   }
 
   .viewer[data-open] .actions {
-    grid-area: 3 / 2;
+    grid-area: 2 / 2;
     align-self: start;
   }
 

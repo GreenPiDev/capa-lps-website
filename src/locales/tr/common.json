@@ -11,9 +11,12 @@
     "label": "Ana menü",
     "items": {
       "home": "Ana Sayfa",
+      "assessment": "Risk Ön Değerlendirmesi",
+      "privacy": "Aydınlatma Metni",
       "about": "Hakkımızda",
       "services": "Hizmetler",
       "products": "Ürünler",
+      "blog": "Blog",
       "contact": "İletişim"
     }
   },
@@ -42,9 +45,37 @@
       "title": "Ürünler | {{brand}}",
       "description": "{{brand}} yıldırımdan korunma ve topraklama malzemeleri kataloğu."
     },
+    "productsDehn": {
+      "title": "DEHN Parafudr ve Yıldırımdan Korunma Ürünleri | {{brand}}",
+      "description": "DEHN Parafudr ve Yıldırımdan Korunma Ürünleri: {{brand}} ürün katalogları."
+    },
+    "productsCitel": {
+      "title": "CITEL Parafudr Ürünleri | {{brand}}",
+      "description": "CITEL Parafudr Ürünleri: {{brand}} ürün katalogları."
+    },
+    "productsAitefuse": {
+      "title": "AITEFUSE Sigorta Ürünleri | {{brand}}",
+      "description": "AITEFUSE Sigorta Ürünleri: {{brand}} ürün katalogları."
+    },
+    "productsTe": {
+      "title": "TE Connectivity Ürünleri | {{brand}}",
+      "description": "TE Connectivity Ürünleri: {{brand}} ürün katalogları."
+    },
+    "blog": {
+      "title": "Blog | {{brand}}",
+      "description": "{{brand}} blog sayfası yapım aşamasındadır."
+    },
     "contact": {
       "title": "İletişim | {{brand}}",
       "description": "{{brand}} ile iletişime geçin."
+    },
+    "assessment": {
+      "title": "Yıldırım Risk Ön Değerlendirmesi | {{brand}}",
+      "description": "Yapınızın yıldırım risk önceliğini birkaç soruda görün, raporunuzu e-postanıza alın."
+    },
+    "privacy": {
+      "title": "Aydınlatma Metni | {{brand}}",
+      "description": "Kişisel verilerin işlenmesine ilişkin aydınlatma metni."
     },
     "notFound": {
       "title": "Sayfa bulunamadı | {{brand}}",
@@ -64,8 +95,13 @@
     },
     "products": {
       "eyebrow": "Ürünler",
-      "title": "Yıldırımdan korunma ve topraklama malzemeleri.",
+      "title": "Çapa LPS Yıldırımdan Korunma Ürünleri",
       "lead": "Bağlantı elemanlarından yakalama uçlarına, ihtiyaç duyduğunuz malzemeler."
+    },
+    "blog": {
+      "eyebrow": "Blog",
+      "title": "Yıldırımdan korunma üzerine yazılar.",
+      "lead": "Sektörden bilgiler ve güncel paylaşımlar bu sayfada yer alacak."
     },
     "contact": {
       "eyebrow": "İletişim",
@@ -98,6 +134,11 @@
         "products": "Ürün ve teklif talebi"
       }
     }
+  },
+  "underConstruction": {
+    "title": "Bu sayfa yapım aşamasında.",
+    "text": "İçerikleri hazırlıyoruz, çok yakında burada olacak. Bilgi almak için bize ulaşabilirsiniz.",
+    "action": "Bize ulaşın"
   },
   "notFound": {
     "eyebrow": "404",
@@ -142,13 +183,6 @@
           "label": "Aşırı gerilim koruma cihazı temini"
         }
       }
-    },
-    "strip": {
-      "iec": "IEC 62305",
-      "ts": "TS EN 62305",
-      "risk": "Risk Analizi",
-      "earthing": "Topraklama",
-      "spd": "SPD Koruması"
     },
     "intro": {
       "eyebrow": "Çapa LPS",
@@ -503,6 +537,35 @@
       "tr": "Türkçe katalog",
       "en": "İngilizce katalog"
     },
-    "fileInfo": "PDF indir · {{size}} MB"
+    "fileInfo": "PDF indir · {{size}} MB",
+    "tabsLabel": "Ürün markaları",
+    "brand": {
+      "pendingTitle": "Katalog yakında eklenecek.",
+      "pendingText": "Bu markanın ürünleri için bize ulaşabilirsiniz.",
+      "contact": "Bize ulaşın"
+    },
+    "brands": {
+      "productsDehn": {
+        "title": "DEHN Parafudr ve Yıldırımdan Korunma Ürünleri",
+        "lead": "Aşırı gerilim koruması, yıldırımdan korunma ve topraklama ürünleri."
+      },
+      "productsCitel": {
+        "title": "CITEL Parafudr Ürünleri",
+        "lead": "CITEL parafudr ürün ailesi."
+      },
+      "productsAitefuse": {
+        "title": "AITEFUSE Sigorta Ürünleri",
+        "lead": "AITEFUSE sigorta ürün ailesi."
+      },
+      "productsTe": {
+        "title": "TE Connectivity Ürünleri",
+        "lead": "TE Connectivity ürün ailesi."
+      }
+    },
+    "sections": {
+      "surge": "Aşırı gerilim koruması",
+      "bonding": "Eşpotansiyel kuşaklama",
+      "lightning": "Yıldırımdan korunma ve topraklama"
+    }
   }
 }

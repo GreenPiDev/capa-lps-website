@@ -144,6 +144,7 @@ export function HeroScene() {
             <div ref={flashRef} className={styles.flash} />
             <div
               className={styles.canvas}
+              data-cursor="drag"
               data-visible={isReady && stage !== 'leaving'}
               role="img"
               aria-label={t(`home.hero.scene.${MODEL_KEYS[modelIndex]}`)}

@@ -44,6 +44,13 @@
   text-wrap: balance;
 }
 
+/* Ana sayfaya geçişte marka adı yerine logo görünür. */
+.logo {
+  display: block;
+  width: clamp(220px, 40vw, 440px);
+  height: auto;
+}
+
 .line {
   width: min(240px, 40vw);
   height: 2px;

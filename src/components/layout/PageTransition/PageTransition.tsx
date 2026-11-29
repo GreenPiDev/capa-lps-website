@@ -3,18 +3,20 @@ import { useTranslation } from 'react-i18next';
 import { type BlockerFunction, useBlocker } from 'react-router';
 import { gsap, MEDIA, MOTION, useGSAP } from '../../../animations/gsap';
 import { coverPage, revealPage } from '../../../animations/pageGate';
-import { getRouteKey, isServiceId } from '../../../content/navigation';
+import { getRouteKey, getSection, isProductKey, isServiceId } from '../../../content/navigation';
 import { SITE } from '../../../content/site';
 import { getLocaleFromPathname } from '../../../i18n/locale';
 import styles from './PageTransition.module.css';
 
 type Phase = 'idle' | 'entering' | 'covered' | 'leaving';
 
-// Dil değişiminde sayfa aynı kaldığı için perde çalışmaz.
+// Dil veya ürün sekmesi değişiminde sayfa aynı kaldığı için perde çalışmaz.
 const isPageChange: BlockerFunction = ({ currentLocation, nextLocation }) => {
   const current = getRouteKey(currentLocation.pathname) ?? currentLocation.pathname;
   const next = getRouteKey(nextLocation.pathname) ?? nextLocation.pathname;
-  return current !== next;
+  const isTabChange =
+    isProductKey(getRouteKey(currentLocation.pathname)) && isProductKey(getRouteKey(nextLocation.pathname));
+  return current !== next && !isTabChange;
 };
 
 /**
@@ -122,7 +124,10 @@ export function PageTransition() {
   const t = i18n.getFixedT(locale);
   let label: string = SITE.brand;
   if (isServiceId(routeKey)) label = t(`services.${routeKey}.title`);
-  else if (routeKey && routeKey !== 'home') label = t(`nav.items.${routeKey}`);
+  else {
+    const section = getSection(routeKey);
+    if (section && section !== 'home') label = t(`nav.items.${section}`);
+  }
 
   return (
     <div ref={rootRef} className={styles.curtain} aria-hidden="true">
@@ -130,7 +135,7 @@ export function PageTransition() {
       <div className={styles.panel} data-panel>
         <div className={styles.mask}>
           <span className={styles.label} data-label>
-            {label}
+            {routeKey === 'home' ? <img className={styles.logo} {...SITE.logo} alt="" /> : label}
           </span>
         </div>
         <span className={styles.line} data-line />
