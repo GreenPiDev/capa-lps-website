@@ -283,7 +283,7 @@
   /* Orta sütun kitabın kendisidir. Kitap iki satıra yayıldığı için başlık ve eylemler dikeyde ortalanır. */
   .viewer {
     --book: 100%;
-    --book-column: max(560px, (100svh - var(--header-height) - var(--catalog-offset, 0px) - 160px) * var(--page-ratio) * 2);
+    --book-column: max(792px * var(--page-ratio), (100svh - var(--header-height) - var(--catalog-offset, 0px) - 160px) * var(--page-ratio) * 2);
 
     grid-template-areas:
       '. book .'

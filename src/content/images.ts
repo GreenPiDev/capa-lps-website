@@ -6,7 +6,7 @@ export interface ResponsiveImage {
   height: number;
 }
 
-function responsive(base: string, widths: readonly number[], width: number, height: number): ResponsiveImage {
+export function responsive(base: string, widths: readonly number[], width: number, height: number): ResponsiveImage {
   const path = (size: number) => `${base}-${size}.webp`;
   return {
     src: path(widths[widths.length - 1]),

@@ -4,9 +4,15 @@
 }
 
 .header {
-  max-width: 48rem;
   margin: clamp(20px, 4vw, 48px) auto clamp(28px, 4vw, 56px);
   text-align: center;
+  container-type: inline-size;
+}
+
+/* Başlık her genişlikte tek satırdır; yazı boyutu alanın genişliğine göre küçülür. */
+.header h1 {
+  font-size: clamp(0.875rem, 5.6cqi, 3.5rem);
+  white-space: nowrap;
 }
 
 /* Son satır eksik kalırsa kapaklar ortalanır. */
@@ -65,7 +71,8 @@
 .cover img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  /* Oranı farklı olan broşür kapağı kırpılmaz, beyaz zeminde ortalanır. */
+  object-fit: contain;
   transition: transform var(--duration-base) var(--ease-out);
 }
 
@@ -85,14 +92,6 @@
   transition:
     background-color var(--duration-fast) var(--ease-out),
     color var(--duration-fast) var(--ease-out);
-}
-
-.name {
-  margin-bottom: 6px;
-  color: var(--color-cyan);
-  font-size: 12px;
-  font-weight: 500;
-  line-height: 1.35;
 }
 
 .title {
@@ -143,11 +142,7 @@
     row-gap: 44px;
   }
 
-  .name {
-    font-size: 13px;
-  }
-
-  .title {
+    .title {
     font-size: 13px;
   }
 
@@ -179,6 +174,45 @@
 
   .grid {
     --columns: 6;
+  }
+}
+
+/*
+ * Yatay hazır kapaklar: üzerlerindeki yazılar okunsun diye dar ekranda tek, geniş ekranda iki, çok geniş
+ * ekranda üç sütun. Ok işareti görseldeki ürünleri kapatacağı için gösterilmez.
+ */
+.grid[data-banners='true'] {
+  --columns: 1;
+  --gap-x: clamp(16px, 2.4vw, 32px);
+
+  row-gap: clamp(28px, 3vw, 44px);
+}
+
+.grid[data-banners='true'] .cover {
+  aspect-ratio: 16 / 9;
+}
+
+.grid[data-banners='true'] .badge {
+  display: none;
+}
+
+.grid[data-banners='true'] .card:hover img {
+  transform: none;
+}
+
+.grid[data-banners='true'] .card:active .cover::after {
+  opacity: 1;
+}
+
+@media (min-width: 760px) {
+  .grid[data-banners='true'] {
+    --columns: 2;
+  }
+}
+
+@media (min-width: 1600px) {
+  .grid[data-banners='true'] {
+    --columns: 3;
   }
 }
 

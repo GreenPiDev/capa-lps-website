@@ -94,7 +94,6 @@
       "lead": "Lightning protection services tailored to the characteristics and use of your structure."
     },
     "products": {
-      "eyebrow": "Products",
       "title": "Çapa LPS Lightning Protection Products",
       "lead": "The materials you need, from connectors to air-termination rods."
     },
@@ -583,7 +582,8 @@
       "power-generation": "SPDs for Power Generation",
       "security-systems": "SPDs for Security Systems",
       "water-treatment": "SPDs for Water and WWT",
-      "wireless": "SPDs for Wireless Installations"
+      "wireless": "SPDs for Wireless Installations",
+      "dac-us": "New DAC® US Series"
     }
   }
 }

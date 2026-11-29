@@ -94,7 +94,6 @@
       "lead": "Yapınızın özelliklerine ve kullanım amacına özel yıldırımdan korunma hizmetleri."
     },
     "products": {
-      "eyebrow": "Ürünler",
       "title": "Çapa LPS Yıldırımdan Korunma Ürünleri",
       "lead": "Bağlantı elemanlarından yakalama uçlarına, ihtiyaç duyduğunuz malzemeler."
     },
@@ -583,7 +582,8 @@
       "power-generation": "ELEKTRİK ÜRETİM TESİSLERİ İÇİN PARAFUDR SİSTEMLERİ",
       "security-systems": "GÜVENLİK SİSTEMLERİ İÇİN PARAFUDR SİSTEMLERİ",
       "water-treatment": "SU ARITMA SİSTEMLERİ İÇİN PARAFUDR SİSTEMLERİ",
-      "wireless": "HABERLEŞME KULELERİ VE TELSİZ SİSTEMLERİ İÇİN PARAFUDR SİSTEMLERİ"
+      "wireless": "HABERLEŞME KULELERİ VE TELSİZ SİSTEMLERİ İÇİN PARAFUDR SİSTEMLERİ",
+      "dac-us": "YENİ DAC SERİSİ PARAFUDR SİSTEMLERİ"
     }
   }
 }

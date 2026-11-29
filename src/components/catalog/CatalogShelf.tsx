@@ -8,19 +8,20 @@ import styles from './CatalogShelf.module.css';
 
 // `CatalogShelf.module.css` içindeki sütun sayılarıyla uyumludur.
 const COVER_SIZES = '(min-width: 1600px) 240px, (min-width: 900px) 280px, (min-width: 600px) 30vw, 45vw';
+const BANNER_SIZES = '(min-width: 1600px) 500px, (min-width: 760px) 50vw, 100vw';
 // İlk satırdaki kapaklar bekletilmeden indirilir.
 const EAGER_COUNT = 4;
 
 /** Birden fazla kataloğu olan sekmede kapaklar; her biri kendi kataloğunu açar. */
 export function CatalogShelf({ items, heading }: { items: readonly ShelfItem[]; heading: ReactNode }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  // Hazır kapakların üzerindeki yazılar Türkçedir; diğer dilde kataloğun kendi kapağı gösterilir.
+  const showBanners = i18n.language === 'tr';
   const rootRef = useRef<HTMLDivElement>(null);
 
   // Giriş: başlık yukarıdan iner, kapaklar görüş alanına girdikçe sırayla yükselir.
   useGSAP(
-    (_context, contextSafe) => {
-      if (!contextSafe) return;
-
+    () => {
       gsap.matchMedia().add(MEDIA.motion, () => {
         const cards = gsap.utils.toArray<HTMLElement>('[data-card]', rootRef.current);
         let triggers: ScrollTrigger[] = [];
@@ -35,7 +36,9 @@ export function CatalogShelf({ items, heading }: { items: readonly ShelfItem[]; 
         // `visibility` kullanılmaz; henüz görünmeyen kapak da klavyeyle odaklanabilir.
         gsap.set(cards, { y: 56, opacity: 0 });
 
-        const show = contextSafe((batch: Element[]) => {
+        // `contextSafe` ile sarılmaz: dış bağlam kendi alt bağlamına eklenir ve temizlik sonsuz döngüye girer.
+        // Bu tween'ler dönüş fonksiyonunda elle durdurulur.
+        const show = (batch: Element[]) => {
           gsap.to(batch, {
             y: 0,
             opacity: 1,
@@ -44,7 +47,7 @@ export function CatalogShelf({ items, heading }: { items: readonly ShelfItem[]; 
             stagger: MOTION.stagger,
             overwrite: true,
           });
-        });
+        };
         const cancel = onPageReveal(() => {
           intro.play();
           triggers = ScrollTrigger.batch(cards, { start: 'top 96%', once: true, onEnter: show });
@@ -66,36 +69,27 @@ export function CatalogShelf({ items, heading }: { items: readonly ShelfItem[]; 
         {heading}
       </div>
 
-      <ul className={styles.grid} aria-label={t('catalog.shelf.label')}>
-        {items.map(({ slug, name, catalog }, index) => {
-          const title = t(`catalog.citel.${slug}`);
-          return (
-            <li key={slug} className={styles.item} data-card>
-              <Link className={styles.card} to={{ search: `?catalog=${slug}` }} data-slug={slug}>
-                <span className={styles.cover}>
-                  {/* Kapağın adı hemen altında yazar. */}
-                  <img
-                    {...catalog.pageImage(1)}
-                    sizes={COVER_SIZES}
-                    alt=""
-                    loading={index < EAGER_COUNT ? 'eager' : 'lazy'}
-                    decoding="async"
-                  />
-                  <span className={styles.badge} aria-hidden="true">
-                    →
-                  </span>
+      <ul className={styles.grid} data-banners={showBanners} aria-label={t('catalog.shelf.label')}>
+        {items.map(({ slug, catalog, banner }, index) => (
+          <li key={slug} className={styles.item} data-card>
+            <Link className={styles.card} to={{ search: `?catalog=${slug}` }} data-slug={slug}>
+              <span className={styles.cover}>
+                {/* Kapağın adı hemen altında yazar. */}
+                <img
+                  {...(showBanners ? banner : catalog.pageImage(1))}
+                  sizes={showBanners ? BANNER_SIZES : COVER_SIZES}
+                  alt=""
+                  loading={index < EAGER_COUNT ? 'eager' : 'lazy'}
+                  decoding="async"
+                />
+                <span className={styles.badge} aria-hidden="true">
+                  →
                 </span>
-                {/* Sayfa dilindeki başlık özgün adla aynıysa ad tekrarlanmaz. */}
-                {title !== name && (
-                  <span className={styles.name} lang="en">
-                    {name}
-                  </span>
-                )}
-                <span className={styles.title}>{title}</span>
-              </Link>
-            </li>
-          );
-        })}
+              </span>
+              <span className={styles.title}>{t(`catalog.citel.${slug}`)}</span>
+            </Link>
+          </li>
+        ))}
       </ul>
     </div>
   );

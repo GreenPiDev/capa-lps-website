@@ -51,17 +51,15 @@ export function ProductsPage({ tab }: { tab: ProductKey }) {
 
   const brandTitle = tab === 'products' ? t('pages.products.title') : t(`catalog.brands.${tab}.title`);
   const title = selected ? t(`catalog.citel.${selected.slug}`) : brandTitle;
-  let lead = tab === 'products' ? t('pages.products.lead') : t(`catalog.brands.${tab}.lead`);
-  // Seçili katalogda başlığın altında özgün ad durur; başlıkla aynıysa gösterilmez.
-  if (selected) lead = selected.name === title ? '' : selected.name;
+  const brandLead = tab === 'products' ? t('pages.products.lead') : t(`catalog.brands.${tab}.lead`);
 
   const heading = (
     <>
-      <p className={`${eyebrow.eyebrow} ${styles.eyebrow}`}>
-        {selected ? BRAND_NAMES[tab] : t('pages.products.eyebrow')}
-      </p>
+      {/* Üst etiket yalnızca açık katalogda, markayı belirtmek için görünür. */}
+      {selected && <p className={`${eyebrow.eyebrow} ${styles.eyebrow}`}>{BRAND_NAMES[tab]}</p>}
       <h1 className={selected ? `${styles.title} ${styles.documentTitle}` : styles.title}>{title}</h1>
-      {lead && <p className={styles.lead}>{lead}</p>}
+      {/* Seçili katalogda başlık yeterlidir, marka açıklaması gösterilmez. */}
+      {!selected && <p className={styles.lead}>{brandLead}</p>}
     </>
   );
 
