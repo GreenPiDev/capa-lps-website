@@ -71,7 +71,8 @@ export function Process({ linked = false }: { linked?: boolean }) {
           }
 
           root.dataset.horizontal = 'true';
-          const distance = () => Math.max(0, track.scrollWidth - track.parentElement!.clientWidth);
+          // Ölçü `viewport` üzerinden alınır: `.window` bazı sayfalarda `display: contents` olduğu için genişliği 0'dır.
+          const distance = () => Math.max(0, track.scrollWidth - viewport.clientWidth);
 
           // Dikey iletken, yatay iletkenin yüksekliğinde biter.
           const observer = new ResizeObserver(() => {
