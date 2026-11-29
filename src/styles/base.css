@@ -9,6 +9,10 @@ html {
   text-size-adjust: 100%;
 }
 
+html[data-scroll-locked] {
+  overflow: hidden;
+}
+
 body {
   margin: 0;
   min-height: 100svh;
@@ -23,6 +27,19 @@ body {
 h1,
 p {
   margin: 0;
+}
+
+address {
+  font-style: normal;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 img,

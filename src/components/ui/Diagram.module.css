@@ -1,0 +1,18 @@
+.diagram {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.base {
+  stroke: color-mix(in srgb, var(--color-mist) 55%, transparent);
+  stroke-width: 1.5;
+}
+
+.accent {
+  stroke: var(--color-cyan);
+  stroke-width: 2.5;
+}

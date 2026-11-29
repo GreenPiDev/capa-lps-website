@@ -1,0 +1,160 @@
+.banner {
+  position: relative;
+  height: clamp(220px, 56vw, 72svh);
+  overflow: hidden;
+  background: var(--color-night);
+}
+
+/* Paralaks hareketinde boşluk açılmaması için görsel çerçeveden büyüktür. */
+.bannerImage {
+  position: absolute;
+  top: -8%;
+  width: 100%;
+  max-width: none;
+  height: 116%;
+  object-fit: cover;
+}
+
+.about,
+.listSection,
+.notes,
+.visual {
+  padding: var(--section-space) max(var(--gutter), env(safe-area-inset-right)) var(--section-space)
+    max(var(--gutter), env(safe-area-inset-left));
+}
+
+.about {
+  display: grid;
+  gap: clamp(24px, 5vw, 96px);
+  background: var(--color-white);
+  color: var(--color-night);
+}
+
+.title {
+  max-width: 14ch;
+  margin: 0;
+  font-size: clamp(1.875rem, 1.2rem + 2.8vw, 4rem);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.line {
+  padding-bottom: 0.08em;
+}
+
+.prose {
+  display: grid;
+  gap: 20px;
+  align-content: start;
+  max-width: 40rem;
+  font-size: clamp(1.05rem, 0.95rem + 0.4vw, 1.3rem);
+  line-height: 1.7;
+}
+
+.listSection {
+  background: var(--color-navy);
+}
+
+.subtitle {
+  margin: 0 0 clamp(24px, 3vw, 44px);
+  font-size: clamp(1.5rem, 1.1rem + 1.8vw, 2.75rem);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+
+.list {
+  display: grid;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  padding: clamp(24px, 2.6vw, 40px);
+  border: 1px solid color-mix(in srgb, var(--color-mist) 16%, transparent);
+  border-radius: var(--radius-card);
+  background: var(--color-night);
+}
+
+.number {
+  color: var(--color-cyan);
+  font-size: clamp(2.5rem, 2rem + 2vw, 4rem);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.cardTitle {
+  margin: 0;
+  font-size: clamp(1.2rem, 1rem + 0.6vw, 1.5rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.cardText {
+  color: var(--color-mist);
+  line-height: 1.65;
+}
+
+.notes {
+  display: grid;
+  gap: 16px;
+  background: var(--color-night);
+}
+
+.note {
+  padding: clamp(24px, 3.4vw, 56px);
+  border-left: 3px solid var(--color-cyan);
+  background: var(--color-navy);
+}
+
+.note p {
+  max-width: 44rem;
+  color: var(--color-mist);
+  font-size: clamp(1rem, 0.95rem + 0.3vw, 1.2rem);
+  line-height: 1.7;
+}
+
+.visual {
+  background: var(--color-navy);
+}
+
+.visual > div {
+  max-width: 1100px;
+  margin-inline: auto;
+}
+
+@media (min-width: 700px) {
+  .list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 900px) {
+  .about {
+    grid-template-columns: 1fr 1.2fr;
+  }
+
+  .notes {
+    grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+  }
+}
+
+@media (min-width: 1100px) {
+  .list[data-count='3'] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .list[data-count='4'] {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}

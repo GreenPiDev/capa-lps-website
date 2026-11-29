@@ -1,0 +1,51 @@
+.curtain {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: var(--z-page-transition);
+  /* Mobil tarayıcı çubuğu kaybolduğunda altta boşluk kalmaz. */
+  height: 100lvh;
+  visibility: hidden;
+}
+
+.accentPanel,
+.panel {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+
+.accentPanel {
+  background: var(--color-blue);
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  height: 100%;
+  padding-inline: var(--gutter);
+  background: var(--color-navy);
+  text-align: center;
+}
+
+.mask {
+  overflow: hidden;
+}
+
+.label {
+  display: block;
+  font-size: clamp(2.25rem, 8vw, 6.5rem);
+  font-weight: 600;
+  /* İ'nin noktası ve Ç'nin çengeli maskede kesilmez. */
+  line-height: 1.2;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+
+.line {
+  width: min(240px, 40vw);
+  height: 2px;
+  background: var(--color-cyan);
+}

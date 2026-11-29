@@ -1,6 +1,5 @@
-// Dile bağlı olmayan site verileri.
+// Dile bağlı olmayan marka verileri. İletişim bilgileri `contact.ts` içindedir.
 export const SITE = {
   brand: 'Çapa LPS',
-  email: 'info@capalps.com',
-  logo: { src: '/sirket-logosu/sirket-logosu.png', width: 1600, height: 533 },
+  logo: { src: '/sirket-logosu/capa-lps-logo.webp', width: 780, height: 287 },
 } as const;

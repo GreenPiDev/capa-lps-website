@@ -1,0 +1,86 @@
+import { useRef } from 'react';
+import { gsap, MEDIA, MOTION, SplitText, useGSAP } from '../../../animations/gsap';
+import { isPageCovered, onPageReveal } from '../../../animations/pageGate';
+import { BOLT_PATH } from '../../ui/boltPath';
+import styles from './PageHero.module.css';
+
+interface PageHeroProps {
+  eyebrow: string;
+  title: string;
+  lead: string;
+}
+
+/** İç sayfaların ortak girişi: satır satır açılan başlık ve kaydırdıkça ayrışan arka plan. */
+export function PageHero({ eyebrow, title, lead }: PageHeroProps) {
+  const rootRef = useRef<HTMLElement>(null);
+  const titleRef = useRef<HTMLHeadingElement>(null);
+
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+      mm.add(MEDIA.motion, () => {
+        const cancels: Array<() => void> = [];
+
+        const fade = gsap.from('[data-fade]', {
+          autoAlpha: 0,
+          y: 28,
+          duration: MOTION.slow,
+          ease: MOTION.ease,
+          stagger: MOTION.stagger,
+          delay: 0.15,
+          paused: true,
+        });
+        cancels.push(onPageReveal(() => fade.play()));
+
+        if (titleRef.current) {
+          SplitText.create(titleRef.current, {
+            type: 'lines',
+            mask: 'lines',
+            linesClass: styles.line,
+            autoSplit: true,
+            onSplit: (self) => {
+              const tween = gsap.from(self.lines, {
+                yPercent: 110,
+                duration: MOTION.slow,
+                ease: MOTION.ease,
+                stagger: 0.1,
+                paused: isPageCovered(),
+              });
+              cancels.push(onPageReveal(() => tween.play()));
+              return tween;
+            },
+          });
+        }
+
+        // Paralaks: arka plan içerikten yavaş hareket eder.
+        gsap.to('[data-parallax]', {
+          yPercent: 28,
+          ease: 'none',
+          scrollTrigger: { trigger: rootRef.current, start: 'top top', end: 'bottom top', scrub: true },
+        });
+
+        return () => cancels.forEach((cancel) => cancel());
+      });
+    },
+    { scope: rootRef },
+  );
+
+  return (
+    <section ref={rootRef} className={styles.hero} aria-labelledby="page-title">
+      <div className={styles.backdrop} data-parallax aria-hidden="true">
+        <svg className={styles.bolt} viewBox="0 0 600 1000">
+          <path d={BOLT_PATH} />
+        </svg>
+      </div>
+      <p className={styles.eyebrow} data-fade>
+        {eyebrow}
+      </p>
+      <h1 ref={titleRef} id="page-title" className={styles.title}>
+        {title}
+      </h1>
+      <p className={styles.lead} data-fade>
+        {lead}
+      </p>
+    </section>
+  );
+}

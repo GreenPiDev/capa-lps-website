@@ -1,0 +1,190 @@
+.services {
+  padding: var(--section-space) max(var(--gutter), env(safe-area-inset-right)) var(--section-space)
+    max(var(--gutter), env(safe-area-inset-left));
+  background: var(--color-white);
+  color: var(--color-night);
+}
+
+.head {
+  margin-bottom: clamp(32px, 5vw, 72px);
+}
+
+.title {
+  max-width: 16ch;
+  margin: 0;
+  font-size: clamp(2rem, 1.2rem + 3.4vw, 4.75rem);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+
+.line {
+  padding-bottom: 0.08em;
+}
+
+.stack,
+.others {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stack {
+  display: grid;
+  gap: 20px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column-reverse;
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  background: var(--color-navy);
+  color: var(--color-white);
+  transform-origin: center top;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  padding: clamp(24px, 3.4vw, 56px);
+}
+
+.cardTitle {
+  margin: 0;
+  font-size: clamp(1.5rem, 1rem + 1.8vw, 2.75rem);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+
+.cardText {
+  max-width: 32rem;
+  color: var(--color-mist);
+  line-height: 1.65;
+}
+
+.more {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  margin-top: auto;
+  color: var(--color-cyan);
+  font-weight: 600;
+}
+
+.more span {
+  transition: translate var(--duration-base) var(--ease-out);
+}
+
+.frame {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+}
+
+/* Paralaks hareketinde boşluk açılmaması için görsel çerçeveden büyüktür. */
+.image {
+  position: absolute;
+  top: -8%;
+  width: 100%;
+  max-width: none;
+  height: 116%;
+  object-fit: cover;
+}
+
+.others {
+  display: grid;
+  gap: 0 32px;
+  margin-top: clamp(32px, 5vw, 72px);
+}
+
+.other {
+  border-top: 2px solid var(--color-night);
+}
+
+.otherLink {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  height: 100%;
+  padding-block: 24px;
+}
+
+.otherMore {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  margin-top: auto;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--color-blue);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+
+.otherTitle {
+  margin: 0 0 10px;
+  font-size: clamp(1.15rem, 1rem + 0.6vw, 1.5rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.other p {
+  margin-bottom: 12px;
+  line-height: 1.6;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card:hover .more span {
+    translate: 8px 0;
+  }
+}
+
+@media (min-width: 760px) {
+  .others {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 900px) {
+  .card {
+    display: grid;
+    grid-template-columns: 5fr 6fr;
+    min-height: min(560px, 68svh);
+    border: 1px solid color-mix(in srgb, var(--color-mist) 28%, transparent);
+  }
+
+  .frame {
+    aspect-ratio: auto;
+  }
+}
+
+/* Kırılım `Services.tsx` ile aynıdır. */
+@media (min-width: 900px) and (min-height: 640px) {
+  .stack {
+    gap: 10vh;
+  }
+
+  .item {
+    position: sticky;
+    top: calc(var(--header-height) + 8px);
+  }
+
+  .item:nth-child(2) {
+    top: calc(var(--header-height) + 28px);
+  }
+
+  .item:nth-child(3) {
+    top: calc(var(--header-height) + 48px);
+  }
+
+  .item:nth-child(4) {
+    top: calc(var(--header-height) + 68px);
+  }
+}

@@ -1,0 +1,219 @@
+.header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: var(--z-header);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  height: calc(var(--header-height) + env(safe-area-inset-top));
+  padding: env(safe-area-inset-top) max(var(--gutter), env(safe-area-inset-right)) 0
+    max(var(--gutter), env(safe-area-inset-left));
+  border-bottom: 1px solid transparent;
+  transition:
+    translate var(--duration-base) var(--ease-out),
+    background-color var(--duration-base) var(--ease-out),
+    border-color var(--duration-base) var(--ease-out);
+}
+
+.header[data-scrolled='true'] {
+  border-bottom-color: color-mix(in srgb, var(--color-mist) 14%, transparent);
+  background: color-mix(in srgb, var(--color-night) 82%, transparent);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+.header[data-hidden='true']:not(:focus-within) {
+  translate: 0 -100%;
+}
+
+/*
+ * Bağlantının yerleşimde kapladığı alan sabittir; büyük görsel bu alandan
+ * taşar, böylece menü ve dil seçici yerinden oynamaz. Sayfanın en üstünde
+ * görsel header'ın altına sarkabilir, kaydırınca header'a sığacak boyuta iner.
+ */
+.logo {
+  --logo-box: clamp(46px, 3.2vw + 34px, 64px);
+  --logo-size: clamp(60px, 10vw + 24px, 92px);
+
+  position: relative;
+  flex: none;
+  width: calc(var(--logo-box) * 780 / 287);
+  height: var(--logo-box);
+}
+
+.logo img {
+  position: absolute;
+  top: max(
+    (var(--logo-box) - var(--logo-size)) / 2,
+    (var(--logo-box) - var(--header-height)) / 2 + 6px
+  );
+  left: 0;
+  width: auto;
+  max-width: none;
+  height: var(--logo-size);
+  transition:
+    top var(--duration-base) var(--ease-out),
+    height var(--duration-base) var(--ease-out);
+}
+
+/* Odak çerçevesi taşan görselin tamamını sarar. */
+.logo:focus-visible {
+  outline: none;
+}
+
+.logo:focus-visible img {
+  outline: 2px solid var(--color-cyan);
+  outline-offset: 4px;
+}
+
+.header[data-scrolled='true'] .logo,
+.header[data-compact='true'] .logo {
+  --logo-size: min(84px, var(--header-height) - 12px);
+}
+
+.nav {
+  display: none;
+}
+
+.navList {
+  display: flex;
+  gap: clamp(4px, 1.4vw, 24px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 10px;
+  color: var(--color-white);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.link::after {
+  content: '';
+  position: absolute;
+  inset: auto 10px 4px;
+  height: 2px;
+  background: var(--color-cyan);
+  transform: scaleX(0);
+  transition: transform var(--duration-base) var(--ease-out);
+}
+
+.link[aria-current]::after {
+  transform: scaleX(1);
+}
+
+.roll {
+  display: grid;
+  height: 1.4em;
+  overflow: hidden;
+  line-height: 1.4;
+}
+
+.roll > span {
+  grid-area: 1 / 1;
+  transition: translate var(--duration-base) var(--ease-out);
+}
+
+.roll > span + span {
+  color: var(--color-cyan);
+  translate: 0 100%;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.toggle {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  border: 1px solid color-mix(in srgb, var(--color-mist) 28%, transparent);
+  border-radius: 50%;
+}
+
+.toggle span {
+  position: absolute;
+  top: 50%;
+  left: 14px;
+  right: 14px;
+  height: 2px;
+  margin-top: -1px;
+  background: var(--color-white);
+  transition: transform var(--duration-base) var(--ease-out);
+}
+
+.toggle span:first-child {
+  transform: translateY(-4px);
+}
+
+.toggle span:last-child {
+  transform: translateY(4px);
+}
+
+.toggle[aria-expanded='true'] span:first-child {
+  transform: rotate(45deg);
+}
+
+.toggle[aria-expanded='true'] span:last-child {
+  transform: rotate(-45deg);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .link:hover .roll > span:first-child {
+    translate: 0 -100%;
+  }
+
+  .link:hover .roll > span + span {
+    translate: 0 0;
+  }
+}
+
+/* Dar telefonlarda logo, dil seçici ve menü düğmesi tek satıra sığar. */
+@media (max-width: 399.98px) {
+  .header {
+    gap: 12px;
+  }
+
+  .logo {
+    --logo-box: 40px;
+    --logo-size: clamp(40px, 14vw - 5px, 51px);
+  }
+
+  .actions {
+    gap: 8px;
+  }
+}
+
+/* Kırılım `Header.tsx` ve `MobileMenu.module.css` ile aynıdır. */
+@media (min-width: 1024px) {
+  .nav {
+    display: block;
+  }
+
+  .toggle {
+    display: none;
+  }
+
+  .logo {
+    --logo-size: clamp(93px, 11vw - 16px, 168px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header,
+  .logo img,
+  .link::after,
+  .roll > span,
+  .toggle span {
+    transition: none;
+  }
+}

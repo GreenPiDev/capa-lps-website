@@ -1,17 +1,499 @@
 {
-  "meta": {
-    "title": "{{brand}} | Yıldırımdan Korunma Sistemleri",
-    "description": "{{brand}} yeni web sitesi hazırlanıyor. İletişim için {{email}}"
-  },
   "logoAlt": "{{brand}} logosu",
-  "hero": {
-    "eyebrow": "Yıldırımdan korunma sistemleri",
-    "title": "Yeni web sitemiz <accent>çok yakında</accent> yayında.",
-    "lead": "Çalışmalarımızı en iyi şekilde yansıtacak yeni sitemiz üzerinde çalışıyoruz. Bu süre içinde soru ve talepleriniz için bize e-posta ile ulaşabilirsiniz.",
-    "contactLabel": "İletişim",
-    "mailAria": "{{email}} adresine e-posta gönder"
+  "a11y": {
+    "skipToContent": "İçeriğe geç",
+    "homeLink": "{{brand}} ana sayfa",
+    "openMenu": "Menüyü aç",
+    "closeMenu": "Menüyü kapat",
+    "loading": "Sayfa yükleniyor"
+  },
+  "nav": {
+    "label": "Ana menü",
+    "items": {
+      "home": "Ana Sayfa",
+      "about": "Hakkımızda",
+      "services": "Hizmetler",
+      "products": "Ürünler",
+      "contact": "İletişim"
+    }
+  },
+  "language": {
+    "label": "Dil seçimi",
+    "tr": "Türkçe",
+    "en": "İngilizce"
+  },
+  "preloader": {
+    "caption": "Yıldırımdan korunma sistemleri"
+  },
+  "meta": {
+    "home": {
+      "title": "{{brand}} | Yıldırımdan Korunma Sistemleri",
+      "description": "{{brand}}; risk analizinden projeye, malzeme tedarikinden montaja ve kontrol raporlamasına kadar yıldırımdan korunma çözümleri sunar."
+    },
+    "about": {
+      "title": "Hakkımızda | {{brand}}",
+      "description": "{{brand}} ve yıldırımdan korunma alanındaki çalışma yaklaşımı."
+    },
+    "services": {
+      "title": "Hizmetler | {{brand}}",
+      "description": "Risk analizi, teknik projelendirme, topraklama ve aşırı gerilim koruması hizmetleri."
+    },
+    "products": {
+      "title": "Ürünler | {{brand}}",
+      "description": "{{brand}} yıldırımdan korunma ve topraklama malzemeleri kataloğu."
+    },
+    "contact": {
+      "title": "İletişim | {{brand}}",
+      "description": "{{brand}} ile iletişime geçin."
+    },
+    "notFound": {
+      "title": "Sayfa bulunamadı | {{brand}}",
+      "description": "Aradığınız sayfa bulunamadı."
+    }
+  },
+  "pages": {
+    "about": {
+      "eyebrow": "Hakkımızda",
+      "title": "Korumanın her aşamasında yanınızda.",
+      "lead": "IEC 62305 standartları, çalışma yaklaşımımızın temel ilkesidir."
+    },
+    "services": {
+      "eyebrow": "Hizmetler",
+      "title": "Analizden sahaya bütüncül çözüm.",
+      "lead": "Yapınızın özelliklerine ve kullanım amacına özel yıldırımdan korunma hizmetleri."
+    },
+    "products": {
+      "eyebrow": "Ürünler",
+      "title": "Yıldırımdan korunma ve topraklama malzemeleri.",
+      "lead": "Bağlantı elemanlarından yakalama uçlarına, ihtiyaç duyduğunuz malzemeler."
+    },
+    "contact": {
+      "eyebrow": "İletişim",
+      "title": "Yapınızı birlikte koruyalım.",
+      "lead": "Soru, teklif ve keşif talepleriniz için bize ulaşın."
+    }
+  },
+  "contact": {
+    "channelsLabel": "İletişim kanalları",
+    "email": {
+      "title": "E-posta",
+      "action": "E-posta gönder"
+    },
+    "phone": {
+      "title": "Telefon",
+      "action": "Hemen ara"
+    },
+    "address": {
+      "title": "Adres"
+    },
+    "topics": {
+      "title": "Hangi konuda yazmak istersiniz?",
+      "text": "Bir konu seçin, e-posta uygulamanız konu satırı hazır olarak açılsın.",
+      "items": {
+        "risk": "IEC 62305 risk analizi",
+        "project": "Teknik projelendirme",
+        "earthing": "Topraklama sistemleri",
+        "spd": "Aşırı gerilim koruması (SPD)",
+        "inspection": "Saha uygulama, kontrol ve ölçüm",
+        "products": "Ürün ve teklif talebi"
+      }
+    }
+  },
+  "notFound": {
+    "eyebrow": "404",
+    "title": "Bu sayfa topraklanmış.",
+    "lead": "Aradığınız sayfa taşınmış veya hiç var olmamış olabilir.",
+    "action": "Ana sayfaya dön"
   },
   "footer": {
+    "tagline": "Yıldırımdan korunma sistemleri",
+    "pages": "Sayfalar",
+    "contact": "İletişim",
     "copyright": "© {{year}} {{brand}}. Tüm hakları saklıdır."
+  },
+  "home": {
+    "hero": {
+      "eyebrow": "Yıldırımdan korunma sistemleri",
+      "title": "Risk analizinden raporlamaya <accent>tam koruma</accent>.",
+      "lead": "Risk analizinden projeye, malzeme tedarikinden montaja ve kontrol raporlamasına kadar yıldırımdan korunma sürecinin her aşamasında çözüm sunuyoruz.",
+      "primary": "Bize ulaşın",
+      "secondary": "Hizmetlerimiz",
+      "imageAlt": "Yıldırımdan korunma sistemiyle donatılmış bir sanayi tesisine düşen yıldırım",
+      "facts": {
+        "standard": {
+          "value": "IEC 62305",
+          "label": "Çalışma yaklaşımımızın temel ilkesi"
+        },
+        "scope": {
+          "value": "Uçtan uca",
+          "label": "Analiz, proje, tedarik, montaj ve rapor"
+        },
+        "spd": {
+          "value": "Tip 1 · 2 · 3",
+          "label": "Aşırı gerilim koruma cihazı temini"
+        }
+      }
+    },
+    "strip": {
+      "iec": "IEC 62305",
+      "ts": "TS EN 62305",
+      "risk": "Risk Analizi",
+      "earthing": "Topraklama",
+      "spd": "SPD Koruması"
+    },
+    "intro": {
+      "eyebrow": "Çapa LPS",
+      "text": "IEC 62305 standartlarını çalışma yaklaşımımızın temel ilkesi olarak benimsiyoruz. Yapınızın özelliklerine ve kullanım amacına özel risk analizleri ve yıldırımdan korunma projeleri hazırlıyor, malzeme temininden saha montajına kadar süreci bütüncül şekilde yürütüyoruz.",
+      "action": "Bizi tanıyın"
+    },
+    "process": {
+      "eyebrow": "Süreç",
+      "title": "Beş adımda yıldırımdan korunma.",
+      "steps": {
+        "risk": {
+          "title": "Risk analizi",
+          "text": "Yapının konumu, boyutları, kullanım amacı ve çevresel koşulları TS EN 62305'e uygun olarak değerlendirilir."
+        },
+        "project": {
+          "title": "Teknik projelendirme",
+          "text": "Yakalama sistemi, iniş iletkenleri, topraklama ve eşpotansiyel bağlantılar birlikte tasarlanır."
+        },
+        "supply": {
+          "title": "Malzeme tedariki",
+          "text": "Dış yıldırımlık, topraklama, eşpotansiyel bağlantı malzemeleri ve SPD ürünleri temin edilir."
+        },
+        "install": {
+          "title": "Saha montajı",
+          "text": "Sistem, projeye ve saha koşullarına uygun olarak yerinde uygulanır."
+        },
+        "report": {
+          "title": "Kontrol ve raporlama",
+          "text": "Kurulum sonrasında periyodik kontrol ve raporlama süreciyle çalışma tamamlanır."
+        }
+      }
+    },
+    "services": {
+      "eyebrow": "Hizmetler",
+      "title": "Yapınıza özel koruma çözümleri.",
+      "view": "Hizmeti inceleyin"
+    },
+    "catalog": {
+      "eyebrow": "Ürün kataloğu",
+      "title": "İhtiyacınız olan her malzeme, tek katalogda.",
+      "text": "Bağlantı elemanlarından yakalama uçlarına kadar ürünler; ölçü, malzeme ve ürün kodlarıyla.",
+      "action": "Kataloğu inceleyin",
+      "pageAlt": "Ürün kataloğundan örnek sayfa {{number}}",
+      "categories": {
+        "connectors": "Bağlantı elemanları ve kelepçeler",
+        "earthing": "Topraklama sistemleri ve eşpotansiyel kuşaklama",
+        "protection": "Yıldırımdan korunma sistemleri"
+      }
+    },
+    "closing": {
+      "title": "Yıldırım beklemez. Siz de beklemeyin.",
+      "text": "Yapınız için risk analizi, proje veya malzeme talebinizi iletin; birlikte değerlendirelim.",
+      "action": "İletişime geçin"
+    }
+  },
+  "services": {
+    "system": {
+      "title": "Yıldırımdan korunma sistemleri",
+      "summary": "Dış ve iç yıldırımlık çözümleri, tek bir sistem yaklaşımıyla ele alınır.",
+      "imageAlt": "Yakalama uçları ve iniş iletkenleriyle korunan sanayi tesisi",
+      "heroTitle": "Yıldırımdan korunma sistemleri",
+      "lead": "Dış yıldırımlık, topraklama ve iç sistemlerin korunması bir bütün olarak planlanır.",
+      "about": {
+        "title": "Sistem yaklaşımı",
+        "paragraphs": [
+          "Yıldırımdan korunma tek bir üründen ibaret değildir. Yakalama sistemi, iniş iletkenleri, topraklama, eşpotansiyel bağlantılar ve aşırı gerilim koruması birlikte değerlendirilir.",
+          "Çapa LPS, IEC 62305 standartlarını çalışma yaklaşımının temel ilkesi olarak benimser ve süreci risk analizinden raporlamaya kadar bütüncül şekilde yürütür."
+        ]
+      },
+      "list": {
+        "title": "Sistemin bileşenleri",
+        "items": [
+          {
+            "title": "Dış yıldırımlık",
+            "text": "Yakalama uçları ve iniş iletkenleriyle yıldırım akımının yakalanıp toprağa yönlendirilmesi."
+          },
+          {
+            "title": "Topraklama ve eşpotansiyel bağlantı",
+            "text": "Akımın toprağa güvenle iletilmesi ve metal bölümler arasındaki gerilim farklarının sınırlandırılması."
+          },
+          {
+            "title": "İç yıldırımlık",
+            "text": "Aşırı gerilim koruma cihazlarıyla (SPD) elektrik ve elektronik sistemlerin korunması."
+          }
+        ]
+      },
+      "closing": "Yapınız için uygun yıldırımdan korunma sistemini birlikte belirleyelim."
+    },
+    "risk": {
+      "title": "IEC 62305 risk analizi",
+      "summary": "Yapınıza özel yıldırım riskini değerlendirin; gerekli koruma önlemlerini standart temelli analizle belirleyin.",
+      "imageAlt": "Koruma iletkenleri vurgulanmış sanayi tesisi",
+      "heroTitle": "IEC 62305-2:2024 yıldırım risk analizi",
+      "lead": "Yapınıza özel yıldırım riskini değerlendirin; gerekli koruma önlemlerini standart temelli analizle belirleyin.",
+      "about": {
+        "title": "Risk analizi neden yapılır?",
+        "paragraphs": [
+          "Yıldırım risk analizi, bir yapının yıldırım darbeleri nedeniyle karşılaşabileceği riskleri değerlendirmek ve bu riskleri kabul edilebilir sınırlar içinde tutmak için uygun koruma önlemlerini belirlemek amacıyla yapılır. IEC 62305-2:2024, bu değerlendirme için izlenecek yöntemi tanımlar.",
+          "Çapa LPS, analiz çalışmalarında yapının konumunu, boyutlarını, kullanım amacını ve çevresel koşullarını dikkate alır. Yıldırımın yapıya veya yapıya bağlı hatlara doğrudan ya da yakın çevreden etkileri; insanların maruziyeti, yangın riski ve yıldırımın iç sistemlerin çalışabilirliğine verebileceği zarar değerlendirilir."
+        ]
+      },
+      "list": {
+        "title": "Analiz nasıl yürütülür?",
+        "items": [
+          {
+            "title": "Yapı ve kullanım bilgileri toplanır",
+            "text": "Konum, ölçüler, yapı özellikleri, kullanım amacı, kişi yoğunluğu ve bağlı hatlar değerlendirilir."
+          },
+          {
+            "title": "Yıldırım kaynaklı tehlikeler incelenir",
+            "text": "Yapıya ve bağlı hatlara yönelik yıldırım etkileri ile olası hasar senaryoları belirlenir."
+          },
+          {
+            "title": "Risk değerlendirmesi yapılır",
+            "text": "İlgili risk bileşenleri hesaplanır ve sonuçlar uygulanabilir tolerans sınırlarıyla karşılaştırılır."
+          },
+          {
+            "title": "Koruma ihtiyacı belirlenir",
+            "text": "Gerekli önlemler, yıldırımdan korunma sistemleri ve aşırı gerilim koruma çözümleri için teknik değerlendirme yapılır."
+          }
+        ]
+      },
+      "highlight": {
+        "title": "2024 baskısında öne çıkan yenilikler",
+        "text": "IEC 62305-2:2024, 2010 baskısının yerini alan üçüncü baskıdır. Yeni baskıda insan hayatı kaybı ile yangından kaynaklanan kayıpları birlikte ele alan tek risk yaklaşımı tanıtılmış; iç sistemlerin kullanılabilirliğini etkileyebilecek hasar sıklığı değerlendirmeye eklenmiştir. Yıllık tehlikeli olay sayısının hesabında yıldırım yer darbe noktası yoğunluğu (NSG) kullanılır. Ayrıca IEC 62793’e uygun fırtına uyarı sistemlerinin belirli risk bileşenlerini azaltmadaki rolü ve açık alanlarda kişilerin doğrudan yıldırıma maruz kalma riski ele alınır."
+      },
+      "outcome": {
+        "title": "Analiz sonunda ne elde edilir?",
+        "text": "Yapıya özel risk değerlendirmesi; kullanılan temel verileri ve varsayımları, risk sonuçlarını ve ihtiyaç duyulan koruma önlemlerine ilişkin teknik değerlendirmeyi ortaya koyar. Böylece yıldırımdan korunma sistemleri ve iç sistemler için planlanacak çözümlere dayanak sağlar."
+      },
+      "closing": "Çapa LPS, IEC 62305-2:2024 risk analizi yaklaşımıyla yapınıza özel değerlendirme ve yıldırımdan korunma çözümleri sunar."
+    },
+    "project": {
+      "title": "Teknik projelendirme",
+      "summary": "Yuvarlanan küre, koruma açısı veya mesh yöntemiyle, yapınızın geometrisine ve saha koşullarına uygun yerleşim.",
+      "imageAlt": "Çatısında yakalama uçları bulunan tesis binası",
+      "heroTitle": "Teknik projelendirme",
+      "lead": "Fabrikanıza özel yıldırımdan korunma projeleri.",
+      "about": {
+        "title": "Her yapı farklıdır",
+        "paragraphs": [
+          "Her fabrikanın yapı özellikleri, çatı geometrisi ve sahadaki ekipmanları farklıdır. Bu nedenle yıldırımdan korunma sistemi, yapının özelliklerine ve belirlenen koruma ihtiyacına göre planlanmalıdır.",
+          "Çapa LPS, teknik projelendirme sürecinde risk analizi sonuçlarını, yapının ölçülerini ve mimari özelliklerini, çatı üzerindeki makine ve ekipmanları ve saha koşullarını değerlendirir. Yakalama uçlarının ve iletkenlerin yerleşimi için yapıya uygun yöntem belirlenir."
+        ]
+      },
+      "list": {
+        "title": "Kullanılabilecek yöntemler",
+        "items": [
+          {
+            "title": "Yuvarlanan küre metodu",
+            "text": "Yapının farklı yüzeylerinde yıldırım darbesine açık kalabilecek noktaları değerlendirmek için kullanılır."
+          },
+          {
+            "title": "Koruma açısı metodu",
+            "text": "Uygulanabilir tasarım koşullarının sağlandığı daha basit geometrilerde, yakalama ucunun oluşturduğu koruma hacmini belirlemeye yardımcı olur."
+          },
+          {
+            "title": "Mesh metodu",
+            "text": "Geniş ve düz çatı yüzeylerinde iletkenlerin ağ düzeninde yerleşimini planlamak için değerlendirilir."
+          }
+        ]
+      },
+      "highlight": {
+        "title": "Yöntem nasıl seçilir?",
+        "text": "Bir projede kullanılacak yöntem veya yöntemler yalnızca fabrika tipine göre değil, yapının geometrisi, koruma ihtiyacı ve ilgili tasarım koşullarına göre belirlenir. IEC 62305-3:2024, yıldırımdan korunma sistemlerinin tasarımı ve montajının yanı sıra yapıların fiziksel hasara ve yıldırım sistemlerinin yakınındaki dokunma ve adım gerilimlerine karşı korunmasına ilişkin gereklilikleri de kapsar."
+      },
+      "outcome": {
+        "title": "Projelendirme kapsamı",
+        "text": "Projelendirme kapsamında yakalama sistemi, iniş iletkenleri, topraklama ve eşpotansiyel bağlantılar birlikte değerlendirilir. Gerekli görülen durumlarda iç sistemlerin korunmasına yönelik SPD çözümleri de sistem yaklaşımına dahil edilir."
+      },
+      "closing": "Çapa LPS, fabrikanızın yapısına ve saha koşullarına uygun yıldırımdan korunma çözümünün belirlenmesi için teknik projelendirme desteği sunar."
+    },
+    "earthing": {
+      "title": "Topraklama sistemleri",
+      "summary": "Bakır iletkenler, eşpotansiyel baralar, termokaynak ekipmanları ve galvaniz şerit gibi malzemelerin tedariki.",
+      "imageAlt": "Bakır iletken kangalı ve eşpotansiyel bara",
+      "heroTitle": "Topraklama sistemleri",
+      "lead": "Yapının ve projenin ihtiyaçlarına uygun topraklama malzemeleri.",
+      "about": {
+        "title": "İhtiyaca uygun çözüm",
+        "paragraphs": [
+          "Çapa LPS, yapının ve projenin ihtiyaçlarına uygun topraklama çözümleri için gerekli malzemelerin tedarikini sağlar.",
+          "Ürünler, sistem tasarımı ve saha koşulları dikkate alınarak değerlendirilir."
+        ]
+      },
+      "list": {
+        "title": "Başlıca malzemeler",
+        "items": [
+          {
+            "title": "Bakır iletkenler",
+            "text": "Topraklama ve eşpotansiyel bağlantı hatlarında kullanılan iletkenler."
+          },
+          {
+            "title": "Eşpotansiyel baralar",
+            "text": "Topraklama iletkenlerinin ortak bir noktada birleştirilmesini sağlayan baralar."
+          },
+          {
+            "title": "Termokaynak ekipmanları",
+            "text": "İletken bağlantılarının kaynakla oluşturulmasında kullanılan ekipmanlar."
+          },
+          {
+            "title": "Galvaniz şerit",
+            "text": "Topraklama uygulamalarında kullanılan galvaniz kaplı yassı iletken."
+          }
+        ]
+      },
+      "closing": "Topraklama malzemesi ihtiyacınızı iletin, projenize uygun ürünleri birlikte belirleyelim."
+    },
+    "spd": {
+      "title": "Aşırı gerilim koruması (SPD)",
+      "summary": "Ani gerilim darbelerine karşı hassas cihazlarınız için tipe uygun, koordineli koruma.",
+      "imageAlt": "Aşırı gerilim koruma cihazları takılı elektrik panoları",
+      "heroTitle": "Aşırı gerilim koruması (SPD)",
+      "lead": "Hassas cihazlarınız için tipe uygun, koordineli koruma.",
+      "about": {
+        "title": "Ani gerilim darbelerine karşı",
+        "paragraphs": [
+          "Yıldırım etkileri ve elektrik sistemlerinde oluşan ani gerilim darbeleri; otomasyon, haberleşme ve diğer hassas elektronik cihazlarda hasara veya üretim kesintilerine yol açabilir.",
+          "Aşırı gerilim koruma cihazları (SPD), bu darbelerin oluşturduğu gerilimleri sınırlandırmaya ve darbe akımlarını uygun şekilde yönlendirmeye yardımcı olur. IEC 62305-4:2024, yıldırımın elektromanyetik etkilerine karşı elektrik ve elektronik sistemler için koruma önlemlerinin tasarım ve uygulama çerçevesini tanımlar."
+        ]
+      },
+      "list": {
+        "title": "Tipe uygun, koordineli koruma",
+        "items": [
+          {
+            "title": "Tip 1 (T1)",
+            "text": "Ana dağıtım noktasında, kısmi yıldırım akımlarına karşı koruma gereken uygulamalarda değerlendirilir."
+          },
+          {
+            "title": "Tip 2 (T2)",
+            "text": "Dağıtım panolarında, yıldırımın dolaylı etkileri ve anahtarlama kaynaklı geçici aşırı gerilimlere karşı kullanılır."
+          },
+          {
+            "title": "Tip 3 (T3)",
+            "text": "Hassas cihazlara yakın noktada, uygun üst kademe korumalarla koordineli ek koruma sağlar."
+          }
+        ]
+      },
+      "highlight": {
+        "title": "Doğru seçim",
+        "text": "Bu tipler her tesiste aynı şekilde veya mutlaka birlikte kullanılmaz. SPD seçimi; tesisin besleme ve topraklama düzeni, yıldırımdan korunma sistemi, korunacak cihazlar ve kullanılacak cihazların teknik özellikleri dikkate alınarak yapılmalıdır. IEC standartları da SPD’lerin seçimi, yerleşimi ve koordinasyonunu sistem yaklaşımının parçası olarak ele alır."
+      },
+      "closing": "Çapa LPS, tesisin ihtiyaçlarına uygun SPD çözümlerinin belirlenmesi ve tedariki için destek sunar. Doğru seçilmiş ve koordineli bir SPD sistemi, elektriksel koruma yaklaşımının önemli bir parçasıdır."
+    },
+    "field": {
+      "title": "Saha uygulama ve kontrol",
+      "summary": "Projelendirilen sistemin sahada montajı ve kurulum sonrası kontrolleri.",
+      "imageAlt": "Boru hatları ve tankları bulunan sanayi sahası",
+      "heroTitle": "Saha uygulama ve kontrol",
+      "lead": "Projeden sahaya: montaj ve kurulum sonrası kontrol.",
+      "about": {
+        "title": "Projeye uygun uygulama",
+        "paragraphs": [
+          "Yıldırımdan korunma sisteminin beklenen işlevi görmesi, projeye ve saha koşullarına uygun uygulanmasına bağlıdır.",
+          "Çapa LPS, malzeme temininden saha montajına kadar süreci bütüncül şekilde yürütür."
+        ]
+      },
+      "list": {
+        "title": "Uygulama adımları",
+        "items": [
+          {
+            "title": "Saha hazırlığı",
+            "text": "Yapı, çatı ve zemin koşulları proje ile birlikte gözden geçirilir."
+          },
+          {
+            "title": "Montaj",
+            "text": "Yakalama sistemi, iniş iletkenleri, topraklama ve eşpotansiyel bağlantılar uygulanır."
+          },
+          {
+            "title": "Kurulum sonrası kontrol",
+            "text": "Uygulamanın projeye uygunluğu ve bağlantıların durumu kontrol edilir."
+          }
+        ]
+      },
+      "closing": "Sahanız için uygulama ve kontrol ihtiyacınızı bize iletin."
+    },
+    "measurement": {
+      "title": "Topraklama ölçüm ve raporlama",
+      "summary": "Topraklama sisteminin periyodik ölçümü ve sonuçların raporlanması.",
+      "imageAlt": "Topraklama ve bağlantı malzemeleri",
+      "heroTitle": "Topraklama ölçüm ve raporlama",
+      "lead": "Sistemin durumunu ölçüm ve raporla izleyin.",
+      "about": {
+        "title": "Düzenli takip",
+        "paragraphs": [
+          "Topraklama sistemleri zamanla korozyon, mekanik hasar veya yapıdaki değişikliklerden etkilenebilir. Bu nedenle kurulum sonrasında düzenli aralıklarla kontrol edilmelidir.",
+          "Çapa LPS, kurulum sonrasında periyodik kontrol ve raporlama süreciyle çalışmaları tamamlar."
+        ]
+      },
+      "list": {
+        "title": "Süreç",
+        "items": [
+          {
+            "title": "Ölçüm",
+            "text": "Topraklama sisteminde gerekli ölçümler sahada yapılır."
+          },
+          {
+            "title": "Değerlendirme",
+            "text": "Sonuçlar sistemin tasarımı ve ilgili gerekliliklerle birlikte değerlendirilir."
+          },
+          {
+            "title": "Raporlama",
+            "text": "Ölçüm sonuçları ve tespitler rapor hâline getirilir."
+          }
+        ]
+      },
+      "closing": "Topraklama ölçümü ve raporlama talebiniz için bize ulaşın."
+    }
+  },
+  "servicePage": {
+    "visual": "Görsel anlatım",
+    "others": "Diğer hizmetler"
+  },
+  "viewer": {
+    "open": "Görseli büyüt",
+    "close": "Kapat",
+    "zoomIn": "Yakınlaştır",
+    "zoomOut": "Uzaklaştır"
+  },
+  "about": {
+    "statement": "Çapa LPS; risk analizinden projeye, malzeme tedarikinden montaja ve kontrol raporlamasına kadar yıldırımdan korunma sürecinin her aşamasında çözüm sunar. Yapıların özelliklerine ve kullanım amaçlarına özel, TS EN 62305’e uygun risk analizleri ve yıldırımdan korunma projeleri hazırlar.",
+    "scope": {
+      "eyebrow": "Kapsam",
+      "title": "Sunduğumuz hizmetler.",
+      "items": {
+        "external": {
+          "title": "Dış yıldırımlık ve topraklama",
+          "text": "Dış yıldırımlık sistemlerinin yanı sıra topraklama ve eşpotansiyel bağlantı malzemelerinin tedariki."
+        },
+        "internal": {
+          "title": "İç yıldırımlık",
+          "text": "İç yıldırımlık sistemleri için aşırı gerilim koruma cihazlarının (SPD) temini."
+        },
+        "control": {
+          "title": "Kontrol ve raporlama",
+          "text": "Kurulum sonrasında periyodik kontrol ve raporlama süreciyle çalışmaların tamamlanması."
+        }
+      }
+    }
+  },
+  "catalog": {
+    "viewerLabel": "Ürün kataloğu görüntüleyicisi",
+    "sectionsLabel": "Katalog bölümleri",
+    "previous": "Önceki sayfa",
+    "next": "Sonraki sayfa",
+    "sliderLabel": "Katalog sayfası seç",
+    "position": "Sayfa {{page}} / {{total}}",
+    "pageAlt": "Ürün kataloğu, sayfa {{page}}",
+    "zoom": "Sayfayı büyüt",
+    "hint": "Sayfayı çevirmek için sürükleyin, dokunun veya ok tuşlarını kullanın.",
+    "download": {
+      "tr": "Türkçe katalog",
+      "en": "İngilizce katalog"
+    },
+    "fileInfo": "PDF indir · {{size}} MB"
   }
 }

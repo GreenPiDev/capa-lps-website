@@ -1,0 +1,31 @@
+import { useTranslation } from 'react-i18next';
+import { Link, useLocation } from 'react-router';
+import { getRouteKey, ROUTES } from '../../../content/navigation';
+import { getLocaleFromPathname, LOCALES } from '../../../i18n/locale';
+import styles from './LanguageSwitch.module.css';
+
+export function LanguageSwitch() {
+  const { t } = useTranslation();
+  const { pathname } = useLocation();
+  const current = getLocaleFromPathname(pathname);
+  const routeKey = getRouteKey(pathname) ?? 'home';
+
+  return (
+    <ul className={styles.list} aria-label={t('language.label')}>
+      {LOCALES.map((locale) => (
+        <li key={locale}>
+          <Link
+            className={styles.link}
+            to={ROUTES[routeKey][locale]}
+            lang={locale}
+            hrefLang={locale}
+            aria-current={locale === current ? 'true' : undefined}
+          >
+            {locale.toUpperCase()}
+            <span className="visually-hidden"> {t(`language.${locale}`)}</span>
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+}

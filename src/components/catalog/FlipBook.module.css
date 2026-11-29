@@ -1,0 +1,382 @@
+/*
+ * Dar ekran: başlık, eylemler, kitap, kontroller, bölümler alt alta.
+ * 900 px üstü: kapalı kitapta başlık ve eylemler sol yarıda, kapak sağ yarıda durur; açılınca alta inerler.
+ * 1200 px üstü: açılınca başlık kitabın soluna, eylemler sağına geçer.
+ */
+.viewer {
+  /* Kitap hem genişliğe hem ekran yüksekliğine sığar, ilk ekranda tamamı görünür. */
+  --book: min(100%, max(220px, (100svh - var(--header-height) - 250px) * 0.7075));
+
+  display: grid;
+  grid-template-areas:
+    'heading'
+    'actions'
+    'book'
+    'controls'
+    'sections';
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: clamp(12px, 2vh, 20px);
+}
+
+.panel {
+  position: relative;
+  z-index: 2;
+}
+
+.heading {
+  grid-area: heading;
+}
+
+.actions {
+  grid-area: actions;
+  z-index: 0;
+}
+
+.sections {
+  display: flex;
+  flex-wrap: wrap;
+  grid-area: sections;
+  justify-content: center;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.section {
+  min-height: 44px;
+  padding: 8px 20px;
+  border: 1px solid color-mix(in srgb, var(--color-mist) 32%, transparent);
+  border-radius: var(--radius-pill);
+  color: var(--color-mist);
+  font-size: 14px;
+  font-weight: 500;
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
+}
+
+.section[aria-current='true'] {
+  border-color: transparent;
+  background: var(--color-cyan);
+  color: var(--color-night);
+}
+
+/*
+ * Eylemler karşı tarafa geçerken kitabın ve kontrollerin altından kayar. Kapalı kitapta eylemlerin
+ * tıklanabilmesi için boş alan dokunuşu geçirir; yalnızca görünen sayfalar dokunuş alır.
+ */
+.stage,
+.controls {
+  position: relative;
+  z-index: 1;
+}
+
+.stage,
+.book {
+  pointer-events: none;
+}
+
+.slot:not([data-empty='true']),
+.leaf {
+  pointer-events: auto;
+}
+
+/* Dönen yaprak sayfa dışına taşarsa yatay kaydırma oluşmaz. */
+.stage {
+  display: flex;
+  grid-area: book;
+  justify-content: center;
+  width: 100%;
+  overflow: clip;
+}
+
+.book {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: minmax(0, 1fr);
+  width: var(--book);
+  aspect-ratio: 1055 / 1491;
+  perspective: 2400px;
+  cursor: grab;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.book:active {
+  cursor: grabbing;
+}
+
+.book[data-spread='true'] {
+  grid-template-columns: 1fr 1fr;
+  aspect-ratio: 2110 / 1491;
+}
+
+.slot,
+.face {
+  overflow: hidden;
+  background: var(--color-white);
+}
+
+.slot {
+  min-height: 0;
+  box-shadow: 0 24px 60px color-mix(in srgb, var(--color-blue) 28%, transparent);
+}
+
+.slot[data-empty='true'] {
+  visibility: hidden;
+}
+
+/* Bazı sayfaların oranı farklıdır, kırpılmadan sığdırılır. */
+.slot img,
+.face img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.leaf {
+  --shade: 0;
+
+  position: absolute;
+  inset: 0;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.book[data-spread='true'] .leaf {
+  left: 50%;
+}
+
+.book[data-spread='true'] .leaf[data-side='left'] {
+  right: 50%;
+  left: 0;
+  transform-origin: right center;
+}
+
+.face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* Yaprak döndükçe koyulaşan gölge. */
+.face::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--color-night) 55%, transparent), transparent 60%);
+  opacity: var(--shade);
+  pointer-events: none;
+}
+
+.backFace {
+  transform: rotateY(180deg);
+}
+
+/* Tek sayfada yaprağın arka yüzü yoktur. */
+.book[data-spread='false'] .backFace {
+  display: none;
+}
+
+.backFace::after {
+  opacity: calc(1 - var(--shade));
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  justify-self: center;
+  grid-area: controls;
+  width: min(100%, 760px);
+}
+
+.arrow {
+  flex: none;
+  width: 52px;
+  height: 52px;
+  border: 1px solid color-mix(in srgb, var(--color-mist) 40%, transparent);
+  border-radius: 50%;
+  font-size: 20px;
+}
+
+.arrow:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.position {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  color: var(--color-mist);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.slider {
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  accent-color: var(--color-cyan);
+  cursor: pointer;
+}
+
+.zoom {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+/* İpucu dar ekranda yalnızca ekran okuyucuya verilir. */
+.hint {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .arrow:not(:disabled):hover,
+  .section:not([aria-current='true']):hover {
+    border-color: var(--color-cyan);
+    color: var(--color-cyan);
+  }
+}
+
+/* Yatay telefon: yükseklik az olduğu için başlık ve kitap yan yana durur. */
+@media (max-width: 899.98px) and (orientation: landscape) and (max-height: 599.98px) {
+  .viewer {
+    --book: min(100%, max(180px, (100svh - var(--header-height) - 24px) * 0.7075));
+
+    grid-template-areas:
+      'heading book'
+      'actions book'
+      'controls controls'
+      'sections sections';
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 20px;
+  }
+
+  .heading {
+    align-self: end;
+  }
+
+  .actions {
+    align-self: start;
+  }
+}
+
+/* Kırılım `FlipBook.tsx` ile aynıdır. */
+@media (min-width: 900px) {
+  /* Orta sütun kitabın kendisidir. Kitap iki satıra yayıldığı için başlık ve eylemler dikeyde ortalanır. */
+  .viewer {
+    --book: 100%;
+    --book-column: max(560px, (100svh - var(--header-height) - 160px) * 1.415);
+
+    grid-template-areas:
+      '. sections .'
+      '. book .'
+      '. book .'
+      '. controls .'
+      '. heading .'
+      '. actions .';
+    grid-template-columns: minmax(0, 1fr) minmax(0, var(--book-column)) minmax(0, 1fr);
+    column-gap: 0;
+  }
+
+  /* İçerikteki ölçüler panel genişliğine (cqi) bağlıdır. */
+  .panel {
+    justify-self: start;
+    width: 50%;
+    padding-inline-end: clamp(20px, 3vw, 48px);
+    container-type: inline-size;
+  }
+
+  .viewer[data-open='false'] .heading {
+    grid-area: 2 / 2;
+    align-self: end;
+  }
+
+  .viewer[data-open='false'] .actions {
+    grid-area: 3 / 2;
+    align-self: start;
+  }
+
+  .viewer[data-open='true'] .heading {
+    padding-top: clamp(16px, 3vw, 40px);
+  }
+
+  .controls {
+    flex-wrap: nowrap;
+  }
+
+  .zoom {
+    flex: none;
+    width: auto;
+  }
+
+  .hint {
+    position: static;
+    width: auto;
+    height: auto;
+    margin-top: clamp(12px, 2vh, 24px);
+    overflow: visible;
+    clip-path: none;
+    font-size: clamp(13px, 3.8cqi, 17px);
+    white-space: normal;
+  }
+}
+
+@media (min-width: 1200px) {
+  .viewer {
+    --side: clamp(220px, 19vw, 360px);
+
+    grid-template-areas:
+      '. sections .'
+      '. book .'
+      '. book .'
+      '. controls .';
+    grid-template-columns:
+      minmax(var(--side), 1fr)
+      minmax(0, var(--book-column))
+      minmax(var(--side), 1fr);
+    column-gap: clamp(16px, 2vw, 40px);
+  }
+
+  /*
+   * İki panel her durumda kapağın yanındaki yarıda dizilir; açık kitapta yanlara `FlipBook.tsx` taşır.
+   * Yan sütunlar yalnızca kitabın iki yanında yer ayırır.
+   */
+  .viewer[data-open] .heading {
+    grid-area: 2 / 2;
+    align-self: end;
+    padding-top: 0;
+  }
+
+  .viewer[data-open] .actions {
+    grid-area: 3 / 2;
+    align-self: start;
+  }
+
+  .viewer[data-open] .panel {
+    padding-inline-end: clamp(24px, 2.5vw, 48px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .section {
+    transition: none;
+  }
+}

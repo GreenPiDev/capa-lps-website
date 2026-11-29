@@ -1,0 +1,95 @@
+.footer {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(56px, 8vw, 120px) max(var(--gutter), env(safe-area-inset-right))
+    max(24px, env(safe-area-inset-bottom)) max(var(--gutter), env(safe-area-inset-left));
+  border-top: 1px solid color-mix(in srgb, var(--color-mist) 14%, transparent);
+  background: var(--color-night);
+}
+
+.grid {
+  display: grid;
+  gap: 40px;
+}
+
+.brand img {
+  width: auto;
+  height: clamp(72px, 9vw, 104px);
+}
+
+.brand p {
+  margin-top: 16px;
+  color: var(--color-mist);
+}
+
+.heading {
+  margin: 0 0 12px;
+  color: var(--color-cyan);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  overflow-wrap: anywhere;
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+.address {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  font-style: normal;
+}
+
+.address p {
+  margin-top: 8px;
+  color: var(--color-mist);
+  line-height: 1.7;
+}
+
+.address p span {
+  display: block;
+}
+
+.wordmarkMask {
+  overflow: hidden;
+  margin-top: clamp(40px, 6vw, 96px);
+}
+
+.wordmark {
+  width: 100%;
+  height: auto;
+  fill: color-mix(in srgb, var(--color-blue) 22%, transparent);
+  font-size: 200px;
+  font-weight: 700;
+}
+
+.copyright {
+  padding-top: 20px;
+  border-top: 1px solid color-mix(in srgb, var(--color-mist) 14%, transparent);
+  color: var(--color-mist);
+  font-size: 13px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .link:hover {
+    color: var(--color-cyan);
+  }
+}
+
+@media (min-width: 720px) {
+  .grid {
+    grid-template-columns: 1.4fr 1fr 1.2fr;
+  }
+}

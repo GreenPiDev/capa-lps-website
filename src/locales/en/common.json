@@ -1,0 +1,499 @@
+{
+  "logoAlt": "{{brand}} logo",
+  "a11y": {
+    "skipToContent": "Skip to content",
+    "homeLink": "{{brand}} home page",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "loading": "Page is loading"
+  },
+  "nav": {
+    "label": "Main menu",
+    "items": {
+      "home": "Home",
+      "about": "About",
+      "services": "Services",
+      "products": "Products",
+      "contact": "Contact"
+    }
+  },
+  "language": {
+    "label": "Language selection",
+    "tr": "Turkish",
+    "en": "English"
+  },
+  "preloader": {
+    "caption": "Lightning protection systems"
+  },
+  "meta": {
+    "home": {
+      "title": "{{brand}} | Lightning Protection Systems",
+      "description": "{{brand}} delivers lightning protection solutions from risk analysis and design to material supply, installation and inspection reporting."
+    },
+    "about": {
+      "title": "About | {{brand}}",
+      "description": "{{brand}} and its approach to lightning protection."
+    },
+    "services": {
+      "title": "Services | {{brand}}",
+      "description": "Risk analysis, technical design, earthing and surge protection services."
+    },
+    "products": {
+      "title": "Products | {{brand}}",
+      "description": "{{brand}} catalogue of lightning protection and earthing materials."
+    },
+    "contact": {
+      "title": "Contact | {{brand}}",
+      "description": "Get in touch with {{brand}}."
+    },
+    "notFound": {
+      "title": "Page not found | {{brand}}",
+      "description": "The page you are looking for could not be found."
+    }
+  },
+  "pages": {
+    "about": {
+      "eyebrow": "About",
+      "title": "With you at every stage of protection.",
+      "lead": "The IEC 62305 standards are the core principle of the way we work."
+    },
+    "services": {
+      "eyebrow": "Services",
+      "title": "An integrated solution, from analysis to site.",
+      "lead": "Lightning protection services tailored to the characteristics and use of your structure."
+    },
+    "products": {
+      "eyebrow": "Products",
+      "title": "Lightning protection and earthing materials.",
+      "lead": "The materials you need, from connectors to air-termination rods."
+    },
+    "contact": {
+      "eyebrow": "Contact",
+      "title": "Let's protect your structure together.",
+      "lead": "Reach us with your questions, quotation and site survey requests."
+    }
+  },
+  "contact": {
+    "channelsLabel": "Contact channels",
+    "email": {
+      "title": "Email",
+      "action": "Send an email"
+    },
+    "phone": {
+      "title": "Phone",
+      "action": "Call now"
+    },
+    "address": {
+      "title": "Address"
+    },
+    "topics": {
+      "title": "What would you like to write about?",
+      "text": "Pick a topic and your email app opens with the subject line ready.",
+      "items": {
+        "risk": "IEC 62305 risk analysis",
+        "project": "Technical design",
+        "earthing": "Earthing systems",
+        "spd": "Surge protection (SPD)",
+        "inspection": "Installation, inspection and measurement",
+        "products": "Product and quotation request"
+      }
+    }
+  },
+  "notFound": {
+    "eyebrow": "404",
+    "title": "This page has been earthed.",
+    "lead": "The page you are looking for may have moved or never existed.",
+    "action": "Back to home"
+  },
+  "footer": {
+    "tagline": "Lightning protection systems",
+    "pages": "Pages",
+    "contact": "Contact",
+    "copyright": "© {{year}} {{brand}}. All rights reserved."
+  },
+  "home": {
+    "hero": {
+      "eyebrow": "Lightning protection systems",
+      "title": "<accent>Complete protection</accent>, from risk analysis to reporting.",
+      "lead": "We provide solutions at every stage of lightning protection: risk analysis, design, material supply, installation and inspection reporting.",
+      "primary": "Contact us",
+      "secondary": "Our services",
+      "imageAlt": "Lightning striking an industrial plant equipped with a lightning protection system",
+      "facts": {
+        "standard": {
+          "value": "IEC 62305",
+          "label": "The core principle of the way we work"
+        },
+        "scope": {
+          "value": "End to end",
+          "label": "Analysis, design, supply, installation and reporting"
+        },
+        "spd": {
+          "value": "Type 1 · 2 · 3",
+          "label": "Surge protective device supply"
+        }
+      }
+    },
+    "strip": {
+      "iec": "IEC 62305",
+      "ts": "TS EN 62305",
+      "risk": "Risk Analysis",
+      "earthing": "Earthing",
+      "spd": "Surge Protection"
+    },
+    "intro": {
+      "eyebrow": "Çapa LPS",
+      "text": "The IEC 62305 standards are the core principle of the way we work. We prepare risk analyses and lightning protection designs specific to the characteristics and use of your structure, and manage the whole process from material supply to installation on site.",
+      "action": "Get to know us"
+    },
+    "process": {
+      "eyebrow": "Process",
+      "title": "Lightning protection in five steps.",
+      "steps": {
+        "risk": {
+          "title": "Risk analysis",
+          "text": "Location, dimensions, intended use and environmental conditions of the structure are assessed in line with TS EN 62305."
+        },
+        "project": {
+          "title": "Technical design",
+          "text": "Air-termination system, down-conductors, earthing and equipotential bonding are designed together."
+        },
+        "supply": {
+          "title": "Material supply",
+          "text": "External lightning protection, earthing and bonding materials and SPD products are supplied."
+        },
+        "install": {
+          "title": "Installation",
+          "text": "The system is installed on site according to the design and site conditions."
+        },
+        "report": {
+          "title": "Inspection and reporting",
+          "text": "After installation, the work is completed with periodic inspection and reporting."
+        }
+      }
+    },
+    "services": {
+      "eyebrow": "Services",
+      "title": "Protection tailored to your structure.",
+      "view": "View service"
+    },
+    "catalog": {
+      "eyebrow": "Product catalogue",
+      "title": "Every material you need, in one catalogue.",
+      "text": "Products from connectors to air-termination rods, with sizes, materials and product codes.",
+      "action": "Browse the catalogue",
+      "pageAlt": "Sample page {{number}} from the product catalogue",
+      "categories": {
+        "connectors": "Connectors and clamps",
+        "earthing": "Earthing systems and equipotential bonding",
+        "protection": "Lightning protection systems"
+      }
+    },
+    "closing": {
+      "title": "Lightning won't wait. Neither should you.",
+      "text": "Send us your risk analysis, design or material request and let's assess it together.",
+      "action": "Get in touch"
+    }
+  },
+  "services": {
+    "system": {
+      "title": "Lightning protection systems",
+      "summary": "External and internal lightning protection handled as one system.",
+      "imageAlt": "Industrial plant protected by air-termination rods and down-conductors",
+      "heroTitle": "Lightning protection systems",
+      "lead": "External protection, earthing and the protection of internal systems are planned as a whole.",
+      "about": {
+        "title": "A system approach",
+        "paragraphs": [
+          "Lightning protection is not a single product. The air-termination system, down-conductors, earthing, equipotential bonding and surge protection are assessed together.",
+          "Çapa LPS adopts the IEC 62305 standards as the core principle of its work and manages the whole process from risk analysis to reporting."
+        ]
+      },
+      "list": {
+        "title": "System components",
+        "items": [
+          {
+            "title": "External lightning protection",
+            "text": "Intercepting the lightning current with air-termination rods and down-conductors and leading it to earth."
+          },
+          {
+            "title": "Earthing and equipotential bonding",
+            "text": "Safely dissipating the current into the ground and limiting voltage differences between metal parts."
+          },
+          {
+            "title": "Internal lightning protection",
+            "text": "Protecting electrical and electronic systems with surge protective devices (SPD)."
+          }
+        ]
+      },
+      "closing": "Let us determine the right lightning protection system for your structure together."
+    },
+    "risk": {
+      "title": "IEC 62305 risk analysis",
+      "summary": "Assess the lightning risk specific to your structure and determine the required protection measures with a standards-based analysis.",
+      "imageAlt": "Industrial plant with highlighted protection conductors",
+      "heroTitle": "IEC 62305-2:2024 lightning risk analysis",
+      "lead": "Assess the lightning risk specific to your structure and determine the required protection measures with a standards-based analysis.",
+      "about": {
+        "title": "Why carry out a risk analysis?",
+        "paragraphs": [
+          "A lightning risk analysis assesses the risks a structure may face due to lightning strikes and determines suitable protection measures to keep those risks within acceptable limits. IEC 62305-2:2024 defines the method to be followed for this assessment.",
+          "In its analyses, Çapa LPS takes into account the location, dimensions, intended use and environmental conditions of the structure. The direct and nearby effects of lightning on the structure or its connected lines are assessed, along with the exposure of people, fire risk and the damage lightning may cause to the operation of internal systems."
+        ]
+      },
+      "list": {
+        "title": "How is the analysis carried out?",
+        "items": [
+          {
+            "title": "Structure and usage data are collected",
+            "text": "Location, dimensions, structural features, intended use, occupancy and connected lines are assessed."
+          },
+          {
+            "title": "Lightning hazards are examined",
+            "text": "Lightning effects on the structure and connected lines and possible damage scenarios are identified."
+          },
+          {
+            "title": "Risk is assessed",
+            "text": "The relevant risk components are calculated and the results are compared with the applicable tolerable limits."
+          },
+          {
+            "title": "Protection needs are determined",
+            "text": "A technical assessment is made of the required measures, lightning protection systems and surge protection solutions."
+          }
+        ]
+      },
+      "highlight": {
+        "title": "What is new in the 2024 edition",
+        "text": "IEC 62305-2:2024 is the third edition, replacing the 2010 edition. It introduces a single risk approach that combines loss of human life with losses caused by fire, and adds the frequency of damage that may affect the availability of internal systems. The ground strike point density (NSG) is used to calculate the annual number of dangerous events. The role of thunderstorm warning systems complying with IEC 62793 in reducing certain risk components, and the risk of people in open areas being directly exposed to lightning, are also addressed."
+      },
+      "outcome": {
+        "title": "What do you get at the end?",
+        "text": "The structure-specific risk assessment sets out the main data and assumptions used, the risk results and a technical assessment of the required protection measures. It provides the basis for the solutions planned for lightning protection and internal systems."
+      },
+      "closing": "With the IEC 62305-2:2024 risk analysis approach, Çapa LPS offers assessments and lightning protection solutions specific to your structure."
+    },
+    "project": {
+      "title": "Technical design",
+      "summary": "A layout suited to your geometry and site conditions using the rolling sphere, protection angle or mesh method.",
+      "imageAlt": "Plant building with air-termination rods on its roof",
+      "heroTitle": "Technical design",
+      "lead": "Lightning protection designs specific to your plant.",
+      "about": {
+        "title": "Every structure is different",
+        "paragraphs": [
+          "Every plant has different structural features, roof geometry and site equipment. A lightning protection system must therefore be planned according to the features of the structure and the identified protection need.",
+          "During technical design, Çapa LPS assesses the risk analysis results, the dimensions and architectural features of the structure, the machinery and equipment on the roof and the site conditions. The method suited to the structure is selected for positioning the air-termination rods and conductors."
+        ]
+      },
+      "list": {
+        "title": "Available methods",
+        "items": [
+          {
+            "title": "Rolling sphere method",
+            "text": "Used to assess the points on the different surfaces of a structure that may remain exposed to a lightning strike."
+          },
+          {
+            "title": "Protection angle method",
+            "text": "Helps determine the protected volume created by an air-termination rod on simpler geometries where the design conditions are met."
+          },
+          {
+            "title": "Mesh method",
+            "text": "Considered for planning a grid layout of conductors on large, flat roof surfaces."
+          }
+        ]
+      },
+      "highlight": {
+        "title": "How is the method chosen?",
+        "text": "The method or methods used in a project are determined not only by the type of plant but by the geometry of the structure, the protection need and the relevant design conditions. Besides the design and installation of lightning protection systems, IEC 62305-3:2024 covers requirements for protecting structures against physical damage and against touch and step voltages near lightning protection systems."
+      },
+      "outcome": {
+        "title": "Design scope",
+        "text": "The air-termination system, down-conductors, earthing and equipotential bonding are assessed together. Where necessary, SPD solutions for protecting internal systems are included in the system approach."
+      },
+      "closing": "Çapa LPS provides technical design support to determine the lightning protection solution suited to your plant and site conditions."
+    },
+    "earthing": {
+      "title": "Earthing systems",
+      "summary": "Supply of materials such as copper conductors, equipotential busbars, exothermic welding equipment and galvanised strip.",
+      "imageAlt": "Coil of copper conductor and an equipotential busbar",
+      "heroTitle": "Earthing systems",
+      "lead": "Earthing materials suited to the needs of your structure and project.",
+      "about": {
+        "title": "A solution that fits the need",
+        "paragraphs": [
+          "Çapa LPS supplies the materials required for earthing solutions suited to the needs of the structure and the project.",
+          "Products are selected with the system design and site conditions in mind."
+        ]
+      },
+      "list": {
+        "title": "Main materials",
+        "items": [
+          {
+            "title": "Copper conductors",
+            "text": "Conductors used in earthing and equipotential bonding lines."
+          },
+          {
+            "title": "Equipotential busbars",
+            "text": "Busbars that join earthing conductors at a common point."
+          },
+          {
+            "title": "Exothermic welding equipment",
+            "text": "Equipment used to create welded conductor joints."
+          },
+          {
+            "title": "Galvanised strip",
+            "text": "Zinc-coated flat conductor used in earthing applications."
+          }
+        ]
+      },
+      "closing": "Tell us what earthing materials you need and let us identify the right products for your project."
+    },
+    "spd": {
+      "title": "Surge protection (SPD)",
+      "summary": "Coordinated protection of the right type for your sensitive equipment against voltage surges.",
+      "imageAlt": "Electrical panels fitted with surge protective devices",
+      "heroTitle": "Surge protection (SPD)",
+      "lead": "Coordinated protection of the right type for your sensitive equipment.",
+      "about": {
+        "title": "Against sudden voltage surges",
+        "paragraphs": [
+          "Lightning effects and sudden voltage surges in electrical systems can damage automation, communication and other sensitive electronic equipment or interrupt production.",
+          "Surge protective devices (SPD) help limit the voltages created by these surges and divert surge currents appropriately. IEC 62305-4:2024 defines the framework for designing and implementing protection measures for electrical and electronic systems against the electromagnetic effects of lightning."
+        ]
+      },
+      "list": {
+        "title": "Coordinated protection by type",
+        "items": [
+          {
+            "title": "Type 1 (T1)",
+            "text": "Considered at the main distribution point, where protection against partial lightning currents is required."
+          },
+          {
+            "title": "Type 2 (T2)",
+            "text": "Used in distribution boards against the indirect effects of lightning and transient switching overvoltages."
+          },
+          {
+            "title": "Type 3 (T3)",
+            "text": "Provides additional protection close to sensitive equipment, coordinated with suitable upstream protection."
+          }
+        ]
+      },
+      "highlight": {
+        "title": "Choosing correctly",
+        "text": "These types are not used in the same way, or necessarily together, in every facility. SPDs should be selected considering the supply and earthing arrangement of the facility, the lightning protection system, the equipment to be protected and the technical properties of the devices. IEC standards also treat the selection, installation and coordination of SPDs as part of a system approach."
+      },
+      "closing": "Çapa LPS supports the selection and supply of SPD solutions suited to your facility. A correctly selected and coordinated SPD system is an important part of electrical protection."
+    },
+    "field": {
+      "title": "Installation and inspection",
+      "summary": "Installation of the designed system on site and checks after installation.",
+      "imageAlt": "Industrial site with pipe racks and tanks",
+      "heroTitle": "Installation and inspection",
+      "lead": "From design to site: installation and post-installation checks.",
+      "about": {
+        "title": "Installation true to design",
+        "paragraphs": [
+          "A lightning protection system performs as expected only when it is installed according to the design and site conditions.",
+          "Çapa LPS manages the whole process from material supply to installation on site."
+        ]
+      },
+      "list": {
+        "title": "Installation steps",
+        "items": [
+          {
+            "title": "Site preparation",
+            "text": "Structure, roof and ground conditions are reviewed together with the design."
+          },
+          {
+            "title": "Installation",
+            "text": "The air-termination system, down-conductors, earthing and equipotential bonding are installed."
+          },
+          {
+            "title": "Post-installation check",
+            "text": "Conformity with the design and the condition of the connections are checked."
+          }
+        ]
+      },
+      "closing": "Tell us about the installation and inspection needs of your site."
+    },
+    "measurement": {
+      "title": "Earthing measurement and reporting",
+      "summary": "Periodic measurement of the earthing system and reporting of the results.",
+      "imageAlt": "Earthing and connection materials",
+      "heroTitle": "Earthing measurement and reporting",
+      "lead": "Keep track of your system through measurement and reporting.",
+      "about": {
+        "title": "Regular follow-up",
+        "paragraphs": [
+          "Earthing systems can be affected over time by corrosion, mechanical damage or changes to the structure. They should therefore be checked at regular intervals after installation.",
+          "Çapa LPS completes its work with periodic inspection and reporting after installation."
+        ]
+      },
+      "list": {
+        "title": "Process",
+        "items": [
+          {
+            "title": "Measurement",
+            "text": "The required measurements are taken on the earthing system on site."
+          },
+          {
+            "title": "Assessment",
+            "text": "Results are assessed against the system design and the relevant requirements."
+          },
+          {
+            "title": "Reporting",
+            "text": "Measurement results and findings are compiled into a report."
+          }
+        ]
+      },
+      "closing": "Contact us for earthing measurement and reporting."
+    }
+  },
+  "servicePage": {
+    "visual": "Visual overview",
+    "others": "Other services"
+  },
+  "viewer": {
+    "open": "Enlarge image",
+    "close": "Close",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out"
+  },
+  "about": {
+    "statement": "Çapa LPS provides solutions at every stage of lightning protection, from risk analysis and design to material supply, installation and inspection reporting. It prepares risk analyses and lightning protection designs compliant with TS EN 62305, specific to the characteristics and use of each structure.",
+    "scope": {
+      "eyebrow": "Scope",
+      "title": "What we offer.",
+      "items": {
+        "external": {
+          "title": "External protection and earthing",
+          "text": "Supply of earthing and equipotential bonding materials alongside external lightning protection systems."
+        },
+        "internal": {
+          "title": "Internal protection",
+          "text": "Supply of surge protective devices (SPD) for internal lightning protection systems."
+        },
+        "control": {
+          "title": "Inspection and reporting",
+          "text": "Completion of the work with periodic inspection and reporting after installation."
+        }
+      }
+    }
+  },
+  "catalog": {
+    "viewerLabel": "Product catalogue viewer",
+    "sectionsLabel": "Catalogue sections",
+    "previous": "Previous page",
+    "next": "Next page",
+    "sliderLabel": "Choose a catalogue page",
+    "position": "Page {{page}} / {{total}}",
+    "pageAlt": "Product catalogue, page {{page}}",
+    "zoom": "Enlarge page",
+    "hint": "Drag, tap or use the arrow keys to turn the page.",
+    "download": {
+      "tr": "Turkish catalogue",
+      "en": "English catalogue"
+    },
+    "fileInfo": "Download PDF · {{size}} MB"
+  }
+}

@@ -1,0 +1,20 @@
+.skipLink {
+  position: fixed;
+  top: max(8px, env(safe-area-inset-top));
+  left: 8px;
+  z-index: var(--z-skip-link);
+  padding: 12px 20px;
+  border-radius: var(--radius-pill);
+  background: var(--color-white);
+  color: var(--color-night);
+  font-weight: 600;
+  translate: 0 -200%;
+}
+
+.skipLink:focus-visible {
+  translate: 0 0;
+}
+
+.main {
+  outline: none;
+}

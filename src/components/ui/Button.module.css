@@ -1,0 +1,38 @@
+.primary,
+.ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 12px 28px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  font-weight: 600;
+  text-align: center;
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
+}
+
+.primary {
+  background: var(--color-cyan);
+  color: var(--color-night);
+}
+
+.ghost {
+  border-color: color-mix(in srgb, var(--color-mist) 40%, transparent);
+  color: var(--color-white);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .primary:hover {
+    background: var(--color-white);
+  }
+
+  .ghost:hover {
+    border-color: var(--color-cyan);
+    color: var(--color-cyan);
+  }
+}

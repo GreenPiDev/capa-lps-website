@@ -1,9 +1,20 @@
+import { Catalog } from '../../sections/Catalog/Catalog';
+import { Closing } from '../../sections/Closing/Closing';
 import { Hero } from '../../sections/Hero/Hero';
+import { Intro } from '../../sections/Intro/Intro';
+import { Process } from '../../sections/Process/Process';
+import { Services } from '../../sections/Services/Services';
 
+// Sıra önemlidir: kaydırma tetikleyicileri sayfadaki sırayla kurulur.
 export function HomePage() {
   return (
-    <main>
+    <>
       <Hero />
-    </main>
+      <Intro />
+      <Process />
+      <Services />
+      <Catalog />
+      <Closing />
+    </>
   );
 }

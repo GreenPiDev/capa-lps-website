@@ -11,6 +11,18 @@
 
   --gutter: clamp(20px, 4.5vw, 72px);
 
+  --header-height: clamp(72px, 4vw + 56px, 96px);
+  --section-space: clamp(56px, 9vw, 144px);
+
+  --radius-card: 20px;
+  --radius-pill: 999px;
+
+  --z-header: 30;
+  --z-menu: 20;
+  --z-skip-link: 40;
+  --z-page-transition: 50;
+  --z-preloader: 60;
+
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --duration-fast: 0.3s;
   --duration-base: 0.5s;

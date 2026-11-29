@@ -1,0 +1,29 @@
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: clamp(14px, 2vw, 24px);
+  color: var(--color-cyan);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.eyebrow::before {
+  content: '';
+  flex: none;
+  width: 36px;
+  height: 2px;
+  background: currentColor;
+}
+
+/* Açık zeminde camgöbeği metin kullanılmaz; renk yalnızca çizgide kalır. */
+.onLight {
+  composes: eyebrow;
+  color: var(--color-night);
+}
+
+.onLight::before {
+  background: var(--color-blue);
+}

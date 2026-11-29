@@ -1,0 +1,77 @@
+import { useEffect, useLayoutEffect, useRef } from 'react';
+import { useTranslation } from 'react-i18next';
+import { Outlet, useLocation } from 'react-router';
+import { ScrollTrigger } from '../../animations/gsap';
+import { getRouteKey, isServiceId, MAIN_CONTENT_ID } from '../../content/navigation';
+import { SITE } from '../../content/site';
+import { getLocaleFromPathname } from '../../i18n/locale';
+import { SmoothScrollProvider } from '../../providers/SmoothScrollProvider';
+import { Footer } from './Footer/Footer';
+import { Header } from './Header/Header';
+import { PageTransition } from './PageTransition/PageTransition';
+import { Preloader } from './Preloader/Preloader';
+import styles from './RootLayout.module.css';
+
+export function RootLayout() {
+  const { t, i18n } = useTranslation();
+  const { pathname } = useLocation();
+  const locale = getLocaleFromPathname(pathname);
+  const routeKey = getRouteKey(pathname);
+  const routeId = routeKey ?? pathname;
+  const mainRef = useRef<HTMLElement>(null);
+  const previousRouteRef = useRef(routeId);
+
+  // Dilin tek doğruluk kaynağı adrestir.
+  useLayoutEffect(() => {
+    if (i18n.language !== locale) void i18n.changeLanguage(locale);
+    document.documentElement.lang = locale;
+  }, [i18n, locale]);
+
+  useEffect(() => {
+    let title: string;
+    let description: string;
+    if (isServiceId(routeKey)) {
+      title = `${t(`services.${routeKey}.title`)} | ${SITE.brand}`;
+      description = t(`services.${routeKey}.summary`);
+    } else {
+      const page = routeKey ?? 'notFound';
+      title = t(`meta.${page}.title`, { brand: SITE.brand });
+      description = t(`meta.${page}.description`, { brand: SITE.brand });
+    }
+    document.title = title;
+    document.querySelector('meta[name="description"]')?.setAttribute('content', description);
+  }, [t, routeKey]);
+
+  // Sayfa veya dil değişince kaydırma tetikleyicileri, yeni yerleşime göre sıralanıp yeniden hesaplanır.
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => {
+      ScrollTrigger.sort();
+      ScrollTrigger.refresh();
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [routeId, i18n.language]);
+
+  // Sayfa değişince odak yeni içeriğe taşınır (ekran okuyucu ve klavye kullanımı için).
+  useEffect(() => {
+    if (previousRouteRef.current === routeId) return;
+    previousRouteRef.current = routeId;
+    mainRef.current?.focus({ preventScroll: true });
+  }, [routeId]);
+
+  return (
+    <SmoothScrollProvider routeId={routeId}>
+      <a className={styles.skipLink} href={`#${MAIN_CONTENT_ID}`}>
+        {t('a11y.skipToContent')}
+      </a>
+      <Header />
+      <main ref={mainRef} id={MAIN_CONTENT_ID} className={styles.main} tabIndex={-1}>
+        {/* SplitText DOM'u değiştirdiği için React bu metinleri yerinde güncelleyemez; sayfa, metinlerin dili
+            değiştiği anda yeniden oluşturulur. Anahtar adresteki dil olamaz, çünkü çeviri adresten sonra değişir. */}
+        <Outlet key={i18n.language} />
+      </main>
+      <Footer />
+      <PageTransition />
+      <Preloader />
+    </SmoothScrollProvider>
+  );
+}

@@ -1,6 +1,6 @@
 # Çapa LPS Web Sitesi
 
-Çapa LPS (Lightning Protection Systems, yıldırımdan korunma sistemleri) firmasının web sitesi. Şu an kök URL'de yalnızca "yapım aşamasında" hero bölümü var (`src/sections/Hero/`).
+Çapa LPS (Lightning Protection Systems, yıldırımdan korunma sistemleri) firmasının web sitesi. Çok sayfalı site aşamalı olarak kuruluyor; içerikler yerel `CAPA/` klasöründedir (gitignore'da).
 
 ## Çalışma Şekli
 
@@ -14,14 +14,28 @@
 
 ## Teknoloji
 
-React 19, Vite, TypeScript (`strict`), i18next + react-i18next, GSAP + `@gsap/react` (`src/animations/gsap.ts` üzerinden), Lenis, Geist Variable font, CSS Modules + CSS değişkenleri (`src/styles/tokens.css`).
+React 19, Vite, TypeScript (`strict`), i18next + react-i18next, GSAP + `@gsap/react` (`src/animations/gsap.ts` üzerinden), Lenis, React Router, Geist Variable font, CSS Modules + CSS değişkenleri (`src/styles/tokens.css`).
+
+## Mobil Uyumluluk
+
+Site tam mobil uyumlu (full responsive) olmak zorundadır. Bu kural her bölüm ve bileşen için geçerlidir.
+
+- Mobil öncelikli tasarlanır; 320 px genişlikten geniş masaüstü ekranlara kadar, dikey ve yatay yönde sorunsuz çalışır.
+- Sayfada yatay taşma ve yatay kaydırma olmaz. Geniş tablolar mobilde okunur bir düzene dönüşür.
+- Dokunma hedefleri en az 44×44 px olur. Hiçbir bilgi veya işlev yalnızca hover'a bağlı değildir.
+- Metinler yakınlaştırma gerektirmeden okunur; görsel içine gömülü küçük yazılara güvenilmez.
+- Görseller ekran boyutuna uygun çözünürlükte (`srcset`/`sizes`) sunulur ve mobil performans gözetilir.
+- Güvenli alanlar (`env(safe-area-inset-*)`) ve `prefers-reduced-motion` desteklenir.
 
 ## Kod Kuralları
 
 - Dosya ve tanımlayıcılar İngilizce, kod yorumları Türkçe. `any` kullanılmaz.
 - Koda gömülü statik metin yoktur. `alt`, `aria-label` dahil her metin `src/locales/<dil>/` dosyalarından gelir.
-- Şimdilik yalnızca Türkçe var. Yeni dil eklenince `src/i18n/locale.ts` ve `src/i18n/index.ts` güncellenir, anahtarlar `tr` ile birebir aynı olur (`npm run i18n:check`).
-- Dile bağlı olmayan veriler (marka adı, e-posta, logo) `src/content/site.ts` içinde tutulur.
+- Diller Türkçe (`/`) ve İngilizce (`/en`); dilin tek kaynağı adrestir. Anahtarlar `tr` ile birebir aynı olur (`npm run i18n:check`). Sayfa adresleri `src/content/navigation.ts` içindedir.
+- Dile bağlı olmayan marka verileri (marka adı, logo) `src/content/site.ts` içinde tutulur.
+- İletişim bilgileri (e-posta, telefon, adres) yalnızca `src/content/contact.ts` içinden kullanılır. Telefon ve adres şimdilik yer tutucudur.
+- Hizmet metinleri `services.<id>` altındadır; `system`, `field`, `measurement` taslaktır ve firma onayı bekler.
+- Giriş animasyonları yükleme ekranı ve perde kalkınca başlar (`src/animations/pageGate.ts`).
 - GSAP, React içinde `useGSAP` ve `scope` ile yazılır. Eklentiler `src/animations/gsap.ts` içinden import edilir.
 
 ## Renk Paleti

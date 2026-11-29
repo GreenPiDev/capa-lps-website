@@ -1,130 +1,87 @@
 .hero {
-  /* Tüm ölçüler hem genişliğe hem yüksekliğe göre küçülür, içerik tek ekrana sığar. */
-  --logo-height: clamp(44px, min(6.5vw, 9vh), 88px);
-  --pad-block: clamp(14px, 4vh, 48px);
-
   position: relative;
   isolation: isolate;
   display: grid;
-  grid-template-rows: auto 1fr auto;
+  grid-template-rows: 1fr auto;
   min-height: 100svh;
-  padding:
-    max(var(--pad-block), env(safe-area-inset-top))
-    max(var(--gutter), env(safe-area-inset-right))
-    max(var(--pad-block), env(safe-area-inset-bottom))
+  padding: calc(var(--header-height) + env(safe-area-inset-top))
+    max(var(--gutter), env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom))
     max(var(--gutter), env(safe-area-inset-left));
   overflow: hidden;
-  background: linear-gradient(180deg, var(--color-night) 0%, var(--color-night) 45%, var(--color-navy) 100%);
+  background: var(--color-night);
 }
 
-/* Arka plan katmanları */
+/* Görsel */
 
-.backdrop {
+.media {
   position: absolute;
   inset: 0;
   z-index: -1;
-  pointer-events: none;
 }
 
-.glow,
-.glowLow {
+/* Metnin okunması için görsel aşağıya doğru zemine karışır. */
+.media::after {
+  content: '';
   position: absolute;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  will-change: transform;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--color-night) 25%, transparent) 0%,
+    color-mix(in srgb, var(--color-night) 68%, transparent) 42%,
+    var(--color-night) 88%
+  );
 }
 
-.glow {
-  width: 95vmax;
-  top: -38vmax;
-  right: -38vmax;
-  background: radial-gradient(circle, color-mix(in srgb, var(--color-blue) 42%, transparent) 0%, transparent 62%);
+.depth,
+.frame {
+  position: absolute;
+  inset: 0;
 }
 
-.glowLow {
-  width: 70vmax;
-  bottom: -48vmax;
-  left: -30vmax;
-  background: radial-gradient(circle, color-mix(in srgb, var(--color-cyan) 14%, transparent) 0%, transparent 60%);
+/* Fare hareketinde kenarlarda boşluk açılmaz. */
+.depth {
+  inset: -16px;
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 28% top;
 }
 
 .flash {
   position: absolute;
   inset: 0;
   opacity: 0;
-  background: radial-gradient(ellipse 55% 60% at 74% 38%, color-mix(in srgb, var(--color-cyan) 20%, transparent), transparent 70%);
-}
-
-.boltWrap {
-  position: absolute;
-  top: -6%;
-  right: clamp(-6vw, 4vw - 80px, 6vw);
-  height: 112%;
-  aspect-ratio: 600 / 1000;
-  will-change: transform;
-}
-
-.bolt {
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-  filter: drop-shadow(0 0 28px color-mix(in srgb, var(--color-cyan) 45%, transparent));
-}
-
-/* Üst bar */
-
-.header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-}
-
-.logo {
-  width: auto;
-  height: var(--logo-height);
-  /* PNG'nin sol boşluğu telafi edilir, logo içerikle hizalanır. */
-  margin-inline-start: calc(var(--logo-height) * -0.32);
-  /* Logo yalnızca görsel olarak büyür, kapladığı alan (ve diğer öğelerin yeri) değişmez.
-     Ölçek merkezi, görünen logonun sol kenarıdır; böylece içerikle hizası korunur. */
-  scale: 2;
-  transform-origin: calc(var(--logo-height) * 0.32) center;
+  background: radial-gradient(
+    ellipse 50% 40% at 26% 14%,
+    color-mix(in srgb, var(--color-cyan) 55%, transparent),
+    transparent 70%
+  );
+  mix-blend-mode: screen;
 }
 
 /* İçerik */
 
 .content {
-  align-self: center;
-  max-width: 64rem;
-  padding-block: clamp(16px, 4vh, 64px);
-}
-
-.eyebrow {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  margin-bottom: clamp(10px, 2.4vh, 32px);
-  color: var(--color-cyan);
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-}
-
-.eyebrow::before {
-  content: '';
-  width: 36px;
-  height: 1px;
-  background: currentColor;
+  align-self: end;
+  max-width: 44rem;
+  padding-block: clamp(96px, 22svh, 220px) clamp(28px, 5vh, 56px);
 }
 
 .title {
   max-width: 13ch;
-  font-size: clamp(2rem, min(1.2rem + 6.2vw, 11vh), 7.5rem);
+  font-size: clamp(2.375rem, 1.1rem + 5.6vw, 6.25rem);
   font-weight: 500;
-  line-height: 0.96;
+  line-height: 1.02;
   letter-spacing: -0.045em;
   text-wrap: balance;
+}
+
+/* Harf kuyrukları satır maskesinde kesilmez. */
+.line {
+  padding-bottom: 0.08em;
 }
 
 .accent {
@@ -132,144 +89,62 @@
 }
 
 .lead {
-  max-width: 36rem;
-  margin-top: clamp(12px, 2.8vh, 40px);
+  max-width: 34rem;
+  margin-top: clamp(16px, 3vh, 32px);
   color: var(--color-mist);
-  font-size: clamp(0.9rem, min(0.94rem + 0.3vw, 2.3vh), 1.2rem);
+  font-size: clamp(1rem, 0.9rem + 0.4vw, 1.2rem);
   line-height: 1.6;
 }
 
-.contact {
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: clamp(20px, 3.5vh, 40px);
+}
+
+/* Alt şerit */
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid color-mix(in srgb, var(--color-mist) 18%, transparent);
+  list-style: none;
+}
+
+.facts li {
   display: flex;
   flex-direction: column;
-  gap: clamp(8px, 1.4vh, 14px);
-  margin-top: clamp(18px, 4.5vh, 72px);
+  gap: 4px;
+  padding-block: 16px 4px;
 }
 
-.contactLabel {
-  color: var(--color-mist);
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
+.facts strong {
+  font-size: clamp(1.15rem, 1rem + 0.8vw, 1.6rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
 }
 
-.contactRow {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 16px 28px;
-}
-
-.mail {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35em;
-  max-width: 100%;
-  padding-bottom: 8px;
-  font-size: clamp(1.25rem, min(0.9rem + 2.6vw, 5.5vh), 3rem);
-  font-weight: 450;
-  letter-spacing: -0.03em;
-  overflow-wrap: anywhere;
-}
-
-.mail::before,
-.mail::after {
-  content: '';
-  position: absolute;
-  inset: auto 0 0;
-  height: 1px;
-}
-
-.mail::before {
-  background: color-mix(in srgb, var(--color-mist) 28%, transparent);
-}
-
-.mail::after {
-  background: var(--color-cyan);
-  transform: scaleX(0);
-  transform-origin: right;
-  transition: transform 0.7s var(--ease-out);
-}
-
-.mailArrow {
-  flex: none;
-  width: 0.72em;
-  height: 0.72em;
-  color: var(--color-cyan);
-  transition: transform var(--duration-base) var(--ease-out);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .mail:hover::after {
-    transform: scaleX(1);
-    transform-origin: left;
-  }
-
-  .mail:hover .mailArrow {
-    transform: translate(4px, -4px);
-  }
-}
-
-/* Alt bar */
-
-.footer {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 12px;
-  padding-top: clamp(10px, 2vh, 20px);
-  border-top: 1px solid color-mix(in srgb, var(--color-mist) 12%, transparent);
+.facts span {
   color: var(--color-mist);
   font-size: 13px;
 }
 
-/* Tablet ve mobil */
-
-@media (max-width: 1024px) {
-  .boltWrap {
-    right: -14vw;
-    opacity: 0.7;
-  }
-}
-
-@media (max-width: 640px) {
-  .hero {
-    --logo-height: clamp(40px, 7vh, 52px);
+@media (min-width: 900px) {
+  .media {
+    left: 40%;
   }
 
-  .footer {
-    font-size: 12px;
-  }
-
-  .boltWrap {
-    top: -2%;
-    right: -38vw;
-    height: 72%;
-    opacity: 0.4;
+  .media::after {
+    background:
+      linear-gradient(90deg, var(--color-night) 0%, transparent 48%),
+      linear-gradient(180deg, transparent 62%, var(--color-night) 100%);
   }
 
   .content {
-    padding-block: clamp(12px, 3vh, 40px);
-  }
-}
-
-/* Çok kısa ekranlar (ör. yatay telefon): açıklama gizlenir, başlık ve iletişim kalır. */
-@media (max-height: 520px) {
-  .lead,
-  .eyebrow {
-    display: none;
-  }
-
-  .title {
-    max-width: 20ch;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .mail::after,
-  .mailArrow {
-    transition: none;
+    align-self: center;
+    padding-block: clamp(24px, 5vh, 64px);
   }
 }

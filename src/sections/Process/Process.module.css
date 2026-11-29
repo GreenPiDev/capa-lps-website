@@ -1,0 +1,152 @@
+/* Varsayılan: dikey zaman çizelgesi. `data-horizontal` ile yatay akışa döner. */
+.process {
+  background: var(--color-navy);
+}
+
+.pin {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(28px, 4vh, 56px);
+  padding-block: var(--section-space);
+}
+
+.head,
+.viewport {
+  padding-inline: max(var(--gutter), env(safe-area-inset-left))
+    max(var(--gutter), env(safe-area-inset-right));
+}
+
+.title {
+  max-width: 18ch;
+  margin: 0;
+  font-size: clamp(1.875rem, min(1.2rem + 2.8vw, 7vh), 4rem);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.viewport {
+  position: relative;
+}
+
+.track {
+  display: grid;
+  gap: 20px;
+  margin: 0;
+  padding: 0 0 0 20px;
+  list-style: none;
+}
+
+.line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: max(var(--gutter), env(safe-area-inset-left));
+  width: 2px;
+  background: var(--color-cyan);
+  box-shadow: 0 0 14px var(--color-cyan);
+  transform-origin: top;
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--color-mist) 16%, transparent);
+  border-radius: var(--radius-card);
+  background: var(--color-night);
+}
+
+.frame {
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.body {
+  display: flex;
+  gap: 16px;
+  padding: clamp(20px, 2.4vw, 32px);
+}
+
+.number {
+  color: var(--color-cyan);
+  font-size: clamp(1.25rem, 1rem + 1vw, 2rem);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+
+.stepTitle {
+  margin: 0 0 8px;
+  font-size: clamp(1.2rem, 1rem + 0.7vw, 1.65rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.stepText {
+  color: var(--color-mist);
+  font-size: clamp(0.95rem, 0.9rem + 0.2vw, 1.05rem);
+  line-height: 1.6;
+}
+
+@media (min-width: 600px) {
+  .frame {
+    aspect-ratio: 21 / 9;
+  }
+}
+
+/* Yatay akış */
+
+.process[data-horizontal] .pin {
+  justify-content: center;
+  height: 100svh;
+  overflow: hidden;
+  padding-block: calc(var(--header-height) * 0.7) 32px;
+}
+
+.process[data-horizontal] .viewport {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 24px;
+  min-height: 0;
+  max-height: 620px;
+  padding-inline: 0;
+}
+
+.process[data-horizontal] .track {
+  display: flex;
+  flex: 1;
+  gap: 24px;
+  width: max-content;
+  min-height: 0;
+  padding-inline: var(--gutter);
+  will-change: transform;
+}
+
+.process[data-horizontal] .step {
+  width: min(560px, 68vw);
+}
+
+/* Görsel, ekran yüksekliğinden kalan alanı doldurur. */
+.process[data-horizontal] .frame {
+  flex: 1;
+  min-height: 0;
+  aspect-ratio: auto;
+}
+
+.process[data-horizontal] .line {
+  position: static;
+  flex: none;
+  width: auto;
+  height: 2px;
+  margin-inline: var(--gutter);
+  transform-origin: left;
+}
