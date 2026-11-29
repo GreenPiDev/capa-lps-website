@@ -11,10 +11,12 @@ interface PageHeroProps {
   note?: string;
   /** Metnin altındaki ana içerik; verilirse bölüm ortalanmış tek sütun olur. */
   children?: ReactNode;
+  /** Ortalanmış düzende içerik geniş ekranlara yayılır, yazılar ekranla birlikte büyür. */
+  wide?: boolean;
 }
 
 /** İç sayfaların ortak girişi: satır satır açılan başlık ve yıldırımlı, kaydırdıkça ayrışan arka plan. */
-export function PageHero({ title, lead, note, children }: PageHeroProps) {
+export function PageHero({ title, lead, note, children, wide = false }: PageHeroProps) {
   const rootRef = useRef<HTMLElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
 
@@ -84,7 +86,7 @@ export function PageHero({ title, lead, note, children }: PageHeroProps) {
   return (
     <section
       ref={rootRef}
-      className={children ? `${styles.hero} ${styles.centered}` : styles.hero}
+      className={[styles.hero, children && styles.centered, wide && styles.wide].filter(Boolean).join(' ')}
       aria-labelledby="page-title"
     >
       <div className={styles.backdrop} data-parallax aria-hidden="true">

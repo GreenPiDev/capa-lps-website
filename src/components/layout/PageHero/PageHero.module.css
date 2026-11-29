@@ -125,3 +125,22 @@
     margin-top: 16px;
   }
 }
+
+/* Geniş düzen: ölçüler ekranın hem genişliğine hem yüksekliğine göre büyür. */
+.wide {
+  --fluid: min(1vw, 1.9svh);
+}
+
+.centered.wide .title {
+  font-size: clamp(2rem, var(--fluid) * 3.6, 6rem);
+}
+
+.centered.wide .lead {
+  margin-top: clamp(8px, var(--fluid) * 1.2, 32px);
+  font-size: clamp(1rem, var(--fluid) * 1.15, 1.75rem);
+}
+
+.wide .body {
+  max-width: 108rem;
+  margin-top: clamp(20px, var(--fluid) * 2.8, 72px);
+}
