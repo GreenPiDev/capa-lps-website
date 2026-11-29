@@ -1,0 +1,143 @@
+/* Mobilde model metnin üstünde, kendi alanında durur. */
+.scene {
+  position: relative;
+  height: clamp(300px, 52svh, 520px);
+  margin-inline: calc(-1 * max(var(--gutter), env(safe-area-inset-right)));
+}
+
+.media,
+.depth,
+.glow,
+.flash,
+.canvas {
+  position: absolute;
+  inset: 0;
+}
+
+/* Modelin arkasındaki sabit ışık halesi ve darbe anında parlayan çakma */
+.glow {
+  background: radial-gradient(
+    ellipse closest-side at 50% 50%,
+    color-mix(in srgb, var(--color-blue) 22%, transparent),
+    transparent 100%
+  );
+}
+
+.flash {
+  opacity: 0;
+  background: radial-gradient(
+    ellipse closest-side at 50% 42%,
+    color-mix(in srgb, var(--color-cyan) 45%, transparent),
+    transparent 100%
+  );
+}
+
+.canvas {
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    opacity 0.7s var(--ease-out),
+    transform 0.7s var(--ease-out);
+  /* Yıldırım ve ışık halesi tuval kenarında keskin kesilmesin: üst ve alt kenar yumuşakça söner. */
+  mask-image: linear-gradient(180deg, transparent, var(--color-night) 14%, var(--color-night) 86%, transparent);
+  cursor: grab;
+}
+
+.canvas:active {
+  cursor: grabbing;
+}
+
+.canvas[data-visible='true'] {
+  opacity: 1;
+  transform: none;
+}
+
+.fallback {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 28% top;
+  mask-image: linear-gradient(180deg, var(--color-night) 55%, transparent);
+}
+
+/* Model göstergeleri ve oynat düğmesi */
+.controls {
+  position: absolute;
+  right: max(var(--gutter), env(safe-area-inset-right));
+  bottom: 8px;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.dot {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+}
+
+.dot::before {
+  content: '';
+  width: 24px;
+  height: 3px;
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--color-mist) 35%, transparent);
+  transition: background-color var(--duration-fast) var(--ease-out);
+}
+
+.dot[aria-pressed='true']::before {
+  background: var(--color-cyan);
+}
+
+.play {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin-left: 12px;
+  border: 1px solid color-mix(in srgb, var(--color-mist) 40%, transparent);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--color-night) 70%, transparent);
+  transition:
+    border-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
+}
+
+.play:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .play:not(:disabled):hover {
+    border-color: var(--color-cyan);
+    color: var(--color-cyan);
+  }
+}
+
+/* Masaüstünde model sağda, başlığın yanında büyük durur; tuval ekranın tepesinden başlar. */
+@media (min-width: 900px) {
+  .scene {
+    position: absolute;
+    inset: 0 0 88px 36%;
+    height: auto;
+    margin: 0;
+  }
+
+  /* Metne bakan sol kenar da söner; iki maske kesiştirilir. */
+  .canvas {
+    mask-image:
+      linear-gradient(180deg, transparent, var(--color-night) 14%, var(--color-night) 86%, transparent),
+      linear-gradient(90deg, transparent, var(--color-night) 26%);
+    mask-composite: intersect;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .canvas {
+    transform: none;
+    transition: opacity 0.2s linear;
+  }
+}

@@ -2,7 +2,7 @@
   position: relative;
   isolation: isolate;
   display: grid;
-  grid-template-rows: 1fr auto;
+  grid-template-rows: auto 1fr auto;
   min-height: 100svh;
   padding: calc(var(--header-height) + env(safe-area-inset-top))
     max(var(--gutter), env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom))
@@ -11,63 +11,13 @@
   background: var(--color-night);
 }
 
-/* Görsel */
-
-.media {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-}
-
-/* Metnin okunması için görsel aşağıya doğru zemine karışır. */
-.media::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    180deg,
-    color-mix(in srgb, var(--color-night) 25%, transparent) 0%,
-    color-mix(in srgb, var(--color-night) 68%, transparent) 42%,
-    var(--color-night) 88%
-  );
-}
-
-.depth,
-.frame {
-  position: absolute;
-  inset: 0;
-}
-
-/* Fare hareketinde kenarlarda boşluk açılmaz. */
-.depth {
-  inset: -16px;
-}
-
-.image {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 28% top;
-}
-
-.flash {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  background: radial-gradient(
-    ellipse 50% 40% at 26% 14%,
-    color-mix(in srgb, var(--color-cyan) 55%, transparent),
-    transparent 70%
-  );
-  mix-blend-mode: screen;
-}
-
 /* İçerik */
 
 .content {
+  position: relative;
   align-self: end;
   max-width: 44rem;
-  padding-block: clamp(96px, 22svh, 220px) clamp(28px, 5vh, 56px);
+  padding-block: 16px clamp(28px, 5vh, 56px);
 }
 
 .title {
@@ -106,6 +56,7 @@
 /* Alt şerit */
 
 .facts {
+  position: relative;
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
   margin: 0;
@@ -132,19 +83,19 @@
   font-size: 13px;
 }
 
+/* Masaüstünde sahne arkada mutlak konumlanır; metin sütunu modele binmeyecek kadar daralır. */
 @media (min-width: 900px) {
-  .media {
-    left: 40%;
-  }
-
-  .media::after {
-    background:
-      linear-gradient(90deg, var(--color-night) 0%, transparent 48%),
-      linear-gradient(180deg, transparent 62%, var(--color-night) 100%);
+  .hero {
+    grid-template-rows: 1fr auto;
   }
 
   .content {
     align-self: center;
+    max-width: min(44rem, 44vw);
     padding-block: clamp(24px, 5vh, 64px);
+  }
+
+  .title {
+    font-size: clamp(2.5rem, 0.9rem + 3.7vw, 5.5rem);
   }
 }

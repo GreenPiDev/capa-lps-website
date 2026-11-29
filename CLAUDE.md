@@ -14,7 +14,14 @@
 
 ## Teknoloji
 
-React 19, Vite, TypeScript (`strict`), i18next + react-i18next, GSAP + `@gsap/react` (`src/animations/gsap.ts` üzerinden), Lenis, React Router, Geist Variable font, CSS Modules + CSS değişkenleri (`src/styles/tokens.css`).
+React 19, Vite, TypeScript (`strict`), i18next + react-i18next, GSAP + `@gsap/react` (`src/animations/gsap.ts` üzerinden), Lenis, React Router, three + `@react-three/fiber` (yalnızca hero sahnesi), Geist Variable font, CSS Modules + CSS değişkenleri (`src/styles/tokens.css`).
+
+## Hero 3D Sahnesi
+
+- `src/sections/Hero/HeroScene.tsx`: akış (model belirir → yıldırım → diğer model), oynat düğmesi ve model göstergeleri; zamanlamalar dosyanın başında. WebGL yoksa veya sahne hata verirse `IMAGES.hero` gösterilir.
+- `src/scene/`: `HeroCanvas` (ayrı parça olarak `lazy` yüklenir, model kadrajları burada), `HeroStage` (gece ışıkları, kamera, son işleme), `LightningStrike`, `model/` (kodla üretilen sanayi binası ve villa; dokular canvas ile). `scene/` içindeki hiçbir şey ana pakete doğrudan import edilmez.
+- Çizim yalnızca gerektiğinde yapılır (`frameloop="demand"`); sahne ekran dışındayken veya sekme gizliyken durur. Animasyon ekleyen kod `invalidate()` çağırır.
+- `scene/` arayüz renklerini `readToken` ile token'lardan alır; model dokularının ve malzemelerinin renkleri görsel içeriğidir, palet kuralının dışındadır. İletkenler turuncudur (kullanıcı isteği).
 
 ## Mobil Uyumluluk
 

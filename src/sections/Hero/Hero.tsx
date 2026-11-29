@@ -5,11 +5,10 @@ import { gsap, MEDIA, SplitText, useGSAP } from '../../animations/gsap';
 import { isPageCovered, onPageReveal } from '../../animations/pageGate';
 import button from '../../components/ui/Button.module.css';
 import eyebrow from '../../components/ui/Eyebrow.module.css';
-import { Picture } from '../../components/ui/Picture';
-import { IMAGES } from '../../content/images';
 import { ROUTES } from '../../content/navigation';
 import { getLocaleFromPathname } from '../../i18n/locale';
 import styles from './Hero.module.css';
+import { HeroScene } from './HeroScene';
 
 const FACTS = ['standard', 'scope', 'spd'] as const;
 
@@ -30,10 +29,9 @@ export function Hero() {
         const q = gsap.utils.selector(rootRef);
         const cancels: Array<() => void> = [];
 
-        // Giriş: görsel uzaktan yerine oturur, metinler sırayla gelir.
+        // Giriş: metinler sırayla gelir.
         const intro = gsap
           .timeline({ defaults: { ease: 'expo.out', duration: 1.4 }, paused: true })
-          .from(q('[data-anim="image"]'), { autoAlpha: 0, scale: 1.2, duration: 2.4 }, 0)
           .from(q('[data-anim="fade"]'), { autoAlpha: 0, y: 28, stagger: 0.1 }, 0.5);
         cancels.push(onPageReveal(() => intro.play()));
 
@@ -58,15 +56,7 @@ export function Hero() {
           });
         }
 
-        // Aralıklı şimşek çakması: yalnızca opacity ile.
-        gsap
-          .timeline({ repeat: -1, repeatDelay: 5, delay: 3 })
-          .to(q('[data-flash]'), { opacity: 1, duration: 0.05, ease: 'none' })
-          .to(q('[data-flash]'), { opacity: 0.2, duration: 0.07, ease: 'none' })
-          .to(q('[data-flash]'), { opacity: 0.8, duration: 0.05, ease: 'none' })
-          .to(q('[data-flash]'), { opacity: 0, duration: 1.4, ease: 'power3.out' });
-
-        // Paralaks: kaydırdıkça görsel yavaş, metin hızlı ayrılır.
+        // Paralaks: kaydırdıkça model yavaş, metin hızlı ayrılır.
         const scrub = { trigger: rootRef.current, start: 'top top', end: 'bottom top', scrub: true };
         gsap.to(q('[data-anim="media"]'), { yPercent: 22, ease: 'none', scrollTrigger: { ...scrub } });
         gsap.to(q('[data-anim="content"]'), { y: -80, autoAlpha: 0.2, ease: 'none', scrollTrigger: { ...scrub } });
@@ -95,21 +85,7 @@ export function Hero() {
 
   return (
     <section ref={rootRef} className={styles.hero} aria-labelledby="hero-title">
-      <div className={styles.media} data-anim="media">
-        <div className={styles.depth} data-depth>
-          <div className={styles.frame} data-anim="image">
-            <Picture
-              className={styles.image}
-              image={IMAGES.hero}
-              alt={t('home.hero.imageAlt')}
-              sizes="(min-width: 900px) 62vw, 100vw"
-              loading="eager"
-              fetchPriority="high"
-            />
-            <div className={styles.flash} data-flash />
-          </div>
-        </div>
-      </div>
+      <HeroScene />
 
       <div className={styles.content} data-anim="content">
         <p className={eyebrow.eyebrow} data-anim="fade">

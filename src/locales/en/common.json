@@ -118,6 +118,15 @@
       "lead": "We provide solutions at every stage of lightning protection: risk analysis, design, material supply, installation and inspection reporting.",
       "primary": "Contact us",
       "secondary": "Our services",
+      "scene": {
+        "warehouse": "3D model of an industrial building fitted with a lightning protection system",
+        "villa": "3D model of a villa fitted with a lightning protection system",
+        "play": "Play the lightning animation",
+        "show": {
+          "warehouse": "Show the industrial building",
+          "villa": "Show the villa"
+        }
+      },
       "imageAlt": "Lightning striking an industrial plant equipped with a lightning protection system",
       "facts": {
         "standard": {

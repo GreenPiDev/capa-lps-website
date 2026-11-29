@@ -118,6 +118,15 @@
       "lead": "Risk analizinden projeye, malzeme tedarikinden montaja ve kontrol raporlamasına kadar yıldırımdan korunma sürecinin her aşamasında çözüm sunuyoruz.",
       "primary": "Bize ulaşın",
       "secondary": "Hizmetlerimiz",
+      "scene": {
+        "warehouse": "Yıldırımdan korunma tesisatlı sanayi binasının üç boyutlu modeli",
+        "villa": "Yıldırımdan korunma tesisatlı villanın üç boyutlu modeli",
+        "play": "Yıldırım animasyonunu oynat",
+        "show": {
+          "warehouse": "Sanayi binasını göster",
+          "villa": "Villayı göster"
+        }
+      },
       "imageAlt": "Yıldırımdan korunma sistemiyle donatılmış bir sanayi tesisine düşen yıldırım",
       "facts": {
         "standard": {
