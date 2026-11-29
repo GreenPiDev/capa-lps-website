@@ -3,17 +3,17 @@ import type { Locale } from '../i18n/locale';
 /** Sayfa adresleri. Her sayfanın her dilde kendi adresi vardır; etiketler `nav.items.<key>` çevirisinden gelir. */
 export const ROUTES = {
   home: { tr: '/', en: '/en' },
-  about: { tr: '/hakkimizda', en: '/en/about' },
-  services: { tr: '/hizmetler', en: '/en/services' },
-  products: { tr: '/urunler', en: '/en/products' },
-  contact: { tr: '/iletisim', en: '/en/contact' },
-  system: { tr: '/hizmetler/yildirimdan-korunma-sistemleri', en: '/en/services/lightning-protection-systems' },
-  risk: { tr: '/hizmetler/risk-analizi', en: '/en/services/risk-analysis' },
-  project: { tr: '/hizmetler/teknik-projelendirme', en: '/en/services/technical-design' },
-  earthing: { tr: '/hizmetler/topraklama-sistemleri', en: '/en/services/earthing-systems' },
-  spd: { tr: '/hizmetler/asiri-gerilim-korumasi', en: '/en/services/surge-protection' },
-  field: { tr: '/hizmetler/saha-uygulama-ve-kontrol', en: '/en/services/installation-and-inspection' },
-  measurement: { tr: '/hizmetler/topraklama-olcum-ve-raporlama', en: '/en/services/earthing-measurement' },
+  about: { tr: '/about', en: '/en/about' },
+  services: { tr: '/services', en: '/en/services' },
+  products: { tr: '/products', en: '/en/products' },
+  contact: { tr: '/contact', en: '/en/contact' },
+  system: { tr: '/services/lightning-protection-systems', en: '/en/services/lightning-protection-systems' },
+  risk: { tr: '/services/risk-analysis', en: '/en/services/risk-analysis' },
+  project: { tr: '/services/technical-design', en: '/en/services/technical-design' },
+  earthing: { tr: '/services/earthing-systems', en: '/en/services/earthing-systems' },
+  spd: { tr: '/services/surge-protection', en: '/en/services/surge-protection' },
+  field: { tr: '/services/installation-and-inspection', en: '/en/services/installation-and-inspection' },
+  measurement: { tr: '/services/earthing-measurement', en: '/en/services/earthing-measurement' },
 } as const satisfies Record<string, Record<Locale, string>>;
 
 export type RouteKey = keyof typeof ROUTES;
