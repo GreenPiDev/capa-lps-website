@@ -1,7 +1,7 @@
-/* Mobilde model metnin üstünde, kendi alanında durur. */
+/* Mobilde model metnin altında, kendi alanında durur. */
 .scene {
   position: relative;
-  height: clamp(300px, 52svh, 520px);
+  min-height: 120px;
   margin-inline: calc(-1 * max(var(--gutter), env(safe-area-inset-right)));
 }
 

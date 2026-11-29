@@ -85,8 +85,6 @@ export function Hero() {
 
   return (
     <section ref={rootRef} className={styles.hero} aria-labelledby="hero-title">
-      <HeroScene />
-
       <div className={styles.content} data-anim="content">
         <p className={eyebrow.eyebrow} data-anim="fade">
           {t('home.hero.eyebrow')}
@@ -107,6 +105,8 @@ export function Hero() {
           </Link>
         </div>
       </div>
+
+      <HeroScene />
 
       <ul className={styles.facts}>
         {FACTS.map((fact) => (
