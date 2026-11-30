@@ -1,0 +1,15 @@
+/* Saydamlık, metnin kontrastını koruyacak kadar düşüktür; alt kenar zemine karışır. */
+.image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  width: 100%;
+  /* Uzun bölümlerde yalnızca üst kısmı kaplar. */
+  height: min(100%, max(320px, 52svh));
+  object-fit: cover;
+  opacity: 0.25;
+  mask-image: linear-gradient(180deg, black 55%, transparent);
+  pointer-events: none;
+  user-select: none;
+}

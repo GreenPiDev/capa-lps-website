@@ -1,11 +1,8 @@
 import { useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { gsap, MEDIA, useGSAP } from '../../animations/gsap';
-import { parallaxImages, revealOnScroll } from '../../animations/reveal';
+import { revealOnScroll } from '../../animations/reveal';
 import { PageHero } from '../../components/layout/PageHero/PageHero';
-import { Picture } from '../../components/ui/Picture';
-import { ScrubText } from '../../components/ui/ScrubText';
-import { IMAGES } from '../../content/images';
 import { Process } from '../../sections/Process/Process';
 import styles from './AboutPage.module.css';
 
@@ -17,9 +14,7 @@ export function AboutPage() {
 
   useGSAP(
     () => {
-      gsap.matchMedia().add(MEDIA.motion, () => {
-        parallaxImages();
-      });
+      gsap.matchMedia().add(MEDIA.motion, revealOnScroll);
     },
     { scope: rootRef },
   );
@@ -27,24 +22,13 @@ export function AboutPage() {
   return (
     <>
       <div ref={rootRef}>
-        <PageHero
-          title={t('pages.about.title')}
-          lead={t('pages.about.lead')}
-        />
+        <PageHero title={t('pages.about.title')} lead={t('pages.about.lead')} compact />
 
         <section className={styles.statement}>
-          <ScrubText className={styles.text} text={t('about.statement')} />
+          <p className={styles.text} data-reveal>
+            {t('about.statement')}
+          </p>
         </section>
-
-        <div className={styles.banner}>
-          <Picture
-            className={styles.bannerImage}
-            image={IMAGES.risk}
-            alt={t('services.risk.imageAlt')}
-            sizes="100vw"
-            data-parallax-image
-          />
-        </div>
       </div>
 
       <Process />

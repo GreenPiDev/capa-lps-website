@@ -4,6 +4,7 @@ import { useSearchParams } from 'react-router';
 import { ScrollTrigger } from '../../animations/gsap';
 import { CatalogShelf } from '../../components/catalog/CatalogShelf';
 import { FlipBook } from '../../components/catalog/FlipBook';
+import { BackdropImage } from '../../components/ui/BackdropImage';
 import { Button } from '../../components/ui/Button';
 import { getBrandLogo } from '../../content/brandLogos';
 import { getCatalog } from '../../content/catalog';
@@ -80,6 +81,7 @@ export function ProductsPage({ tab }: { tab: ProductKey }) {
   return (
     <>
       <section className={styles.catalog} data-document={Boolean(selected)}>
+        <BackdropImage />
         {/* Süs amaçlıdır; marka adı sekmede ve başlıkta yazar. Sekme değişince önceki logo ekranda kalmaz. */}
         {logo && <img key={`logo-${tab}`} className={styles.watermark} src={logo} alt="" aria-hidden="true" />}
         <ProductTabs active={tab} locale={locale} />

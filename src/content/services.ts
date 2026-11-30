@@ -4,22 +4,22 @@ import type { ServiceId } from './navigation';
 interface Service {
   id: ServiceId;
   image: ResponsiveImage;
-  /** Sayfanın geniş görseli. Kaynağı büyütülünce bulanıklaşan hizmetlerde boş bırakılır. */
-  banner?: ResponsiveImage;
   /** Tıklayınca büyüyen tam görsel; yalnızca firmanın görsel verdiği hizmetlerde vardır. */
   full?: ResponsiveImage;
+  /** Tam görseli olmayan hizmetin sayfasında, metnin yanında duran görsel. */
+  detail?: ResponsiveImage;
 }
 
 // Metinler `services.<id>` çevirisinden gelir.
 // DİKKAT: `system`, `field` ve `measurement` metinleri taslaktır, firma onayı bekler.
 export const SERVICES: readonly Service[] = [
-  { id: 'system', image: IMAGES.report, banner: IMAGES.risk },
-  { id: 'risk', image: IMAGES.risk, banner: IMAGES.risk, full: FULL_IMAGES.risk },
+  { id: 'system', image: IMAGES.report, detail: IMAGES.risk },
+  { id: 'risk', image: IMAGES.risk, full: FULL_IMAGES.risk },
   { id: 'project', image: IMAGES.project, full: FULL_IMAGES.project },
-  { id: 'earthing', image: IMAGES.earthing, banner: IMAGES.supply, full: FULL_IMAGES.earthing },
-  { id: 'spd', image: IMAGES.spd, banner: IMAGES.spd, full: FULL_IMAGES.spd },
-  { id: 'field', image: IMAGES.install, banner: IMAGES.report },
-  { id: 'measurement', image: IMAGES.supply, banner: IMAGES.supply },
+  { id: 'earthing', image: IMAGES.earthing, full: FULL_IMAGES.earthing },
+  { id: 'spd', image: IMAGES.spd, full: FULL_IMAGES.spd },
+  { id: 'field', image: IMAGES.install, detail: IMAGES.report },
+  { id: 'measurement', image: IMAGES.supply, detail: IMAGES.supplyStep },
 ];
 
 export function getService(id: ServiceId): Service {

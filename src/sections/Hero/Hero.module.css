@@ -173,7 +173,7 @@
   }
 
   .base {
-    --origin: 75%;
+    --origin: calc(75% + 4px); /* sağ sütunun ortası */
     grid-column: 1 / -1;
   }
 
@@ -189,7 +189,8 @@
   }
 
   .base {
-    --origin: 68%;
+    /* Sahnenin ortası (hero genişliğinin %68'i), kenar boşluğu hesaba katılarak. */
+    --origin: calc(68% + 0.36 * var(--gutter));
   }
 
   .content {

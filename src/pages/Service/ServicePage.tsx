@@ -1,7 +1,7 @@
 import { useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { gsap, MEDIA, useGSAP } from '../../animations/gsap';
-import { parallaxImages, revealOnScroll, revealTitle } from '../../animations/reveal';
+import { revealOnScroll } from '../../animations/reveal';
 import { PageHero } from '../../components/layout/PageHero/PageHero';
 import { Diagram, type DiagramKind } from '../../components/ui/Diagram';
 import { ImageViewer } from '../../components/ui/ImageViewer';
@@ -21,18 +21,15 @@ const DIAGRAMS: Partial<Record<ServiceId, readonly DiagramKind[]>> = {
 };
 
 export function ServicePage({ id }: { id: ServiceId }) {
-  const { t, i18n } = useTranslation();
+  const { i18n } = useTranslation();
   const rootRef = useRef<HTMLDivElement>(null);
-  const titleRef = useRef<HTMLHeadingElement>(null);
   const copy = getServiceCopy(i18n.language as Locale, id);
-  const { banner, full } = getService(id);
+  const { full, detail } = getService(id);
   const diagrams = DIAGRAMS[id];
 
   useGSAP(
     () => {
       gsap.matchMedia().add(MEDIA.motion, () => {
-        parallaxImages();
-        const cancelTitle = revealTitle(titleRef.current!, styles.line);
         const cancelReveal = revealOnScroll();
 
         gsap.utils.toArray<SVGPathElement>('[data-draw]').forEach((path) => {
@@ -48,10 +45,7 @@ export function ServicePage({ id }: { id: ServiceId }) {
           );
         });
 
-        return () => {
-          cancelTitle();
-          cancelReveal();
-        };
+        return cancelReveal;
       });
     },
     { scope: rootRef },
@@ -59,24 +53,33 @@ export function ServicePage({ id }: { id: ServiceId }) {
 
   return (
     <div ref={rootRef}>
-      <PageHero title={copy.heroTitle} lead={copy.lead} />
-
-      {banner && (
-        <div className={styles.banner}>
-          <Picture className={styles.bannerImage} image={banner} alt={copy.imageAlt} sizes="100vw" data-parallax-image />
-        </div>
-      )}
+      <PageHero title={copy.heroTitle} lead={copy.lead} compact />
 
       <section className={styles.about} aria-labelledby="service-about">
-        <h2 ref={titleRef} id="service-about" className={styles.title}>
-          {copy.about.title}
-        </h2>
         <div className={styles.prose}>
+          <h2 id="service-about" className={styles.title} data-reveal>
+            {copy.about.title}
+          </h2>
           {copy.about.paragraphs.map((paragraph) => (
             <p key={paragraph} data-reveal>
               {paragraph}
             </p>
           ))}
+        </div>
+        <div className={styles.figure} data-reveal>
+          {full ? (
+            <ImageViewer image={full} alt={copy.imageAlt} />
+          ) : (
+            detail && (
+              <Picture
+                className={styles.image}
+                image={detail}
+                alt={copy.imageAlt}
+                sizes="(min-width: 900px) 46vw, 100vw"
+                loading="eager"
+              />
+            )
+          )}
         </div>
       </section>
 
@@ -114,14 +117,6 @@ export function ServicePage({ id }: { id: ServiceId }) {
                 </article>
               ),
           )}
-        </section>
-      )}
-
-      {full && (
-        <section className={styles.visual} aria-label={t('servicePage.visual')}>
-          <div data-reveal>
-            <ImageViewer image={full} alt={copy.imageAlt} />
-          </div>
         </section>
       )}
 

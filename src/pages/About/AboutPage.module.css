@@ -4,7 +4,9 @@
     max(var(--gutter), env(safe-area-inset-left));
 }
 
+/* İçerik, blog sayfasındaki gibi girişin hemen altından başlar. */
 .statement {
+  padding-top: clamp(16px, 2.5svh, 40px);
   background: var(--color-navy);
 }
 
@@ -14,22 +16,6 @@
   font-weight: 500;
   line-height: 1.25;
   letter-spacing: -0.03em;
-}
-
-.banner {
-  position: relative;
-  height: clamp(220px, 56vw, 72svh);
-  overflow: hidden;
-  background: var(--color-night);
-}
-
-.bannerImage {
-  position: absolute;
-  top: -8%;
-  width: 100%;
-  max-width: none;
-  height: 116%;
-  object-fit: cover;
 }
 
 .scope {

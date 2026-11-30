@@ -1,6 +1,7 @@
 import { type ReactNode, useRef } from 'react';
 import { gsap, MEDIA, MOTION, SplitText, useGSAP } from '../../../animations/gsap';
 import { isPageCovered, onPageReveal } from '../../../animations/pageGate';
+import { BackdropImage } from '../../ui/BackdropImage';
 import { LightningArt } from '../../ui/LightningArt';
 import styles from './PageHero.module.css';
 
@@ -93,6 +94,7 @@ export function PageHero({ title, lead, note, children, wide = false, compact = 
         .join(' ')}
       aria-labelledby="page-title"
     >
+      <BackdropImage />
       <div className={styles.backdrop} data-parallax aria-hidden="true">
         <LightningArt className={styles.lightning} />
       </div>

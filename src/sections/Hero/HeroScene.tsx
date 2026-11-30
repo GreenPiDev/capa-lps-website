@@ -15,7 +15,7 @@ const MODEL_KEYS = ['warehouse', 'villa'] as const;
 
 /* Zamanlamalar (ms) */
 const MOUNT_DELAY = 900; // perde kalktıktan sonra: başlık animasyonu takılmasın
-const STRIKE_DELAY = 2200; // model belirdikten sonra ilk yıldırım
+const STRIKE_DELAY = 1000; // model belirdikten sonra ilk yıldırım
 const HOLD_DELAY = 2500; // yıldırım bittikten sonra modelin ekranda kaldığı süre
 const FADE_DURATION = 700; // HeroScene.module.css'teki geçiş süresiyle aynı
 
@@ -123,11 +123,11 @@ export function HeroScene() {
   const fallback = <Picture className={styles.fallback} image={IMAGES.hero} alt={t('home.hero.imageAlt')} sizes="(min-width: 900px) 62vw, 100vw" />;
   const isReady = stage !== 'loading';
 
-  // Paralaks katmanları durağan görselde de bulunur.
+  // Derinlik katmanı durağan görselde de bulunur.
   if (!canRender) {
     return (
       <div className={styles.scene}>
-        <div className={styles.media} data-anim="media">
+        <div className={styles.media}>
           <div className={styles.depth} data-depth>
             {fallback}
           </div>
@@ -139,7 +139,7 @@ export function HeroScene() {
   return (
     <div ref={rootRef} className={styles.scene} data-stage={stage}>
       <SceneBoundary fallback={fallback}>
-        <div className={styles.media} data-anim="media">
+        <div className={styles.media}>
           <div className={styles.depth} data-depth>
             <div className={styles.glow} />
             <div ref={flashRef} className={styles.flash} />

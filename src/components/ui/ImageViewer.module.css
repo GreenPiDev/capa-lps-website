@@ -13,7 +13,7 @@
   transition: scale 0.8s var(--ease-out);
 }
 
-/* Dar ekranda rozet görselin altında durur, görseli kapatmaz. */
+/* Rozet görselin altında durur, görseldeki yazıları kapatmaz. */
 .badge {
   display: flex;
   align-items: center;
@@ -78,14 +78,6 @@
 }
 
 @media (min-width: 760px) {
-  .badge {
-    position: absolute;
-    right: 20px;
-    bottom: 20px;
-    padding-inline: 24px;
-    border-radius: var(--radius-button);
-  }
-
   .stage[data-zoomed='true'] img {
     width: 180%;
   }

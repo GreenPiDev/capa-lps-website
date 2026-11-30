@@ -20,9 +20,10 @@ import { readToken } from './palette';
 
 /* ---------- Ayarlanabilir sabitler ---------- */
 
-const VIEW_DIRECTION = new THREE.Vector3(-0.68, 0.5, 0.74).normalize(); // açılış bakışı
+const VIEW_ELEVATION = 0.5; // açılış bakışının yüksekliği (yataydaki 1 birime karşılık)
 // Her modelin kadrajı: sığması gereken genişlik ve yükseklik (birim); targetY büyüdükçe model aşağı iner
-export type StageView = { fitWidth: number; fitHeight: number; targetY: number };
+export type StageView = { corner: readonly [number, number]; fitWidth: number; fitHeight: number; targetY: number };
+const VIEW_TURN = 0; // açılışta köşeye göre dönüklük (radyan); artı sağa, eksi sola
 const SWEEP = 0.45; // model belirirken kameranın döndüğü açı (radyan)
 const SWEEP_EASE = 2.4; // dönüşün yerine oturma hızı
 const DRAG_SPEED = 0.006; // radyan / piksel
@@ -201,9 +202,18 @@ export default function HeroStage({ storm, flashRef, view, modelIndex, ambientOc
     const tan = Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2);
     const aspect = size.width / Math.max(1, size.height);
     const distance = Math.max(view.fitHeight / (2 * tan), view.fitWidth / (2 * tan * aspect));
-    camera.position.copy(VIEW_DIRECTION).applyAxisAngle(camera.up, angle.current).multiplyScalar(distance);
+    // Kamera öndeki köşenin karşısından VIEW_TURN kadar yanda durur; yana kaydırma, köşeyi açılışta kadrajın
+    // ortasında (iletkenin üzerinde) tutar.
+    const [cornerX, cornerZ] = view.corner;
+    const length = Math.hypot(cornerX, cornerZ);
+    camera.position
+      .set(cornerX / length, VIEW_ELEVATION, cornerZ / length)
+      .normalize()
+      .applyAxisAngle(camera.up, angle.current - VIEW_TURN)
+      .multiplyScalar(distance);
     camera.position.y += view.targetY;
     camera.lookAt(0, view.targetY, 0);
+    camera.translateX(length * Math.sin(VIEW_TURN));
 
     if (shadowFrames.current < SHADOW_FRAMES) {
       shadowFrames.current++;

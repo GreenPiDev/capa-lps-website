@@ -27,10 +27,7 @@ export function ServicesPage() {
 
   return (
     <div ref={rootRef}>
-      <PageHero
-        title={t('pages.services.title')}
-        lead={t('pages.services.lead')}
-      />
+      <PageHero title={t('pages.services.title')} lead={t('pages.services.lead')} compact />
 
       <ol className={styles.list}>
         {SERVICES.map(({ id, image }, index) => (

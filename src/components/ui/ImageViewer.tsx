@@ -23,7 +23,7 @@ export function ImageViewer({ image, alt }: { image: ResponsiveImage; alt: strin
   return (
     <>
       <button type="button" className={styles.preview} onClick={open}>
-        <Picture image={image} alt={alt} sizes="(min-width: 1200px) 1100px, 100vw" />
+        <Picture image={image} alt={alt} sizes="(min-width: 900px) 46vw, 100vw" />
         <span className={styles.badge}>{t('viewer.open')}</span>
       </button>
 

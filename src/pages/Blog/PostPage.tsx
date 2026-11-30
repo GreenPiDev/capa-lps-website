@@ -2,6 +2,7 @@ import { type CSSProperties, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useLocation, useParams } from 'react-router';
 import { ScrollTrigger } from '../../animations/gsap';
+import { BackdropImage } from '../../components/ui/BackdropImage';
 import { Button } from '../../components/ui/Button';
 import { ROUTES } from '../../content/navigation';
 import { SITE } from '../../content/site';
@@ -39,6 +40,7 @@ function PostPage({ slug }: { slug: string }) {
 
   return (
     <article className={styles.article} aria-busy={post.status === 'loading'}>
+      <BackdropImage />
       {data ? (
         <>
           {/* Başlığın tek satıra sığacağı punto, karakter sayısından hesaplanır. */}

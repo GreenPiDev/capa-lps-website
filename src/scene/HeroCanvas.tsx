@@ -6,9 +6,10 @@ import VillaModel from './model/VillaModel';
 import WarehouseModel from './model/WarehouseModel';
 
 // Sıra, Hero'daki model göstergelerinin sırasıyla aynıdır.
+// corner: zeminin öndeki köşesinin model merkezine göre [x, z] konumu (modeldeki BASE ölçülerinden).
 const MODELS: { Model: typeof WarehouseModel; view: StageView }[] = [
-  { Model: WarehouseModel, view: { fitWidth: 24, fitHeight: 21, targetY: 1 } },
-  { Model: VillaModel, view: { fitWidth: 24, fitHeight: 23, targetY: 0.8 } },
+  { Model: WarehouseModel, view: { corner: [-8.7, 6.9], fitWidth: 24, fitHeight: 21, targetY: 0.5 } },
+  { Model: VillaModel, view: { corner: [-8.4, 7.3], fitWidth: 24, fitHeight: 23, targetY: 0.3 } },
 ];
 
 export interface HeroCanvasProps {

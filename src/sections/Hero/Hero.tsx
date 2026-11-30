@@ -57,10 +57,13 @@ export function Hero() {
           });
         }
 
-        // Paralaks: kaydırdıkça model yavaş, metin hızlı ayrılır.
-        const scrub = { trigger: rootRef.current, start: 'top top', end: 'bottom top', scrub: true };
-        gsap.to(q('[data-anim="media"]'), { yPercent: 22, ease: 'none', scrollTrigger: { ...scrub } });
-        gsap.to(q('[data-anim="content"]'), { y: -80, autoAlpha: 0.2, ease: 'none', scrollTrigger: { ...scrub } });
+        // Kaydırdıkça metin hızlanıp solar; model yerinde durur.
+        gsap.to(q('[data-anim="content"]'), {
+          y: -80,
+          autoAlpha: 0.2,
+          ease: 'none',
+          scrollTrigger: { trigger: rootRef.current, start: 'top top', end: 'bottom top', scrub: true },
+        });
 
         // İletken: kaydırma başlayınca akım modelin altından sola, oradan aşağı iner.
         const current = gsap.timeline({

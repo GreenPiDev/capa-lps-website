@@ -1,9 +1,11 @@
 .article {
+  position: relative;
+  isolation: isolate;
   display: flex;
   flex-direction: column;
   gap: clamp(24px, 4vw, 48px);
   min-height: 100svh;
-  padding: calc(var(--header-height) + env(safe-area-inset-top) + 48px)
+  padding: calc(var(--header-height) + env(safe-area-inset-top) + clamp(48px, 9svh, 112px))
     max(var(--gutter), env(safe-area-inset-right)) var(--section-space) max(var(--gutter), env(safe-area-inset-left));
   background: linear-gradient(180deg, var(--color-night), var(--color-navy));
 }

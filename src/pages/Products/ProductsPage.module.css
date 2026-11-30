@@ -43,18 +43,18 @@
 }
 
 /*
- * Marka logosu: sol üstte, içeriğin arkasında duran tek renkli saydam gölge.
- * Farklı oranlardaki logolar aynı kutuya sol üstten hizalanarak sığdırılır.
+ * Marka logosu: sol altta, içeriğin arkasında duran tek renkli saydam gölge.
+ * Farklı oranlardaki logolar aynı kutuya sol alttan hizalanarak sığdırılır.
  */
 .watermark {
   position: absolute;
   z-index: -1;
-  top: calc(var(--header-height) + env(safe-area-inset-top) + 8px);
+  bottom: calc(env(safe-area-inset-bottom) + clamp(72px, 18vh, 220px));
   left: max(var(--gutter), env(safe-area-inset-left));
   width: min(68%, 720px);
   height: clamp(140px, 36vh, 360px);
   object-fit: contain;
-  object-position: left top;
+  object-position: left bottom;
   filter: brightness(0) invert(1);
   opacity: 0.08;
   pointer-events: none;

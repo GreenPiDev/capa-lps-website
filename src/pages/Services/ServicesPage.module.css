@@ -2,7 +2,8 @@
   display: grid;
   gap: clamp(20px, 4vw, 64px);
   margin: 0;
-  padding: var(--section-space) max(var(--gutter), env(safe-area-inset-right)) var(--section-space)
+  /* İçerik, blog sayfasındaki gibi girişin hemen altından başlar. */
+  padding: clamp(16px, 2.5svh, 40px) max(var(--gutter), env(safe-area-inset-right)) var(--section-space)
     max(var(--gutter), env(safe-area-inset-left));
   background: var(--color-navy);
   list-style: none;
