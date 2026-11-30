@@ -4,6 +4,7 @@ import { useLocation } from 'react-router';
 import { addCurrent } from '../../animations/current';
 import { gsap, MEDIA, SplitText, useGSAP } from '../../animations/gsap';
 import { isPageCovered, onPageReveal } from '../../animations/pageGate';
+import { BackdropImage } from '../../components/ui/BackdropImage';
 import { Button } from '../../components/ui/Button';
 import { ROUTES } from '../../content/navigation';
 import { getLocaleFromPathname } from '../../i18n/locale';
@@ -96,6 +97,7 @@ export function Hero() {
 
   return (
     <section ref={rootRef} className={styles.hero} aria-labelledby="hero-title">
+      <BackdropImage />
       <div className={styles.content} data-anim="content">
         <h1 ref={titleRef} id="hero-title" className={styles.title}>
           <Trans i18nKey="home.hero.title" components={{ accent: <span className={styles.accent} /> }} />
