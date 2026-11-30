@@ -12,8 +12,8 @@ export function PrivacyPage() {
   const values = { brand: SITE.brand, email: CONTACT.email.display };
 
   return (
-    <>
-      <PageHero title={t('privacy.title')} lead={t('privacy.lead')} />
+    <div className={styles.page}>
+      <PageHero title={t('privacy.title')} lead={t('privacy.lead')} compact />
       <div className={styles.content}>
         {SECTIONS.map((section) => (
           <section key={section}>
@@ -22,6 +22,6 @@ export function PrivacyPage() {
           </section>
         ))}
       </div>
-    </>
+    </div>
   );
 }

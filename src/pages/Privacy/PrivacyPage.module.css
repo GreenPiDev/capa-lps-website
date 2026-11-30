@@ -1,13 +1,19 @@
-.content {
-  display: grid;
-  gap: 40px;
-  padding: var(--section-space) max(var(--gutter), env(safe-area-inset-right)) var(--section-space)
-    max(var(--gutter), env(safe-area-inset-left));
+/* Başlık ve içerik blog sayfasıyla aynı konumdadır. */
+.page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
   background: var(--color-navy);
 }
 
-.content section {
-  max-width: 44rem;
+.content {
+  display: grid;
+  flex: 1;
+  align-content: start;
+  gap: 40px;
+  padding: clamp(16px, 2.5svh, 40px) max(var(--gutter), env(safe-area-inset-right)) var(--section-space)
+    max(var(--gutter), env(safe-area-inset-left));
+  background: var(--color-navy);
 }
 
 .content h2 {
