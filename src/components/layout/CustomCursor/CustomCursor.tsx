@@ -37,9 +37,15 @@ export function CustomCursor() {
         if (!enabled || !root) return;
 
         const html = document.documentElement;
-        const follow = { duration: reduced ? 0 : FOLLOW, ease: 'power3.out' };
-        const moveX = gsap.quickTo(followerRef.current, 'x', follow);
-        const moveY = gsap.quickTo(followerRef.current, 'y', follow);
+        const follower = followerRef.current;
+        // quickTo süre 0 iken konumu NaN yapar; hareket azaltmada daire doğrudan yerleştirilir.
+        const createMover = (axis: 'x' | 'y'): ((value: number, start?: number) => void) => {
+          if (reduced) return (value) => gsap.set(follower, { [axis]: value });
+          const tween = gsap.quickTo(follower, axis, { duration: FOLLOW, ease: 'power3.out' });
+          return (value, start) => void tween(value, start);
+        };
+        const moveX = createMover('x');
+        const moveY = createMover('y');
         let isVisible = false;
         let isNative = false;
 
