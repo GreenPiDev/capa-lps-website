@@ -3,7 +3,14 @@ import { useTranslation } from 'react-i18next';
 import { type BlockerFunction, useBlocker } from 'react-router';
 import { gsap, MEDIA, MOTION, useGSAP } from '../../../animations/gsap';
 import { coverPage, revealPage } from '../../../animations/pageGate';
-import { getRouteKey, getSection, isProductKey, isServiceId } from '../../../content/navigation';
+import {
+  getPostSlug,
+  getRouteId,
+  getRouteKey,
+  getSection,
+  isProductKey,
+  isServiceId,
+} from '../../../content/navigation';
 import { SITE } from '../../../content/site';
 import { getLocaleFromPathname } from '../../../i18n/locale';
 import styles from './PageTransition.module.css';
@@ -12,8 +19,8 @@ type Phase = 'idle' | 'entering' | 'covered' | 'leaving';
 
 // Dil veya ürün sekmesi değişiminde sayfa aynı kaldığı için perde çalışmaz.
 const isPageChange: BlockerFunction = ({ currentLocation, nextLocation }) => {
-  const current = getRouteKey(currentLocation.pathname) ?? currentLocation.pathname;
-  const next = getRouteKey(nextLocation.pathname) ?? nextLocation.pathname;
+  const current = getRouteId(currentLocation.pathname);
+  const next = getRouteId(nextLocation.pathname);
   const isTabChange =
     isProductKey(getRouteKey(currentLocation.pathname)) && isProductKey(getRouteKey(nextLocation.pathname));
   return current !== next && !isTabChange;
@@ -124,6 +131,7 @@ export function PageTransition() {
   const t = i18n.getFixedT(locale);
   let label: string = SITE.brand;
   if (isServiceId(routeKey)) label = t(`services.${routeKey}.title`);
+  else if (getPostSlug(targetPathname)) label = t('nav.items.blog');
   else {
     const section = getSection(routeKey);
     if (section && section !== 'home') label = t(`nav.items.${section}`);

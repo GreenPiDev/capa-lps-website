@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { Link, useLocation } from 'react-router';
-import { getRouteKey, ROUTES } from '../../../content/navigation';
+import { getPostPath, getPostSlug, getRouteKey, ROUTES } from '../../../content/navigation';
 import { getLocaleFromPathname, LOCALES } from '../../../i18n/locale';
 import styles from './LanguageSwitch.module.css';
 
@@ -9,6 +9,7 @@ export function LanguageSwitch() {
   const { pathname, search } = useLocation();
   const current = getLocaleFromPathname(pathname);
   const routeKey = getRouteKey(pathname) ?? 'home';
+  const slug = getPostSlug(pathname);
 
   return (
     <ul className={styles.list} aria-label={t('language.label')}>
@@ -17,7 +18,7 @@ export function LanguageSwitch() {
           <Link
             className={styles.link}
             // Açık katalog gibi adres parametreleri dil değişiminde korunur.
-            to={{ pathname: ROUTES[routeKey][locale], search }}
+            to={{ pathname: slug ? getPostPath(slug, locale) : ROUTES[routeKey][locale], search }}
             lang={locale}
             hrefLang={locale}
             aria-current={locale === current ? 'true' : undefined}

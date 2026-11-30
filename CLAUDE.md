@@ -28,8 +28,15 @@ React 19, Vite, TypeScript (`strict`), i18next + react-i18next, GSAP + `@gsap/re
 - Sayfa `/risk-assessment`, aydınlatma metni `/privacy-notice`. IEC 62305-2 hesabı değildir; öyle sunulmaz.
 - Soru, doğrulama ve puanlama kuralları `shared/risk.ts` içindedir; arayüz ve `api/` birlikte kullanır. Metinler `risk.json` dosyalarındadır.
 - `api/risk-assessment.ts` (Vercel Function) e-postaları Resend ile gönderir, veri saklamaz. Ortam değişkenleri `.env.example` içindedir.
-- `api/` ve `shared/` içindeki göreli importlar `.js` uzantılı yazılır (Node ESM). `npm run dev` API'yi çalıştırmaz.
+- `api/` ve `shared/` içindeki göreli importlar `.js` uzantılı yazılır (Node ESM). `npm run dev` bu API'yi çalıştırmaz (yalnızca blog ve panel API'si çalışır).
 - E-posta şablonu CSS değişkeni kullanamadığı için palet HEX değerleri `api/_lib/emails.ts` içinde tekrarlanır.
+
+## Blog ve Yönetim Paneli
+
+- Yazılar koda gömülmez, `/admin-panel` üzerinden eklenir (sitede bağlantısı yok, `noindex`). Yapı `09-ergu-website` projesindekiyle aynıdır: Vercel Functions (`api/admin.ts`, `api/blog.ts`), mantık `server/` altında, ortak sınır ve tipler `shared/blog.ts`.
+- Veritabanı yok: Cloudflare R2 içinde `blog/index.json` ve `blog/images/`. Bucket'ın public URL'i (r2.dev) kullanılmaz; görseller `/api/blog/images/*` üzerinden aktarılır. Yükleme imzalı adresle tarayıcıdan doğrudan R2'ye yapılır (bucket CORS gerekir).
+- Giriş bilgisi ortam değişkenlerindedir (`ADMIN_*`, `R2_*`; `.env.example`), şifre yalnızca scrypt özeti olarak tutulur (`scripts/admin-password-hash.mjs`). Şifre koda veya belgeye yazılmaz.
+- Yazı adresi `/blog/<slug>` (`/en/blog/<slug>`); slug Türkçe başlıktan bir kez üretilir. İngilizce boşsa Türkçe metin görünür.
 
 ## Mobil Uyumluluk
 

@@ -1,0 +1,229 @@
+.page {
+  min-height: 100svh;
+  background: var(--color-navy);
+}
+
+.topBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: max(16px, env(safe-area-inset-top)) max(var(--gutter), env(safe-area-inset-right)) 16px
+    max(var(--gutter), env(safe-area-inset-left));
+  background: var(--color-night);
+}
+
+.logo {
+  width: auto;
+  height: 40px;
+}
+
+.account {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.email {
+  color: var(--color-mist);
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.main {
+  width: 100%;
+  max-width: calc(var(--content-width) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding: clamp(24px, 5vw, 56px) max(var(--gutter), env(safe-area-inset-right))
+    max(48px, env(safe-area-inset-bottom)) max(var(--gutter), env(safe-area-inset-left));
+}
+
+.heading {
+  margin: 0;
+  font-size: clamp(1.5rem, 1.2rem + 1.4vw, 2.25rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.login {
+  display: grid;
+  gap: 20px;
+  max-width: 26rem;
+  margin: clamp(0px, 6vw, 64px) auto 0;
+  padding: clamp(24px, 5vw, 40px);
+  border: 1px solid color-mix(in srgb, var(--color-mist) 16%, transparent);
+  border-radius: var(--radius-card);
+  background: var(--color-night);
+}
+
+.form {
+  display: grid;
+  gap: 20px;
+}
+
+.field {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  font-weight: 600;
+}
+
+/* 16 px altı yazı, iOS'ta odaklanınca yakınlaştırır. */
+.input {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 14px;
+  border: 1px solid color-mix(in srgb, var(--color-mist) 40%, transparent);
+  border-radius: var(--radius-button);
+  background: var(--color-night);
+  color: var(--color-white);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+.textarea {
+  line-height: 1.6;
+  resize: vertical;
+}
+
+.fieldset {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+  margin: 0;
+  padding: 16px;
+  border: 1px solid color-mix(in srgb, var(--color-mist) 24%, transparent);
+  border-radius: var(--radius-button);
+}
+
+.fieldset legend {
+  padding-inline: 8px;
+  color: var(--color-cyan);
+  font-weight: 600;
+}
+
+.hint,
+.muted {
+  color: var(--color-mist);
+  line-height: 1.6;
+}
+
+.hint {
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.alert {
+  color: var(--color-cyan);
+  font-weight: 600;
+}
+
+.alert:empty,
+.notice:empty {
+  display: none;
+}
+
+.notice {
+  margin-bottom: 20px;
+  padding: 12px 16px;
+  border: 1px solid var(--color-cyan);
+  border-radius: var(--radius-button);
+}
+
+.titleRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.errorBox {
+  display: grid;
+  justify-items: start;
+  gap: 16px;
+}
+
+.list {
+  display: grid;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: grid;
+  gap: 16px;
+  padding: 16px;
+  border: 1px solid color-mix(in srgb, var(--color-mist) 16%, transparent);
+  border-radius: var(--radius-card);
+  background: var(--color-night);
+}
+
+.thumb,
+.preview {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: var(--radius-button);
+  object-fit: cover;
+}
+
+.preview {
+  max-width: 20rem;
+}
+
+.itemBody {
+  display: grid;
+  align-content: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.itemTitle {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.dialog {
+  width: min(100% - 24px, 46rem);
+  max-height: calc(100dvh - 24px);
+  padding: clamp(20px, 4vw, 32px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 1px solid color-mix(in srgb, var(--color-cyan) 40%, transparent);
+  border-radius: var(--radius-card);
+  background: var(--color-navy);
+  color: var(--color-white);
+}
+
+.dialog::backdrop {
+  background: color-mix(in srgb, var(--color-night) 85%, transparent);
+}
+
+.dialogTitle {
+  margin: 0 0 20px;
+  font-size: 1.375rem;
+  font-weight: 600;
+}
+
+@media (min-width: 700px) {
+  .item {
+    grid-template-columns: 9rem minmax(0, 1fr) auto;
+    align-items: center;
+  }
+}

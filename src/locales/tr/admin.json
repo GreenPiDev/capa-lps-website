@@ -1,0 +1,74 @@
+{
+  "meta": {
+    "title": "Yönetim Paneli | {{brand}}"
+  },
+  "loading": "Yükleniyor…",
+  "login": {
+    "title": "Yönetim Paneli",
+    "email": "E-posta",
+    "password": "Şifre",
+    "submit": "Giriş yap",
+    "submitting": "Giriş yapılıyor…",
+    "errors": {
+      "invalidCredentials": "E-posta veya şifre hatalı.",
+      "notConfigured": "Giriş sistemi henüz yapılandırılmadı."
+    }
+  },
+  "account": {
+    "viewBlog": "Blogu aç",
+    "newTab": "(yeni sekmede açılır)",
+    "signOut": "Çıkış yap"
+  },
+  "posts": {
+    "title": "Blog yazıları",
+    "add": "Yeni yazı",
+    "empty": "Henüz yazı yok. İlk yazıyı ekleyerek başlayın.",
+    "retry": "Tekrar dene",
+    "edit": "Düzenle",
+    "delete": "Sil",
+    "editLabel": "Düzenle: {{title}}",
+    "deleteLabel": "Sil: {{title}}",
+    "englishMissing": "İngilizce metin eksik"
+  },
+  "status": {
+    "published": "Yazı yayınlandı. Sitede yaklaşık bir dakika içinde görünür.",
+    "updated": "Değişiklikler kaydedildi.",
+    "deleted": "Yazı silindi."
+  },
+  "form": {
+    "createTitle": "Yeni yazı",
+    "editTitle": "Yazıyı düzenle",
+    "image": "Kapak görseli",
+    "replaceImage": "Kapak görselini değiştir (isteğe bağlı)",
+    "imageHint": "JPEG, PNG veya WebP; en fazla 40 MB. Yüklemeden önce otomatik küçültülür.",
+    "previewAlt": "Kapak görselinin önizlemesi",
+    "languages": {
+      "tr": "Türkçe",
+      "en": "İngilizce (isteğe bağlı)"
+    },
+    "titleLabel": "Başlık",
+    "contentLabel": "İçerik",
+    "textHint": "Paragrafları boş bir satırla ayırın. İngilizce alanlar boş kalırsa İngilizce sitede Türkçe metin görünür.",
+    "cancel": "Vazgeç",
+    "publish": "Yayınla",
+    "save": "Kaydet",
+    "saving": "Kaydediliyor…"
+  },
+  "delete": {
+    "title": "Yazı silinsin mi?",
+    "body": "“{{title}}” yazısı ve görseli kalıcı olarak silinir. Bu işlem geri alınamaz.",
+    "confirm": "Sil",
+    "deleting": "Siliniyor…",
+    "cancel": "Vazgeç"
+  },
+  "errors": {
+    "storageNotConfigured": "Depolama alanı henüz yapılandırılmadı.",
+    "sessionExpired": "Oturumunuzun süresi doldu. Sayfayı yenileyip yeniden giriş yapın.",
+    "tooLarge": "Dosya çok büyük. En fazla 40 MB'lık bir görsel seçin.",
+    "unreadable": "Bu dosya okunamadı. JPEG, PNG veya WebP bir görsel deneyin.",
+    "uploadIncomplete": "Görsel yüklenemedi. Lütfen tekrar deneyin.",
+    "notFound": "Yazı bulunamadı, başka bir oturumda silinmiş olabilir.",
+    "invalid": "Türkçe başlık ve içerik boş bırakılamaz.",
+    "unknown": "İşlem tamamlanamadı. Bağlantınızı kontrol edip tekrar deneyin."
+  }
+}

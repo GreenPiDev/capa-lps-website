@@ -2,7 +2,7 @@ import type { CSSProperties } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useLocation } from 'react-router';
 import { CONTACT } from '../../../content/contact';
-import { getRouteKey, getSection, HEADER_KEYS, ROUTES } from '../../../content/navigation';
+import { getPostSlug, getRouteKey, getSection, HEADER_KEYS, ROUTES } from '../../../content/navigation';
 import { getLocaleFromPathname } from '../../../i18n/locale';
 import styles from './MobileMenu.module.css';
 
@@ -17,7 +17,7 @@ export function MobileMenu({ id, isOpen, onNavigate }: MobileMenuProps) {
   const { pathname } = useLocation();
   const locale = getLocaleFromPathname(pathname);
   const routeKey = getRouteKey(pathname);
-  const section = getSection(routeKey);
+  const section = getPostSlug(pathname) ? 'blog' : getSection(routeKey);
 
   return (
     <div id={id} className={styles.menu} data-open={isOpen} inert={!isOpen} data-lenis-prevent>

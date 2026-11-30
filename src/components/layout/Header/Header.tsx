@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useLocation } from 'react-router';
-import { getRouteKey, getSection, HEADER_KEYS, isProductKey, MAIN_CONTENT_ID, ROUTES } from '../../../content/navigation';
+import { getPostSlug, getRouteKey, getSection, HEADER_KEYS, isProductKey, MAIN_CONTENT_ID, ROUTES } from '../../../content/navigation';
 import { SITE } from '../../../content/site';
 import { useHeaderScroll } from '../../../hooks/useHeaderScroll';
 import { useMediaQuery } from '../../../hooks/useMediaQuery';
@@ -22,7 +22,8 @@ export function Header() {
   const { pathname } = useLocation();
   const locale = getLocaleFromPathname(pathname);
   const routeKey = getRouteKey(pathname);
-  const section = getSection(routeKey);
+  // Blog yazısı açıkken menüde Blog işaretli kalır.
+  const section = getPostSlug(pathname) ? 'blog' : getSection(routeKey);
   const isCollapsed = useMediaQuery(COLLAPSED_QUERY);
   const { isScrolled, isHidden } = useHeaderScroll();
   const toggleRef = useRef<HTMLButtonElement>(null);

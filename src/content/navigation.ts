@@ -25,6 +25,9 @@ export const ROUTES = {
 
 export type RouteKey = keyof typeof ROUTES;
 
+/** Yönetim panelinin adresi. Dil öneki yoktur, sitede bağlantısı bulunmaz. */
+export const ADMIN_PATH = '/admin-panel';
+
 /** Menüde görünen ana sayfalar. */
 export const NAV_KEYS = ['home', 'about', 'services', 'products', 'blog', 'contact'] as const;
 export type MainKey = (typeof NAV_KEYS)[number];
@@ -54,6 +57,21 @@ export function getSection(key: RouteKey | null) {
 }
 
 export const MAIN_CONTENT_ID = 'main';
+
+/** Blog yazıları panelden eklendiği için adresleri sabit değildir: `/blog/<slug>`, `/en/blog/<slug>`. */
+export function getPostPath(slug: string, locale: Locale): string {
+  return `${ROUTES.blog[locale]}/${slug}`;
+}
+
+export function getPostSlug(pathname: string): string | null {
+  return /^(?:\/en)?\/blog\/([^/]+)\/*$/i.exec(pathname)?.[1]?.toLowerCase() ?? null;
+}
+
+/** Sayfanın dilden bağımsız kimliği: aynı sayfanın iki dildeki adresi aynı değeri verir. */
+export function getRouteId(pathname: string): string {
+  const slug = getPostSlug(pathname);
+  return getRouteKey(pathname) ?? (slug ? `post:${slug}` : pathname);
+}
 
 export function getRouteKey(pathname: string): RouteKey | null {
   const path = pathname.replace(/(.)\/+$/, '$1').toLowerCase();

@@ -1,0 +1,74 @@
+{
+  "meta": {
+    "title": "Admin Panel | {{brand}}"
+  },
+  "loading": "Loading…",
+  "login": {
+    "title": "Admin Panel",
+    "email": "Email",
+    "password": "Password",
+    "submit": "Sign in",
+    "submitting": "Signing in…",
+    "errors": {
+      "invalidCredentials": "Incorrect email or password.",
+      "notConfigured": "Sign-in has not been configured yet."
+    }
+  },
+  "account": {
+    "viewBlog": "Open blog",
+    "newTab": "(opens in a new tab)",
+    "signOut": "Sign out"
+  },
+  "posts": {
+    "title": "Blog posts",
+    "add": "New post",
+    "empty": "No posts yet. Add the first one to get started.",
+    "retry": "Try again",
+    "edit": "Edit",
+    "delete": "Delete",
+    "editLabel": "Edit: {{title}}",
+    "deleteLabel": "Delete: {{title}}",
+    "englishMissing": "English text missing"
+  },
+  "status": {
+    "published": "Post published. It appears on the site within about a minute.",
+    "updated": "Changes saved.",
+    "deleted": "Post deleted."
+  },
+  "form": {
+    "createTitle": "New post",
+    "editTitle": "Edit post",
+    "image": "Cover image",
+    "replaceImage": "Replace cover image (optional)",
+    "imageHint": "JPEG, PNG or WebP; 40 MB at most. Resized automatically before upload.",
+    "previewAlt": "Cover image preview",
+    "languages": {
+      "tr": "Turkish",
+      "en": "English (optional)"
+    },
+    "titleLabel": "Title",
+    "contentLabel": "Content",
+    "textHint": "Separate paragraphs with a blank line. Empty English fields show the Turkish text on the English site.",
+    "cancel": "Cancel",
+    "publish": "Publish",
+    "save": "Save",
+    "saving": "Saving…"
+  },
+  "delete": {
+    "title": "Delete this post?",
+    "body": "“{{title}}” and its image will be permanently deleted. This cannot be undone.",
+    "confirm": "Delete",
+    "deleting": "Deleting…",
+    "cancel": "Cancel"
+  },
+  "errors": {
+    "storageNotConfigured": "Storage has not been configured yet.",
+    "sessionExpired": "Your session has expired. Reload the page and sign in again.",
+    "tooLarge": "The file is too large. Choose an image of 40 MB at most.",
+    "unreadable": "This file could not be read. Try a JPEG, PNG or WebP image.",
+    "uploadIncomplete": "The image could not be uploaded. Please try again.",
+    "notFound": "Post not found; it may have been deleted in another session.",
+    "invalid": "The Turkish title and content cannot be empty.",
+    "unknown": "The action could not be completed. Check your connection and try again."
+  }
+}

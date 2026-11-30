@@ -1,0 +1,68 @@
+.article {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(24px, 4vw, 48px);
+  min-height: 100svh;
+  padding: calc(var(--header-height) + env(safe-area-inset-top) + 48px)
+    max(var(--gutter), env(safe-area-inset-right)) var(--section-space) max(var(--gutter), env(safe-area-inset-left));
+  background: linear-gradient(180deg, var(--color-night), var(--color-navy));
+}
+
+.header,
+.cover,
+.content {
+  width: 100%;
+  max-width: var(--content-width);
+}
+
+.header {
+  display: grid;
+  gap: 16px;
+  text-align: center;
+}
+
+.date {
+  color: var(--color-cyan);
+  font-weight: 600;
+}
+
+.title {
+  font-size: clamp(1.875rem, 1.2rem + 2.8vw, 3.5rem);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.cover {
+  height: auto;
+  max-height: 80svh;
+  border-radius: var(--radius-card);
+  object-fit: cover;
+}
+
+.content {
+  display: grid;
+  gap: 1.25em;
+  max-width: 44rem;
+  color: var(--color-mist);
+  font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem);
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+
+/* Paragraf içindeki tek satır sonları korunur. */
+.content p {
+  white-space: pre-line;
+}
+
+.message {
+  margin-block: auto;
+  color: var(--color-mist);
+}
+
+.back {
+  margin-top: auto;
+}

@@ -2,7 +2,15 @@ import { useEffect, useLayoutEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Outlet, useLocation } from 'react-router';
 import { ScrollTrigger } from '../../animations/gsap';
-import { getRouteKey, isProductKey, isServiceId, MAIN_CONTENT_ID, PRODUCT_KEYS } from '../../content/navigation';
+import {
+  getPostSlug,
+  getRouteId,
+  getRouteKey,
+  isProductKey,
+  isServiceId,
+  MAIN_CONTENT_ID,
+  PRODUCT_KEYS,
+} from '../../content/navigation';
 import { SITE } from '../../content/site';
 import { getLocaleFromPathname } from '../../i18n/locale';
 import { SmoothScrollProvider } from '../../providers/SmoothScrollProvider';
@@ -18,7 +26,8 @@ export function RootLayout() {
   const { pathname } = useLocation();
   const locale = getLocaleFromPathname(pathname);
   const routeKey = getRouteKey(pathname);
-  const routeId = routeKey ?? pathname;
+  const routeId = getRouteId(pathname);
+  const isPost = getPostSlug(pathname) !== null;
   const mainRef = useRef<HTMLElement>(null);
   const previousRouteRef = useRef(routeId);
 
@@ -35,13 +44,14 @@ export function RootLayout() {
       title = `${t(`services.${routeKey}.title`)} | ${SITE.brand}`;
       description = t(`services.${routeKey}.summary`);
     } else {
-      const page = routeKey ?? 'notFound';
+      // Yazı sayfası başlığı yazı gelince kendisi yazar, o ana kadar blog başlığı durur.
+      const page = routeKey ?? (isPost ? 'blog' : 'notFound');
       title = t(`meta.${page}.title`, { brand: SITE.brand });
       description = t(`meta.${page}.description`, { brand: SITE.brand });
     }
     document.title = title;
     document.querySelector('meta[name="description"]')?.setAttribute('content', description);
-  }, [t, routeKey]);
+  }, [t, routeKey, isPost]);
 
   // Sayfa veya dil değişince kaydırma tetikleyicileri, yeni yerleşime göre sıralanıp yeniden hesaplanır.
   useEffect(() => {

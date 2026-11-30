@@ -63,7 +63,7 @@
     },
     "blog": {
       "title": "Blog | {{brand}}",
-      "description": "{{brand}} blog sayfası yapım aşamasındadır."
+      "description": "{{brand}} blogu: yıldırımdan korunma üzerine yazılar ve güncel paylaşımlar."
     },
     "contact": {
       "title": "İletişim | {{brand}}",
@@ -97,7 +97,7 @@
     },
     "blog": {
       "title": "Yıldırımdan korunma üzerine yazılar.",
-      "lead": "Sektörden bilgiler ve güncel paylaşımlar bu sayfada yer alacak."
+      "lead": "Sektörden bilgiler ve güncel paylaşımlar."
     },
     "contact": {
       "title": "Yapınızı birlikte koruyalım.",
@@ -130,10 +130,12 @@
       }
     }
   },
-  "underConstruction": {
-    "title": "Bu sayfa yapım aşamasında.",
-    "text": "İçerikleri hazırlıyoruz, çok yakında burada olacak. Bilgi almak için bize ulaşabilirsiniz.",
-    "action": "Bize ulaşın"
+  "blog": {
+    "listLabel": "Blog yazıları",
+    "loading": "Yazılar yükleniyor…",
+    "empty": "Henüz yayınlanmış bir yazı yok.",
+    "error": "Yazılar şu anda yüklenemiyor. Lütfen daha sonra tekrar deneyin.",
+    "back": "Tüm yazılar"
   },
   "notFound": {
     "title": "Bu sayfa topraklanmış.",
