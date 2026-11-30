@@ -2,12 +2,12 @@ import type { IncomingMessage, ServerResponse } from 'node:http';
 import type { Plugin, ViteDevServer } from 'vite';
 
 /**
- * Geliştirme sunucusunda `/api/admin/*` ve `/api/blog` isteklerini Vercel Function'ların
+ * Geliştirme sunucusunda `/api/admin/*`, `/api/blog` ve `/api/stats` isteklerini Vercel Function'ların
  * kullandığı kodla karşılar (`server/api.ts`). Böylece yerelde ayrıca `vercel dev` gerekmez. Yayın derlemesine girmez.
  * Ortam değişkenleri `vite.config.ts` içinde `.env.local` dosyasından `process.env`'e aktarılır.
  */
 // `server/api.ts` ve `vercel.json` içindeki yollarla aynı tutulur.
-const API_PREFIXES = ['/api/admin', '/api/blog'];
+const API_PREFIXES = ['/api/admin', '/api/blog', '/api/stats'];
 const HANDLER_MODULE = '/server/api.ts';
 
 type HandlerModule = {

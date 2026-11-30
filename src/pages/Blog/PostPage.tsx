@@ -1,6 +1,8 @@
 import { type CSSProperties, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useLocation, useParams } from 'react-router';
+import { POST_PAGE_PREFIX } from '../../../shared/stats';
+import { trackView } from '../../analytics/stats';
 import { ScrollTrigger } from '../../animations/gsap';
 import { BackdropImage } from '../../components/ui/BackdropImage';
 import { Button } from '../../components/ui/Button';
@@ -33,6 +35,12 @@ function PostPage({ slug }: { slug: string }) {
     }
     ScrollTrigger.refresh();
   }, [data, locale]);
+
+  // Yalnızca gerçekten açılan yazı sayılır, bulunamayan adres sayılmaz.
+  const isLoaded = data !== null;
+  useEffect(() => {
+    if (isLoaded) trackView(`${POST_PAGE_PREFIX}${slug}`, locale);
+  }, [isLoaded, slug, locale]);
 
   if (post.status === 'notFound') return <NotFoundPage />;
 

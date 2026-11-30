@@ -1,0 +1,230 @@
+.page,
+.group {
+  display: grid;
+  gap: 16px;
+}
+
+.page {
+  gap: 32px;
+}
+
+.ranges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.totals,
+.grid {
+  display: grid;
+  gap: 16px;
+  margin: 0;
+}
+
+.totals {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+}
+
+.grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+  align-items: start;
+}
+
+.card {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+  min-width: 0;
+  padding: clamp(16px, 3vw, 24px);
+  border: 1px solid color-mix(in srgb, var(--color-mist) 16%, transparent);
+  border-radius: var(--radius-card);
+  background: var(--color-night);
+}
+
+.groupTitle {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.cardTitle {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.muted {
+  color: var(--color-mist);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.total {
+  margin: 0;
+  font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.rows {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 12px;
+  font-size: 14px;
+}
+
+.rowLabel {
+  overflow-wrap: anywhere;
+}
+
+.rowValue {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.rowBar {
+  grid-column: 1 / -1;
+  width: calc(var(--share) * 100%);
+  min-width: 4px;
+  height: 6px;
+  border-radius: 0 4px 4px 0;
+  background: var(--color-blue);
+}
+
+.readout {
+  margin: 0;
+  color: var(--color-mist);
+  font-variant-numeric: tabular-nums;
+}
+
+.plot {
+  display: grid;
+  gap: 4px;
+}
+
+.peak {
+  color: var(--color-mist);
+  font-size: 12px;
+}
+
+.columns {
+  display: flex;
+  gap: 2px;
+  height: 11rem;
+  border-top: 1px solid color-mix(in srgb, var(--color-mist) 16%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--color-mist) 40%, transparent);
+}
+
+.column {
+  display: flex;
+  flex: 1;
+  align-items: flex-end;
+  justify-content: center;
+  min-width: 0;
+}
+
+.column[data-selected] {
+  background: color-mix(in srgb, var(--color-mist) 12%, transparent);
+}
+
+.bar {
+  width: 100%;
+  max-width: 24px;
+  height: calc(var(--share) * 100%);
+  border-radius: 4px 4px 0 0;
+  background: var(--color-blue);
+}
+
+.column[data-selected] .bar {
+  background: var(--color-cyan);
+}
+
+.axis {
+  display: flex;
+  justify-content: space-between;
+  color: var(--color-mist);
+  font-size: 12px;
+}
+
+.slider {
+  width: 100%;
+  min-height: 44px;
+  margin: 0;
+  accent-color: var(--color-cyan);
+}
+
+.summary {
+  min-height: 44px;
+  padding-block: 12px;
+  color: var(--color-mist);
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.tableWrap {
+  max-height: 22rem;
+  overflow-y: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.table th,
+.table td {
+  padding: 8px;
+  border-bottom: 1px solid color-mix(in srgb, var(--color-mist) 16%, transparent);
+  text-align: right;
+}
+
+.table th:first-child {
+  text-align: left;
+}
+
+/* Dar ekranda her gün ayrı bir blok olur. */
+@media (max-width: 699px) {
+  .table,
+  .table tbody,
+  .table tr,
+  .table th,
+  .table td {
+    display: block;
+  }
+
+  .table thead {
+    display: none;
+  }
+
+  .table tr {
+    padding-block: 8px;
+    border-bottom: 1px solid color-mix(in srgb, var(--color-mist) 16%, transparent);
+  }
+
+  .table th,
+  .table td {
+    padding: 4px 0;
+    border: 0;
+  }
+
+  .table td {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .table td::before {
+    content: attr(data-label);
+    color: var(--color-mist);
+  }
+}

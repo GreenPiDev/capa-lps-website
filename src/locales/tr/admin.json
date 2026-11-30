@@ -73,18 +73,60 @@
     "notFound": "Yazı bulunamadı, başka bir oturumda silinmiş olabilir.",
     "invalid": "Türkçe başlık ve içerik boş bırakılamaz.",
     "unknown": "İşlem tamamlanamadı. Bağlantınızı kontrol edip tekrar deneyin.",
-    "imageRequired": "Bir kapak görseli seçin."
+    "imageRequired": "Bir kapak görseli seçin.",
+    "statsNotConfigured": "İstatistik veritabanı henüz yapılandırılmadı."
   },
   "skipToContent": "İçeriğe geç",
   "nav": {
     "label": "Panel menüsü",
     "overview": "Genel bakış",
-    "blog": "Blog yazıları"
+    "blog": "Blog yazıları",
+    "statistics": "İstatistikler"
   },
   "overview": {
     "title": "Hoş geldiniz",
     "modules": {
-      "blog": "Yazı ekleyin, düzenleyin ve silin."
+      "blog": "Yazı ekleyin, düzenleyin ve silin.",
+      "statistics": "Ziyaret, talep ve tıklama sayılarını görün."
     }
+  },
+  "stats": {
+    "title": "İstatistikler",
+    "rangeLabel": "Dönem",
+    "range": "Son {{days}} gün",
+    "note": "Sayılar yaklaşık eğilim gösterir: tekil ziyaretçi ölçülmez, kendi ziyaretleriniz de sayılır.",
+    "empty": "Bu dönemde kayıt yok.",
+    "totals": {
+      "views": "Sayfa görüntülenmesi",
+      "requests": "Risk talebi",
+      "contacts": "İletişim tıklaması",
+      "downloads": "Katalog indirme"
+    },
+    "daily": "Günlük görüntülenme",
+    "dailyDay": "{{date}}: {{value}}",
+    "table": "Günlük sayıları tablo olarak göster",
+    "date": "Tarih",
+    "sections": {
+      "pages": "Sayfalar",
+      "posts": "Blog yazıları",
+      "locales": "Dil",
+      "contacts": "İletişim tıklamaları",
+      "catalogs": "Açılan CITEL katalogları",
+      "downloads": "İndirilen kataloglar",
+      "levels": "Risk seviyesi",
+      "provinces": "İl",
+      "buildings": "Yapı türü"
+    },
+    "groups": {
+      "traffic": "Ziyaretler",
+      "interest": "İletişim ve katalog",
+      "risk": "Risk ön değerlendirme talepleri"
+    },
+    "channels": {
+      "phone": "Telefon",
+      "email": "E-posta"
+    },
+    "showAll": "Tümünü göster ({{total}})",
+    "showLess": "Daha az göster"
   }
 }

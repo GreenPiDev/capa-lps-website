@@ -1,4 +1,5 @@
-// Ön değerlendirme talebini doğrular, sonucu hesaplar ve e-postaları gönderir. Hiçbir veri saklanmaz.
+// Ön değerlendirme talebini doğrular, sonucu hesaplar ve e-postaları gönderir. Form verisi saklanmaz; yalnızca
+// talep, risk seviyesi, il ve yapı türü sayaçları artırılır.
 import {
   type Answers,
   assessRisk,
@@ -12,6 +13,7 @@ import {
   type QuestionId,
   QUESTIONS,
 } from '../shared/risk.js';
+import { increment, readStatsConfig } from '../server/stats/store.js';
 import { CONTACT } from '../src/content/contact.js';
 import { buildCompanyEmail, buildVisitorEmail } from './_lib/emails.js';
 import { sendEmail } from './_lib/resend.js';
@@ -48,6 +50,22 @@ function parseRequest(body: unknown): AssessmentRequest | null {
   if (invalidContactFields(contact).length > 0) return null;
 
   return { locale, answers, contact, consent, website };
+}
+
+/** Her sayaç ayrı tutulur, aralarında bağ kurulmaz. Sayaç hatası talebi etkilemez. */
+async function countRequest({ answers }: AssessmentRequest, level: string): Promise<void> {
+  const config = readStatsConfig();
+  if (!config) return;
+  try {
+    await increment(config, [
+      'risk:total',
+      `risk:level:${level}`,
+      `risk:province:${answers.province}`,
+      `risk:building:${answers.buildingType}`,
+    ]);
+  } catch (error) {
+    console.error('İstatistik yazılamadı:', error);
+  }
 }
 
 /** Başka sitelerden gelen tarayıcı isteklerini reddeder. */
@@ -98,6 +116,7 @@ async function handlePost(request: Request): Promise<Response> {
     console.error('Firma bildirimi gönderilemedi:', error);
     return respond({ ok: false, error: 'failed' }, 502);
   }
+  await countRequest(input, result.overall);
 
   let emailSent = true;
   try {

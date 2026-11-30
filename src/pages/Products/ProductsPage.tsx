@@ -1,6 +1,7 @@
-import { useLayoutEffect, useRef } from 'react';
+import { useEffect, useLayoutEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useSearchParams } from 'react-router';
+import { sendStat } from '../../analytics/stats';
 import { ScrollTrigger } from '../../animations/gsap';
 import { CatalogShelf } from '../../components/catalog/CatalogShelf';
 import { FlipBook } from '../../components/catalog/FlipBook';
@@ -31,6 +32,14 @@ export function ProductsPage({ tab }: { tab: ProductKey }) {
   const backRef = useRef<HTMLAnchorElement>(null);
   const slug = selected?.slug;
   const previousSlugRef = useRef(slug);
+
+  const openedRef = useRef<string>(undefined);
+
+  // Kapaklardan açılan katalog sayılır; `ref` aynı açılışın iki kez sayılmasını önler.
+  useEffect(() => {
+    if (slug && openedRef.current !== slug) sendStat({ type: 'catalog', id: slug });
+    openedRef.current = slug;
+  }, [slug]);
 
   // Katalog açılınca sayfanın başına, kapaklara dönülünce son bakılan kapağa gidilir; odak da oraya taşınır.
   useLayoutEffect(() => {

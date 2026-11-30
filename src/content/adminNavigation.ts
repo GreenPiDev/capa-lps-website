@@ -6,8 +6,11 @@ import { ADMIN_PATH } from './navigation';
  */
 export const ADMIN_BLOG_PATH = `${ADMIN_PATH}/blog`;
 
+export const ADMIN_STATS_PATH = `${ADMIN_PATH}/statistics`;
+
 export const ADMIN_NAV = [
   { id: 'overview', path: ADMIN_PATH },
+  { id: 'statistics', path: ADMIN_STATS_PATH },
   { id: 'blog', path: ADMIN_BLOG_PATH },
 ] as const;
 

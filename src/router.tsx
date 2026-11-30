@@ -1,6 +1,6 @@
 import { createBrowserRouter, Navigate, type RouteObject } from 'react-router';
 import { RootLayout } from './components/layout/RootLayout';
-import { ADMIN_BLOG_PATH } from './content/adminNavigation';
+import { ADMIN_BLOG_PATH, ADMIN_STATS_PATH } from './content/adminNavigation';
 import {
   ADMIN_PATH,
   getPostPath,
@@ -58,9 +58,15 @@ async function loadAdminBlogPage() {
   return { Component: AdminBlogPage };
 }
 
+async function loadAdminStatsPage() {
+  const { AdminStatsPage } = await import('./pages/Admin/AdminStatsPage');
+  return { Component: AdminStatsPage };
+}
+
 // Panelin sayfaları. Menüsü `src/content/adminNavigation.ts` içindedir.
 const adminRoutes: RouteObject[] = [
   { index: true, lazy: loadAdminOverviewPage },
+  { path: ADMIN_STATS_PATH.slice(ADMIN_PATH.length + 1), lazy: loadAdminStatsPage },
   { path: ADMIN_BLOG_PATH.slice(ADMIN_PATH.length + 1), lazy: loadAdminBlogPage },
   { path: '*', element: <Navigate to={ADMIN_PATH} replace /> },
 ];

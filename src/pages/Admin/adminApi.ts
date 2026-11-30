@@ -1,4 +1,5 @@
 import type { AdminPost, LocalizedText, UploadedImage } from '../../../shared/blog';
+import type { StatsRange, StatsReport } from '../../../shared/stats';
 import type { PreparedImage } from './prepareImage';
 
 /**
@@ -16,6 +17,7 @@ const KNOWN_CODES = [
   'not_configured',
   'unauthorized',
   'storage_not_configured',
+  'stats_not_configured',
   'upload_incomplete',
   'not_found',
   'conflict',
@@ -77,6 +79,10 @@ export async function logout(): Promise<void> {
 
 export async function fetchAdminPosts(): Promise<AdminPost[]> {
   return (await request<{ posts: AdminPost[] }>('GET', '/posts')).posts;
+}
+
+export async function fetchStats(range: StatsRange): Promise<StatsReport> {
+  return request<StatsReport>('GET', `/stats?days=${range}`);
 }
 
 /** Dosyayı imzalı adrese doğrudan R2'ye yükler. */

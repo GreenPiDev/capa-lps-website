@@ -73,18 +73,60 @@
     "notFound": "Post not found; it may have been deleted in another session.",
     "invalid": "The Turkish title and content cannot be empty.",
     "unknown": "The action could not be completed. Check your connection and try again.",
-    "imageRequired": "Choose a cover image."
+    "imageRequired": "Choose a cover image.",
+    "statsNotConfigured": "The statistics database has not been configured yet."
   },
   "skipToContent": "Skip to content",
   "nav": {
     "label": "Panel menu",
     "overview": "Overview",
-    "blog": "Blog posts"
+    "blog": "Blog posts",
+    "statistics": "Statistics"
   },
   "overview": {
     "title": "Welcome",
     "modules": {
-      "blog": "Add, edit and delete posts."
+      "blog": "Add, edit and delete posts.",
+      "statistics": "See visit, request and click counts."
     }
+  },
+  "stats": {
+    "title": "Statistics",
+    "rangeLabel": "Period",
+    "range": "Last {{days}} days",
+    "note": "Figures show approximate trends: unique visitors are not measured and your own visits are counted too.",
+    "empty": "No records in this period.",
+    "totals": {
+      "views": "Page views",
+      "requests": "Risk requests",
+      "contacts": "Contact clicks",
+      "downloads": "Catalogue downloads"
+    },
+    "daily": "Daily views",
+    "dailyDay": "{{date}}: {{value}}",
+    "table": "Show daily figures as a table",
+    "date": "Date",
+    "sections": {
+      "pages": "Pages",
+      "posts": "Blog posts",
+      "locales": "Language",
+      "contacts": "Contact clicks",
+      "catalogs": "Opened CITEL catalogues",
+      "downloads": "Downloaded catalogues",
+      "levels": "Risk level",
+      "provinces": "Province",
+      "buildings": "Building type"
+    },
+    "groups": {
+      "traffic": "Traffic",
+      "interest": "Contact and catalogues",
+      "risk": "Risk pre-assessment requests"
+    },
+    "channels": {
+      "phone": "Phone",
+      "email": "Email"
+    },
+    "showAll": "Show all ({{total}})",
+    "showLess": "Show less"
   }
 }

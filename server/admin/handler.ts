@@ -1,4 +1,5 @@
-import { apiError as error, json, methodNotAllowed, readJsonBody } from '../http.js';
+import { apiError as error, isSameOrigin, json, methodNotAllowed, readJsonBody } from '../http.js';
+import { handleAdminStats } from '../stats/report.js';
 import { AdminConfigError, readAdminConfig, type AdminConfig } from './config.js';
 import { verifyPassword } from './password.js';
 import { handleAdminPosts } from './posts.js';
@@ -19,6 +20,7 @@ import {
  * - `POST /api/admin/logout`  → çerez silinir
  * - `GET  /api/admin/session` → oturum açıksa kullanıcı, değilse 401
  * - `/api/admin/posts/*` → blog yazıları (`posts.ts`), oturum gerekir
+ * - `GET  /api/admin/stats`   → site istatistikleri (`stats/report.ts`), oturum gerekir
  */
 const BASE_PATH = '/api/admin';
 // Hatalı girişte yanıt geciktirilir: deneme yanılma yavaşlar, doğru ve yanlış e-posta aynı sürede döner.
@@ -28,21 +30,6 @@ const UNSAFE_METHODS = new Set(['POST', 'PUT', 'PATCH', 'DELETE']);
 
 function wait(ms: number): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, ms));
-}
-
-/**
- * Çerez `SameSite=Strict` olsa da, durum değiştiren isteklerde başka siteden gelen istekler ayrıca reddedilir.
- * Tarayıcı `Origin` başlığını gönderirse isteğin geldiği adresle aynı olmalıdır.
- */
-function isSameOrigin(request: Request): boolean {
-  const origin = request.headers.get('origin');
-  if (!origin) return true;
-  const host = request.headers.get('x-forwarded-host') ?? request.headers.get('host');
-  try {
-    return new URL(origin).host === host;
-  } catch {
-    return false;
-  }
 }
 
 function currentSession(request: Request, config: AdminConfig): Session | null {
@@ -91,12 +78,18 @@ export async function handleAdminRequest(request: Request): Promise<Response> {
     throw cause;
   }
 
+  // Çerez `SameSite=Strict` olsa da, durum değiştiren isteklerde başka siteden gelen istekler ayrıca reddedilir.
   if (UNSAFE_METHODS.has(method) && !isSameOrigin(request)) return error('forbidden', 403);
 
   const postsPath = `${BASE_PATH}/posts`;
   if (route === postsPath || route.startsWith(`${postsPath}/`)) {
     if (!currentSession(request, config)) return error('unauthorized', 401);
     return handleAdminPosts(request, method, route.slice(postsPath.length));
+  }
+
+  if (route === `${BASE_PATH}/stats`) {
+    if (!currentSession(request, config)) return error('unauthorized', 401);
+    return handleAdminStats(request, method);
   }
 
   switch (route) {

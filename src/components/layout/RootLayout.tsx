@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Outlet, useLocation } from 'react-router';
+import { useSiteStats } from '../../analytics/useSiteStats';
 import { ScrollTrigger } from '../../animations/gsap';
 import {
   getPostSlug,
@@ -30,6 +31,8 @@ export function RootLayout() {
   const isPost = getPostSlug(pathname) !== null;
   const mainRef = useRef<HTMLElement>(null);
   const previousRouteRef = useRef(routeId);
+
+  useSiteStats(routeKey, locale);
 
   // Dilin tek doğruluk kaynağı adrestir.
   useLayoutEffect(() => {
