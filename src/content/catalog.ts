@@ -50,13 +50,13 @@ export function pageImages(folder: string, { width, height } = A4): Pick<Catalog
 
 // Çapa kataloğu yalnızca Türkçedir; İngilizce sayfada da aynı katalog gösterilir.
 const CAPA_CATALOG: Catalog = {
-  pageCount: 131,
+  pageCount: 133,
   sections: [
     { label: 'home.catalog.categories.external', start: 5 },
-    { label: 'home.catalog.categories.earthing', start: 40 },
-    { label: 'home.catalog.categories.welding', start: 87 },
-    { label: 'home.catalog.categories.aviation', start: 122 },
-    { label: 'catalog.sections.standards', start: 127 },
+    { label: 'home.catalog.categories.earthing', start: 42 },
+    { label: 'home.catalog.categories.welding', start: 89 },
+    { label: 'home.catalog.categories.aviation', start: 124 },
+    { label: 'catalog.sections.standards', start: 129 },
   ],
   ...pageImages('capa/pages', { width: 1055, height: 1481 }),
   downloads: [
