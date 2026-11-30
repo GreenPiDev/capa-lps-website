@@ -484,9 +484,25 @@
     "zoomOut": "Uzaklaştır"
   },
   "about": {
-    "statement": "Çapa LPS; risk analizinden projeye, malzeme tedarikinden montaja ve kontrol raporlamasına kadar yıldırımdan korunma sürecinin her aşamasında çözüm sunar. Yapıların özelliklerine ve kullanım amaçlarına özel, TS EN 62305’e uygun risk analizleri ve yıldırımdan korunma projeleri hazırlar.",
+    "statement": "Çapa LPS; risk analizinden projeye, malzeme tedarikinden montaja ve kontrol raporlamasına kadar yıldırımdan korunma sürecinin her aşamasında çözüm sunar.",
+    "body": "Yapıların özelliklerine ve kullanım amaçlarına özel, TS EN 62305’e uygun risk analizleri ve yıldırımdan korunma projeleri hazırlar; malzeme temininden saha montajına kadar süreci bütüncül şekilde yürütür.",
+    "facts": {
+      "iec": {
+        "value": "IEC 62305",
+        "label": "Çalışma yaklaşımımızın temel ilkesi"
+      },
+      "tsen": {
+        "value": "TS EN 62305",
+        "label": "Risk analizi ve projelerde esas alınan standart"
+      },
+      "spd": {
+        "value": "Tip 1 · 2 · 3",
+        "label": "Aşırı gerilim koruma cihazı temini"
+      }
+    },
     "scope": {
       "title": "Sunduğumuz hizmetler.",
+      "all": "Tüm hizmetler",
       "items": {
         "external": {
           "title": "Dış yıldırımlık ve topraklama",

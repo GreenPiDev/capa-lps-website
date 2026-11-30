@@ -1,0 +1,103 @@
+.process {
+  padding: var(--section-space) max(var(--gutter), env(safe-area-inset-right)) var(--section-space)
+    max(var(--gutter), env(safe-area-inset-left));
+  background: var(--color-night);
+}
+
+.title {
+  margin: 0 0 clamp(32px, 4vw, 56px);
+  font-size: clamp(1.6rem, 1.1rem + 2vw, 3rem);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.flow {
+  position: relative;
+}
+
+.steps {
+  display: grid;
+  gap: 32px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  position: relative;
+  padding-left: 36px;
+}
+
+/* Bağlantı noktası: iletkenin üzerinde, adım numarasının hizasındadır. */
+.step::before {
+  position: absolute;
+  top: 3px;
+  left: 0;
+  z-index: 2;
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--color-cyan);
+  border-radius: 50%;
+  background: var(--color-night);
+  content: '';
+}
+
+.flow .down {
+  top: 10px;
+  bottom: 0;
+  left: 7px;
+}
+
+.flow .across {
+  display: none;
+}
+
+.number {
+  display: block;
+  margin-bottom: 10px;
+  color: var(--color-cyan);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 20px;
+}
+
+.stepTitle {
+  margin: 0 0 8px;
+  font-size: clamp(1.125rem, 1rem + 0.4vw, 1.35rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.stepText {
+  max-width: 36rem;
+  color: var(--color-mist);
+  line-height: 1.65;
+}
+
+@media (min-width: 1000px) {
+  .steps {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: clamp(20px, 2.4vw, 48px);
+  }
+
+  .step {
+    padding: 40px 0 0;
+  }
+
+  .step::before {
+    top: 0;
+  }
+
+  .flow .down {
+    display: none;
+  }
+
+  .flow .across {
+    display: block;
+    top: 6px;
+    right: 0;
+    left: 7px;
+  }
+}

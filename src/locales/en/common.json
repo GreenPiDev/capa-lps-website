@@ -484,9 +484,25 @@
     "zoomOut": "Zoom out"
   },
   "about": {
-    "statement": "Çapa LPS provides solutions at every stage of lightning protection, from risk analysis and design to material supply, installation and inspection reporting. It prepares risk analyses and lightning protection designs compliant with TS EN 62305, specific to the characteristics and use of each structure.",
+    "statement": "Çapa LPS provides solutions at every stage of lightning protection, from risk analysis and design to material supply, installation and inspection reporting.",
+    "body": "It prepares risk analyses and lightning protection designs compliant with TS EN 62305, specific to the characteristics and use of each structure, and manages the whole process from material supply to on-site installation.",
+    "facts": {
+      "iec": {
+        "value": "IEC 62305",
+        "label": "The core principle of our approach"
+      },
+      "tsen": {
+        "value": "TS EN 62305",
+        "label": "The standard behind our risk analyses and designs"
+      },
+      "spd": {
+        "value": "Type 1 · 2 · 3",
+        "label": "Surge protective device supply"
+      }
+    },
     "scope": {
       "title": "What we offer.",
+      "all": "All services",
       "items": {
         "external": {
           "title": "External protection and earthing",

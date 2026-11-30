@@ -1,16 +1,28 @@
+/* En az bir ekran yüksekliğindedir: sayfanın en üstündeyken footer görünmez. */
+.page {
+  min-height: 100svh;
+  background: var(--color-navy);
+}
+
 .list {
   display: grid;
-  gap: clamp(20px, 4vw, 64px);
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(16px, 1.8vw, 28px);
   margin: 0;
   /* İçerik, blog sayfasındaki gibi girişin hemen altından başlar. */
   padding: clamp(16px, 2.5svh, 40px) max(var(--gutter), env(safe-area-inset-right)) var(--section-space)
     max(var(--gutter), env(safe-area-inset-left));
-  background: var(--color-navy);
   list-style: none;
 }
 
-.row {
+.list > li {
   display: grid;
+  min-width: 0;
+}
+
+.link {
+  display: flex;
+  flex-direction: column;
   overflow: hidden;
   border: 1px solid color-mix(in srgb, var(--color-mist) 16%, transparent);
   border-radius: var(--radius-card);
@@ -18,47 +30,85 @@
   transition: border-color var(--duration-base) var(--ease-out);
 }
 
+/* Genel odak stili köşeyi değiştirmesin. */
+.link:focus-visible {
+  border-radius: var(--radius-card);
+}
+
+/* Oran `ServicesPage.tsx` içindeki `CARD_RATIO` ile aynıdır. */
 .frame {
   position: relative;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 16 / 9;
   overflow: hidden;
 }
 
 .image {
   position: absolute;
-  top: -8%;
+  inset: 0;
   width: 100%;
-  max-width: none;
-  height: 116%;
+  height: 100%;
   object-fit: cover;
+  transition: scale var(--duration-base) var(--ease-out);
 }
 
 .body {
   display: flex;
+  flex: 1;
   flex-direction: column;
-  align-items: flex-start;
-  justify-content: center;
-  gap: 14px;
-  padding: clamp(24px, 4vw, 64px);
+  gap: 12px;
+  padding: clamp(20px, 2vw, 32px);
 }
 
-.number {
+.meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
   color: var(--color-cyan);
   font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
 
+.arrow {
+  display: inline-block;
+  transition: translate var(--duration-base) var(--ease-out);
+}
+
 .title {
   margin: 0;
-  font-size: clamp(1.6rem, 1.1rem + 2vw, 3rem);
+  font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.6rem);
   font-weight: 500;
-  line-height: 1.15;
-  letter-spacing: -0.03em;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
 }
 
 .text {
   color: var(--color-mist);
   line-height: 1.65;
+}
+
+/* Bütünü anlatan ilk hizmet: tam genişlik, büyük başlık. */
+.feature .link {
+  border-color: color-mix(in srgb, var(--color-cyan) 40%, transparent);
+}
+
+.feature .body {
+  align-items: flex-start;
+  justify-content: center;
+  gap: 16px;
+  padding: clamp(24px, 4vw, 64px);
+}
+
+.feature .title {
+  font-size: clamp(1.6rem, 1.1rem + 2vw, 3rem);
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+}
+
+.feature .text {
+  max-width: 34rem;
+  font-size: clamp(1rem, 0.95rem + 0.25vw, 1.15rem);
 }
 
 .more {
@@ -70,24 +120,65 @@
   font-weight: 600;
 }
 
+/* Görseli olmayan hizmetler alçak kalır; üst çizgi onları görselli kartlardan ayırır. */
+.compact .link {
+  border-top: 2px solid var(--color-cyan);
+}
+
+.card,
+.compact,
+.feature {
+  grid-column: 1 / -1;
+}
+
 @media (hover: hover) and (pointer: fine) {
-  .row:hover {
+  .link:hover {
     border-color: var(--color-cyan);
+  }
+
+  .link:hover .image {
+    scale: 1.04;
+  }
+
+  .link:hover .arrow {
+    translate: 6px 0;
+  }
+}
+
+@media (min-width: 760px) {
+  .list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .card,
+  .compact {
+    grid-column: span 2;
   }
 }
 
 @media (min-width: 900px) {
-  .row {
-    grid-template-columns: 1fr 1fr;
-    min-height: 420px;
+  .feature .link {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    min-height: clamp(360px, 52svh, 560px);
   }
 
-  .frame {
+  .feature .frame {
+    order: 2;
     aspect-ratio: auto;
   }
+}
 
-  /* Satırlar sırayla yön değiştirir. */
-  .list > li:nth-child(even) .frame {
-    order: 2;
+@media (min-width: 1280px) {
+  .card {
+    grid-column: span 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .link,
+  .image,
+  .arrow {
+    transition: none;
   }
 }

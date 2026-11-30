@@ -1,4 +1,4 @@
-/* Saydamlık, metnin kontrastını koruyacak kadar düşüktür; alt kenar zemine karışır. */
+/* Saydamlık, metnin kontrastını koruyacak kadar düşüktür; alt ve sağ kenar zemine karışır. */
 .image {
   position: absolute;
   top: 0;
@@ -9,7 +9,11 @@
   height: min(100%, max(320px, 52svh));
   object-fit: cover;
   opacity: 0.25;
-  mask-image: linear-gradient(180deg, black 55%, transparent);
+  /* İki maskenin kesişimi: görsel hem aşağı hem sağa doğru kaybolur. */
+  mask-image:
+    linear-gradient(180deg, black 55%, transparent),
+    linear-gradient(90deg, black 50%, transparent 85%);
+  mask-composite: intersect;
   pointer-events: none;
   user-select: none;
 }
