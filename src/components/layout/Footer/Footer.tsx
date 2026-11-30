@@ -105,7 +105,22 @@ export function Footer() {
         </div>
       </div>
 
-      <p className={styles.copyright}>{t('footer.copyright', { year: CURRENT_YEAR, brand: SITE.brand })}</p>
+      <div className={styles.bottom}>
+        <p>{t('footer.copyright', { year: CURRENT_YEAR, brand: SITE.brand })}</p>
+        <a className={styles.developer} href={SITE.developer.url} target="_blank" rel="noopener">
+          <span className={styles.mark} aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path d="M7 7l-5 5 5 5M17 7l5 5-5 5M14 4l-4 16" />
+            </svg>
+          </span>
+          <span className={styles.creditName}>
+            {SITE.developer.name}
+            <svg viewBox="0 0 12 12" aria-hidden="true">
+              <path d="M3 9l6-6M4 3h5v5" />
+            </svg>
+          </span>
+        </a>
+      </div>
     </footer>
   );
 }
