@@ -2,7 +2,7 @@
 
 export const TITLE_MAX = 160;
 export const CONTENT_MAX = 20_000;
-const EXCERPT_LENGTH = 180;
+const EXCERPT_LENGTH = 360;
 
 /** Görsel tarayıcıda bu iki boyuta küçültülür. Sunucu sınırı 4096 px'tir. */
 export const IMAGE_SIZES = { fullMaxEdge: 1920, thumbMaxEdge: 720, quality: { full: 0.86, thumb: 0.8 } };

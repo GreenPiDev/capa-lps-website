@@ -34,8 +34,9 @@ React 19, Vite, TypeScript (`strict`), i18next + react-i18next, GSAP + `@gsap/re
 ## Blog ve Yönetim Paneli
 
 - Yazılar koda gömülmez, `/admin-panel` üzerinden eklenir (sitede bağlantısı yok, `noindex`). Yapı `09-ergu-website` projesindekiyle aynıdır: Vercel Functions (`api/admin.ts`, `api/blog.ts`), mantık `server/` altında, ortak sınır ve tipler `shared/blog.ts`.
-- Veritabanı yok: Cloudflare R2 içinde `blog/index.json` ve `blog/images/`. Bucket'ın public URL'i (r2.dev) kullanılmaz; görseller `/api/blog/images/*` üzerinden aktarılır. Yükleme imzalı adresle tarayıcıdan doğrudan R2'ye yapılır (bucket CORS gerekir).
+- Veritabanı yok: Cloudflare R2 içinde `blog/index.json` ve `blog/images/`. Yerel ve yayın aynı bucket'ı kullanır; yerelde `R2_PREFIX=dev` ile dosyalar `dev/blog/` altına gider, yayında boştur. Bucket'ın public URL'i (r2.dev) kullanılmaz; görseller `/api/blog/images/*` üzerinden aktarılır. Yükleme imzalı adresle tarayıcıdan doğrudan R2'ye yapılır (bucket CORS gerekir).
 - Giriş bilgisi ortam değişkenlerindedir (`ADMIN_*`, `R2_*`; `.env.example`), şifre yalnızca scrypt özeti olarak tutulur (`scripts/admin-password-hash.mjs`). Şifre koda veya belgeye yazılmaz.
+- Panel dashboard düzenindedir (solda menü, `AdminShell`); genişletilecektir. Yeni bölüm `src/content/adminNavigation.ts` üzerinden eklenir. İki dilli alanlar `LocaleTabs` sekmeleriyle girilir.
 - Yazı adresi `/blog/<slug>` (`/en/blog/<slug>`); slug Türkçe başlıktan bir kez üretilir. İngilizce boşsa Türkçe metin görünür.
 
 ## Mobil Uyumluluk

@@ -135,7 +135,8 @@
     "loading": "Yazılar yükleniyor…",
     "empty": "Henüz yayınlanmış bir yazı yok.",
     "error": "Yazılar şu anda yüklenemiyor. Lütfen daha sonra tekrar deneyin.",
-    "back": "Tüm yazılar"
+    "back": "Tüm yazılar",
+    "readMore": "Yazıyı oku"
   },
   "notFound": {
     "title": "Bu sayfa topraklanmış.",

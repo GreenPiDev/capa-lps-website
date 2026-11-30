@@ -135,7 +135,8 @@
     "loading": "Loading posts…",
     "empty": "No posts have been published yet.",
     "error": "Posts cannot be loaded right now. Please try again later.",
-    "back": "All posts"
+    "back": "All posts",
+    "readMore": "Read article"
   },
   "notFound": {
     "title": "This page has been earthed.",

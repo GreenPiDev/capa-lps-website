@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { type CSSProperties, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useLocation, useParams } from 'react-router';
 import { ScrollTrigger } from '../../animations/gsap';
@@ -35,18 +35,21 @@ function PostPage({ slug }: { slug: string }) {
 
   if (post.status === 'notFound') return <NotFoundPage />;
 
+  const title = data ? localized(data.title, locale) : '';
+
   return (
     <article className={styles.article} aria-busy={post.status === 'loading'}>
       {data ? (
         <>
-          <header className={styles.header}>
+          {/* Başlığın tek satıra sığacağı punto, karakter sayısından hesaplanır. */}
+          <header className={styles.header} style={{ '--title-length': title.length } as CSSProperties}>
             <time className={styles.date} dateTime={data.createdAt}>
               {formatDate(data.createdAt, locale)}
             </time>
-            <h1 className={styles.title}>{localized(data.title, locale)}</h1>
+            <h1 className={styles.title}>{title}</h1>
           </header>
-          <PostCover className={styles.cover} image={data.image} sizes="(min-width: 1000px) 60rem, 100vw" priority />
           <div className={styles.content}>
+            <PostCover className={styles.cover} image={data.image} sizes="(min-width: 900px) 48vw, 100vw" priority />
             {localized(data.content, locale)
               .split(/\n\s*\n/)
               .map((paragraph, index) => (
@@ -59,9 +62,11 @@ function PostPage({ slug }: { slug: string }) {
           {t(post.status === 'loading' ? 'blog.loading' : 'blog.error')}
         </p>
       )}
-      <Button to={ROUTES.blog[locale]} variant="ghost" className={styles.back}>
-        {t('blog.back')}
-      </Button>
+      <div className={styles.footer}>
+        <Button to={ROUTES.blog[locale]} variant="ghost">
+          {t('blog.back')}
+        </Button>
+      </div>
     </article>
   );
 }

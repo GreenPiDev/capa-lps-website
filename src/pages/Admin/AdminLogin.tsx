@@ -1,8 +1,10 @@
 import { type FormEvent, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '../../components/ui/Button';
+import { SITE } from '../../content/site';
 import { type AdminErrorCode, type AdminUser, errorCode, login } from './adminApi';
 import styles from './Admin.module.css';
+import { PasswordField } from './PasswordField';
 
 export function AdminLogin({ onSuccess }: { onSuccess: (user: AdminUser) => void }) {
   const { t } = useTranslation('admin');
@@ -24,15 +26,13 @@ export function AdminLogin({ onSuccess }: { onSuccess: (user: AdminUser) => void
 
   return (
     <form className={styles.login} onSubmit={submit}>
+      <img className={styles.loginLogo} {...SITE.logo} alt={SITE.brand} />
       <h1 className={styles.heading}>{t('login.title')}</h1>
       <label className={styles.field}>
         {t('login.email')}
         <input className={styles.input} name="email" type="email" autoComplete="username" required />
       </label>
-      <label className={styles.field}>
-        {t('login.password')}
-        <input className={styles.input} name="password" type="password" autoComplete="current-password" required />
-      </label>
+      <PasswordField />
       <p className={styles.alert} role="alert">
         {error &&
           t(

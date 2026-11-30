@@ -12,20 +12,27 @@ import { formatDate, localized } from './format';
 import { PostCover } from './PostCover';
 
 function PostCard({ post, locale }: { post: PostSummary; locale: Locale }) {
+  const { t } = useTranslation();
+
   return (
     <li>
       <Link className={styles.card} to={getPostPath(post.slug, locale)}>
-        <PostCover
-          className={styles.cover}
-          image={post.image}
-          sizes="(min-width: 1100px) 33vw, (min-width: 700px) 50vw, 100vw"
-        />
+        <div className={styles.frame}>
+          <PostCover
+            className={styles.cover}
+            image={post.image}
+            sizes="(min-width: 1300px) 25vw, (min-width: 850px) 50vw, 100vw"
+          />
+        </div>
         <div className={styles.body}>
           <time className={styles.date} dateTime={post.createdAt}>
             {formatDate(post.createdAt, locale)}
           </time>
           <h2 className={styles.title}>{localized(post.title, locale)}</h2>
           <p className={styles.excerpt}>{localized(post.excerpt, locale)}</p>
+          <span className={styles.more}>
+            {t('blog.readMore')} <span aria-hidden="true">→</span>
+          </span>
         </div>
       </Link>
     </li>
@@ -43,8 +50,8 @@ export function BlogPage() {
   }, [posts.status]);
 
   return (
-    <>
-      <PageHero title={t('pages.blog.title')} lead={t('pages.blog.lead')} />
+    <div className={styles.page}>
+      <PageHero title={t('pages.blog.title')} lead={t('pages.blog.lead')} compact />
       <section className={styles.section} aria-label={t('blog.listLabel')} aria-busy={posts.status === 'loading'}>
         {posts.status === 'ready' && posts.data.length > 0 ? (
           <ul className={styles.list}>
@@ -58,6 +65,6 @@ export function BlogPage() {
           </p>
         )}
       </section>
-    </>
+    </div>
   );
 }

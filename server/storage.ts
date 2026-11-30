@@ -6,6 +6,7 @@ import { AwsClient } from 'aws4fetch';
  * - `R2_ACCOUNT_ID`: Cloudflare hesap kimliği.
  * - `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`: yalnızca bu bucket'a "Object Read & Write" yetkili R2 API token'ı.
  * - `R2_BUCKET`: bucket adı.
+ * - `R2_PREFIX` (isteğe bağlı): tüm dosyaların konacağı klasör. Yerelde `dev`, yayında boş.
  *
  * Bucket'ın herkese açık adresi (r2.dev) kullanılmaz: Türkiye'de erişim engeli var ve Cloudflare'e göre yalnızca
  * geliştirme içindir. Görseller sitenin kendi alan adından, API üzerinden aktarılır (`server/blog.ts`).
@@ -15,6 +16,8 @@ export type StorageConfig = {
   accessKeyId: string;
   secretAccessKey: string;
   bucket: string;
+  /** Boş veya `/` ile biten klasör yolu. */
+  prefix: string;
 };
 
 export class StorageConfigError extends Error {}
@@ -28,7 +31,8 @@ export function readStorageConfig(): StorageConfig {
   if (!accountId || !accessKeyId || !secretAccessKey || !bucket) {
     throw new StorageConfigError('R2 ortam değişkenleri eksik.');
   }
-  return { accountId, accessKeyId, secretAccessKey, bucket };
+  const folder = process.env.R2_PREFIX?.trim().replace(/^\/+|\/+$/g, '');
+  return { accountId, accessKeyId, secretAccessKey, bucket, prefix: folder ? `${folder}/` : '' };
 }
 
 export type StoredJson = { data: unknown; etag: string };
@@ -47,7 +51,8 @@ export function createStorage(config: StorageConfig) {
     region: 'auto',
   });
   const endpoint = `https://${config.accountId}.r2.cloudflarestorage.com/${config.bucket}`;
-  const objectUrl = (key: string) => `${endpoint}/${key.split('/').map(encodeURIComponent).join('/')}`;
+  // Önek yalnızca R2 adresine eklenir: kayıtlı veriler ve sitedeki görsel adresleri ortamdan bağımsız kalır.
+  const objectUrl = (key: string) => `${endpoint}/${`${config.prefix}${key}`.split('/').map(encodeURIComponent).join('/')}`;
 
   async function expectOk(response: Response, action: string): Promise<Response> {
     if (response.ok) return response;

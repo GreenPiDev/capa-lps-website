@@ -144,3 +144,17 @@
   max-width: 108rem;
   margin-top: clamp(20px, var(--fluid) * 2.8, 72px);
 }
+
+.compact {
+  min-height: 0;
+  padding-top: calc(var(--header-height) + env(safe-area-inset-top) + clamp(12px, 3svh, 48px));
+  padding-bottom: clamp(8px, 1.5svh, 24px);
+}
+
+.compact .title {
+  font-size: clamp(1.75rem, min(1.2rem + 2.4vw, 6.5svh), 3.5rem);
+}
+
+.compact .lead {
+  margin-top: clamp(8px, 1.2svh, 16px);
+}

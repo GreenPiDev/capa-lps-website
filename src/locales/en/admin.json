@@ -12,10 +12,12 @@
     "errors": {
       "invalidCredentials": "Incorrect email or password.",
       "notConfigured": "Sign-in has not been configured yet."
-    }
+    },
+    "showPassword": "Show password",
+    "hidePassword": "Hide password"
   },
   "account": {
-    "viewBlog": "Open blog",
+    "viewSite": "Open site",
     "newTab": "(opens in a new tab)",
     "signOut": "Sign out"
   },
@@ -52,7 +54,8 @@
     "cancel": "Cancel",
     "publish": "Publish",
     "save": "Save",
-    "saving": "Saving…"
+    "saving": "Saving…",
+    "languagesLabel": "Content language"
   },
   "delete": {
     "title": "Delete this post?",
@@ -69,6 +72,19 @@
     "uploadIncomplete": "The image could not be uploaded. Please try again.",
     "notFound": "Post not found; it may have been deleted in another session.",
     "invalid": "The Turkish title and content cannot be empty.",
-    "unknown": "The action could not be completed. Check your connection and try again."
+    "unknown": "The action could not be completed. Check your connection and try again.",
+    "imageRequired": "Choose a cover image."
+  },
+  "skipToContent": "Skip to content",
+  "nav": {
+    "label": "Panel menu",
+    "overview": "Overview",
+    "blog": "Blog posts"
+  },
+  "overview": {
+    "title": "Welcome",
+    "modules": {
+      "blog": "Add, edit and delete posts."
+    }
   }
 }

@@ -12,10 +12,12 @@
     "errors": {
       "invalidCredentials": "E-posta veya şifre hatalı.",
       "notConfigured": "Giriş sistemi henüz yapılandırılmadı."
-    }
+    },
+    "showPassword": "Şifreyi göster",
+    "hidePassword": "Şifreyi gizle"
   },
   "account": {
-    "viewBlog": "Blogu aç",
+    "viewSite": "Siteyi aç",
     "newTab": "(yeni sekmede açılır)",
     "signOut": "Çıkış yap"
   },
@@ -52,7 +54,8 @@
     "cancel": "Vazgeç",
     "publish": "Yayınla",
     "save": "Kaydet",
-    "saving": "Kaydediliyor…"
+    "saving": "Kaydediliyor…",
+    "languagesLabel": "İçerik dili"
   },
   "delete": {
     "title": "Yazı silinsin mi?",
@@ -69,6 +72,19 @@
     "uploadIncomplete": "Görsel yüklenemedi. Lütfen tekrar deneyin.",
     "notFound": "Yazı bulunamadı, başka bir oturumda silinmiş olabilir.",
     "invalid": "Türkçe başlık ve içerik boş bırakılamaz.",
-    "unknown": "İşlem tamamlanamadı. Bağlantınızı kontrol edip tekrar deneyin."
+    "unknown": "İşlem tamamlanamadı. Bağlantınızı kontrol edip tekrar deneyin.",
+    "imageRequired": "Bir kapak görseli seçin."
+  },
+  "skipToContent": "İçeriğe geç",
+  "nav": {
+    "label": "Panel menüsü",
+    "overview": "Genel bakış",
+    "blog": "Blog yazıları"
+  },
+  "overview": {
+    "title": "Hoş geldiniz",
+    "modules": {
+      "blog": "Yazı ekleyin, düzenleyin ve silin."
+    }
   }
 }

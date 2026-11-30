@@ -1,13 +1,21 @@
+/* En az bir ekran yüksekliğindedir: sayfanın en üstündeyken footer görünmez. */
+.page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  background: var(--color-navy);
+}
+
 .section {
-  min-height: 40svh;
-  padding: var(--section-space) max(var(--gutter), env(safe-area-inset-right)) var(--section-space)
+  flex: 1;
+  padding: clamp(16px, 2.5svh, 40px) max(var(--gutter), env(safe-area-inset-right)) var(--section-space)
     max(var(--gutter), env(safe-area-inset-left));
   background: var(--color-navy);
 }
 
 .list {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr));
   gap: clamp(20px, 2.5vw, 40px);
   margin: 0;
   padding: 0;
@@ -28,18 +36,27 @@
   transition: border-color var(--duration-base) var(--ease-out);
 }
 
+/* Kapaklar çoğunlukla yazılı görseldir: kırpılmaz, oranı uymayan görselin çevresi koyu kalır. */
+.frame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: var(--color-night);
+}
+
 .cover {
+  position: absolute;
+  inset: 0;
   width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 10;
-  object-fit: cover;
+  height: 100%;
+  object-fit: contain;
 }
 
 .body {
   display: flex;
+  flex: 1;
   flex-direction: column;
-  gap: 12px;
-  padding: clamp(20px, 2.5vw, 32px);
+  gap: 8px;
+  padding: clamp(16px, 2.2svh, 24px) clamp(20px, 1.8vw, 28px);
 }
 
 .date {
@@ -50,7 +67,7 @@
 
 .title {
   margin: 0;
-  font-size: clamp(1.25rem, 1.05rem + 0.8vw, 1.75rem);
+  font-size: clamp(1.25rem, 1.1rem + 0.4vw, 1.5rem);
   font-weight: 500;
   line-height: 1.25;
   letter-spacing: -0.02em;
@@ -59,8 +76,23 @@
 
 .excerpt {
   color: var(--color-mist);
-  line-height: 1.65;
+  display: -webkit-box;
+  overflow: hidden;
+  line-height: 1.55;
   overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+
+.more {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 4px;
+  color: var(--color-cyan);
+  font-weight: 600;
 }
 
 .message {
@@ -72,6 +104,26 @@
 @media (hover: hover) and (pointer: fine) {
   .card:hover {
     border-color: var(--color-cyan);
+  }
+}
+
+/* Yüksek ekranlarda kart uzar; sayfanın en üstündeyken yine tamamen görünür. */
+@media (min-height: 800px) {
+  .excerpt {
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+  }
+}
+
+@media (min-height: 920px) {
+  .body {
+    gap: 14px;
+    padding-block: 32px;
+  }
+
+  .excerpt {
+    -webkit-line-clamp: 5;
+    line-clamp: 5;
   }
 }
 

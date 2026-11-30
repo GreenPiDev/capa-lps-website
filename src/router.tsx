@@ -1,5 +1,6 @@
-import { createBrowserRouter, type RouteObject } from 'react-router';
+import { createBrowserRouter, Navigate, type RouteObject } from 'react-router';
 import { RootLayout } from './components/layout/RootLayout';
+import { ADMIN_BLOG_PATH } from './content/adminNavigation';
 import {
   ADMIN_PATH,
   getPostPath,
@@ -47,6 +48,23 @@ async function loadAdminRoot() {
   return { Component: AdminRoot };
 }
 
+async function loadAdminOverviewPage() {
+  const { AdminOverviewPage } = await import('./pages/Admin/AdminOverviewPage');
+  return { Component: AdminOverviewPage };
+}
+
+async function loadAdminBlogPage() {
+  const { AdminBlogPage } = await import('./pages/Admin/AdminBlogPage');
+  return { Component: AdminBlogPage };
+}
+
+// Panelin sayfaları. Menüsü `src/content/adminNavigation.ts` içindedir.
+const adminRoutes: RouteObject[] = [
+  { index: true, lazy: loadAdminOverviewPage },
+  { path: ADMIN_BLOG_PATH.slice(ADMIN_PATH.length + 1), lazy: loadAdminBlogPage },
+  { path: '*', element: <Navigate to={ADMIN_PATH} replace /> },
+];
+
 export const router = createBrowserRouter([
   {
     element: <RootLayout />,
@@ -60,5 +78,5 @@ export const router = createBrowserRouter([
   },
   // Sitenin düzeninin (header, perde, yumuşak kaydırma) dışındadır; sitede bağlantısı yoktur.
   // Boş `hydrateFallbackElement`: parça inene kadar html zemini görünür.
-  { path: ADMIN_PATH, lazy: loadAdminRoot, hydrateFallbackElement: <></> },
+  { path: ADMIN_PATH, lazy: loadAdminRoot, hydrateFallbackElement: <></>, children: adminRoutes },
 ]);

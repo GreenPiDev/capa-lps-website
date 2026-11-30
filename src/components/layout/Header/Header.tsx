@@ -67,8 +67,8 @@ export function Header() {
         className={styles.header}
         data-scrolled={isScrolled && !isMenuOpen}
         data-hidden={isHidden && !isMenuOpen}
-        // Katalog sayfasında kitap ilk ekrana sığsın diye logo baştan küçük durur.
-        data-compact={isProductKey(routeKey)}
+        // Katalog ve blog sayfalarında içerik ilk ekrana sığsın diye logo baştan küçük durur.
+        data-compact={isProductKey(routeKey) || section === 'blog'}
       >
         <Link
           className={styles.logo}

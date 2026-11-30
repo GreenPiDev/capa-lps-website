@@ -3,8 +3,9 @@ import { useTranslation } from 'react-i18next';
 import type { AdminPost } from '../../../shared/blog';
 import { Button } from '../../components/ui/Button';
 import { formatDate } from '../Blog/format';
-import { errorCode, fetchAdminPosts } from './adminApi';
 import styles from './Admin.module.css';
+import { errorCode, fetchAdminPosts } from './adminApi';
+import { useAdminContext } from './adminContext';
 import { DeletePostDialog } from './DeletePostDialog';
 import { errorKey } from './errorKey';
 import { PostForm } from './PostForm';
@@ -14,9 +15,10 @@ type List =
   | { status: 'error'; key: ReturnType<typeof errorKey> }
   | { status: 'ready'; posts: AdminPost[] };
 
-/** Blog yönetimi: listeleme, ekleme, düzenleme ve silme. */
-export function PostManager({ onSessionExpired }: { onSessionExpired: () => void }) {
+/** Blog yönetimi (`/admin-panel/blog`): listeleme, ekleme, düzenleme ve silme. */
+export function AdminBlogPage() {
   const { t } = useTranslation('admin');
+  const { expireSession } = useAdminContext();
   const [list, setList] = useState<List>({ status: 'loading' });
   /** `undefined`: form kapalı, `null`: yeni yazı. */
   const [editing, setEditing] = useState<AdminPost | null | undefined>(undefined);
@@ -30,13 +32,13 @@ export function PostManager({ onSessionExpired }: { onSessionExpired: () => void
       .then((posts) => isActive && setList({ status: 'ready', posts }))
       .catch((error: unknown) => {
         if (!isActive) return;
-        if (errorCode(error) === 'unauthorized') onSessionExpired();
+        if (errorCode(error) === 'unauthorized') expireSession();
         else setList({ status: 'error', key: errorKey(error) });
       });
     return () => {
       isActive = false;
     };
-  }, [reloadCount, onSessionExpired]);
+  }, [reloadCount, expireSession]);
 
   const updatePosts = (change: (posts: AdminPost[]) => AdminPost[]) =>
     setList((current) => (current.status === 'ready' ? { ...current, posts: change(current.posts) } : current));

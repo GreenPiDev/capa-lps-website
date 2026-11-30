@@ -1,7 +1,6 @@
 .article {
   display: flex;
   flex-direction: column;
-  align-items: center;
   gap: clamp(24px, 4vw, 48px);
   min-height: 100svh;
   padding: calc(var(--header-height) + env(safe-area-inset-top) + 48px)
@@ -9,17 +8,10 @@
   background: linear-gradient(180deg, var(--color-night), var(--color-navy));
 }
 
-.header,
-.cover,
-.content {
-  width: 100%;
-  max-width: var(--content-width);
-}
-
 .header {
   display: grid;
   gap: 16px;
-  text-align: center;
+  container-type: inline-size;
 }
 
 .date {
@@ -27,8 +19,9 @@
   font-weight: 600;
 }
 
+/* Başlık tek satıra sığacak puntoya küçülür; okunur alt sınıra inince (dar ekran) satır kırar. */
 .title {
-  font-size: clamp(1.875rem, 1.2rem + 2.8vw, 3.5rem);
+  font-size: clamp(1.25rem, 100cqi / (var(--title-length) * 0.56), 3.5rem);
   font-weight: 500;
   line-height: 1.12;
   letter-spacing: -0.03em;
@@ -36,21 +29,29 @@
   text-wrap: balance;
 }
 
-.cover {
-  height: auto;
-  max-height: 80svh;
-  border-radius: var(--radius-card);
-  object-fit: cover;
-}
-
+/* Blok akışı: metin görselin solundan başlar, görsel bitince altında tam genişlikte sürer. */
 .content {
-  display: grid;
-  gap: 1.25em;
-  max-width: 44rem;
+  display: flow-root;
   color: var(--color-mist);
   font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem);
   line-height: 1.75;
   overflow-wrap: anywhere;
+}
+
+.cover {
+  width: 100%;
+  height: auto;
+  margin-bottom: clamp(24px, 4vw, 32px);
+  border-radius: var(--radius-card);
+}
+
+@media (min-width: 900px) {
+  .cover {
+    float: right;
+    width: 48%;
+    /* Görselin üstü ilk satırın harfleriyle hizalanır. */
+    margin: 0.35em 0 1.25em 2em;
+  }
 }
 
 /* Paragraf içindeki tek satır sonları korunur. */
@@ -58,11 +59,15 @@
   white-space: pre-line;
 }
 
+.content p + p {
+  margin-top: 1.25em;
+}
+
 .message {
   margin-block: auto;
   color: var(--color-mist);
 }
 
-.back {
+.footer {
   margin-top: auto;
 }

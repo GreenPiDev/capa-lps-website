@@ -2,17 +2,15 @@ import '../../i18n/admin';
 
 import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Button } from '../../components/ui/Button';
-import { ROUTES } from '../../content/navigation';
 import { SITE } from '../../content/site';
 import { type AdminUser, fetchSession, logout } from './adminApi';
 import styles from './Admin.module.css';
 import { AdminLogin } from './AdminLogin';
-import { PostManager } from './PostManager';
+import { AdminShell } from './AdminShell';
 
 type Auth = { status: 'loading' } | { status: 'guest' } | { status: 'signedIn'; user: AdminUser };
 
-/** `/admin-panel`: oturum yoksa giriş formu, varsa blog yönetimi. */
+/** `/admin-panel` ve altı: oturum yoksa hangi adres açılırsa açılsın giriş formu, varsa panel. */
 export function AdminRoot() {
   const { t } = useTranslation('admin');
   const [auth, setAuth] = useState<Auth>({ status: 'loading' });
@@ -40,31 +38,21 @@ export function AdminRoot() {
   };
 
   return (
-    <div className={styles.page}>
+    <>
       {/* React 19 bu etiketi <head> içine taşır. Yayında ayrıca X-Robots-Tag gönderilir (vercel.json). */}
       <meta name="robots" content="noindex, nofollow" />
 
-      <header className={styles.topBar}>
-        <img className={styles.logo} {...SITE.logo} alt={SITE.brand} />
-        {auth.status === 'signedIn' && (
-          <div className={styles.account}>
-            <span className={styles.email}>{auth.user.email}</span>
-            <Button href={ROUTES.blog.tr} target="_blank" rel="noopener" variant="ghost" size="sm">
-              {t('account.viewBlog')}
-              <span className="visually-hidden"> {t('account.newTab')}</span>
-            </Button>
-            <Button variant="ghost" size="sm" onClick={() => void signOut()}>
-              {t('account.signOut')}
-            </Button>
-          </div>
-        )}
-      </header>
-
-      <main className={styles.main}>
-        {auth.status === 'loading' && <p className={styles.muted}>{t('loading')}</p>}
-        {auth.status === 'guest' && <AdminLogin onSuccess={(user) => setAuth({ status: 'signedIn', user })} />}
-        {auth.status === 'signedIn' && <PostManager onSessionExpired={expireSession} />}
-      </main>
-    </div>
+      {auth.status === 'signedIn' ? (
+        <AdminShell user={auth.user} expireSession={expireSession} onSignOut={() => void signOut()} />
+      ) : (
+        <main className={styles.gate}>
+          {auth.status === 'loading' ? (
+            <p className={styles.muted}>{t('loading')}</p>
+          ) : (
+            <AdminLogin onSuccess={(user) => setAuth({ status: 'signedIn', user })} />
+          )}
+        </main>
+      )}
+    </>
   );
 }
