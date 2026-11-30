@@ -11,7 +11,7 @@
     "label": "Main menu",
     "items": {
       "home": "Home",
-      "assessment": "Risk Assessment",
+      "assessment": "Create Lightning Risk Report",
       "privacy": "Privacy Notice",
       "about": "About",
       "services": "Services",
@@ -70,7 +70,7 @@
       "description": "Get in touch with {{brand}}."
     },
     "assessment": {
-      "title": "Lightning Risk Preliminary Assessment | {{brand}}",
+      "title": "Create Lightning Risk Report | {{brand}}",
       "description": "See the lightning risk priority of your structure in a few questions and receive the report by email."
     },
     "privacy": {

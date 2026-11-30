@@ -11,7 +11,7 @@
     "label": "Ana menü",
     "items": {
       "home": "Ana Sayfa",
-      "assessment": "Risk Ön Değerlendirmesi",
+      "assessment": "Yıldırım Risk Raporu Oluştur",
       "privacy": "Aydınlatma Metni",
       "about": "Hakkımızda",
       "services": "Hizmetler",
@@ -70,7 +70,7 @@
       "description": "{{brand}} ile iletişime geçin."
     },
     "assessment": {
-      "title": "Yıldırım Risk Ön Değerlendirmesi | {{brand}}",
+      "title": "Yıldırım Risk Raporu Oluştur | {{brand}}",
       "description": "Yapınızın yıldırım risk önceliğini birkaç soruda görün, raporunuzu e-postanıza alın."
     },
     "privacy": {

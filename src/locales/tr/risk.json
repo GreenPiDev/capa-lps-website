@@ -1,8 +1,8 @@
 {
-  "title": "Yıldırım Risk Ön Değerlendirmesi",
+  "title": "Yıldırım Risk Raporu Oluştur",
   "lead": "Yapınızı birkaç soruda tanımlayın; öncelik düzeyinizi hemen görün, raporunuz e-postanıza gelsin.",
   "disclaimer": "Bu ön değerlendirme, IEC 62305-2:2024 kapsamındaki resmî risk analizinin yerine geçmez. Detaylı analiz için bize ulaşın.",
-  "formLabel": "Ön değerlendirme formu",
+  "formLabel": "Risk raporu formu",
   "stepsLabel": "Form adımları",
   "stepCount": "Adım {{current}} / {{total}}",
   "steps": {
@@ -17,7 +17,7 @@
     "next": "Devam et",
     "submit": "Sonucu göster ve gönder",
     "sending": "Gönderiliyor…",
-    "restart": "Yeni değerlendirme",
+    "restart": "Yeni rapor oluştur",
     "contact": "Detaylı analiz için ulaşın"
   },
   "province": {
@@ -243,13 +243,13 @@
   "cta": {
     "title": "Yapınız ne kadar hazır?",
     "text": "Birkaç soruyu yanıtlayın, öncelik düzeyinizi hemen görün.",
-    "action": "Ön değerlendirmeyi başlat"
+    "action": "Yıldırım Risk Raporu Oluştur"
   },
   "email": {
-    "visitorSubject": "{{brand}} | Yıldırım risk ön değerlendirme raporunuz",
+    "visitorSubject": "{{brand}} | Yıldırım risk raporunuz",
     "visitorIntro": "Web sitemizde paylaştığınız bilgilere göre hazırlanan ön değerlendirme raporunuz aşağıdadır.",
-    "companySubject": "Yeni risk ön değerlendirmesi: {{company}} ({{level}} öncelik)",
-    "companyTitle": "Yeni ön değerlendirme talebi",
+    "companySubject": "Yeni risk raporu talebi: {{company}} ({{level}} öncelik)",
+    "companyTitle": "Yeni risk raporu talebi",
     "companyIntro": "Web sitesi üzerinden yeni bir talep geldi. Bu e-postayı yanıtladığınızda yanıt doğrudan talep sahibine gider.",
     "contactTitle": "İletişim bilgileri",
     "languageLabel": "Formun dili",
@@ -263,7 +263,7 @@
   },
   "privacy": {
     "title": "Aydınlatma Metni",
-    "lead": "Risk ön değerlendirme formunda paylaştığınız kişisel verilerin nasıl işlendiği.",
+    "lead": "Risk raporu formunda paylaştığınız kişisel verilerin nasıl işlendiği.",
     "sections": {
       "controller": {
         "title": "Veri sorumlusu",

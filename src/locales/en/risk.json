@@ -1,8 +1,8 @@
 {
-  "title": "Lightning Risk Preliminary Assessment",
+  "title": "Create Lightning Risk Report",
   "lead": "Describe your structure in a few questions, see your priority level right away and receive the report by email.",
   "disclaimer": "This preliminary assessment does not replace a formal risk analysis under IEC 62305-2:2024. Contact us for a detailed analysis.",
-  "formLabel": "Preliminary assessment form",
+  "formLabel": "Risk report form",
   "stepsLabel": "Form steps",
   "stepCount": "Step {{current}} / {{total}}",
   "steps": {
@@ -17,7 +17,7 @@
     "next": "Continue",
     "submit": "Show and send my result",
     "sending": "Sending…",
-    "restart": "New assessment",
+    "restart": "Create a new report",
     "contact": "Ask for a detailed analysis"
   },
   "province": {
@@ -243,13 +243,13 @@
   "cta": {
     "title": "How prepared is your structure?",
     "text": "Answer a few questions and see your priority level right away.",
-    "action": "Start the assessment"
+    "action": "Create Lightning Risk Report"
   },
   "email": {
-    "visitorSubject": "{{brand}} | Your lightning risk preliminary assessment",
+    "visitorSubject": "{{brand}} | Your lightning risk report",
     "visitorIntro": "Below is your preliminary assessment report, prepared from the information you shared on our website.",
-    "companySubject": "New risk assessment: {{company}} ({{level}} priority)",
-    "companyTitle": "New assessment request",
+    "companySubject": "New risk report request: {{company}} ({{level}} priority)",
+    "companyTitle": "New risk report request",
     "companyIntro": "A new request arrived from the website. Replying to this email goes directly to the requester.",
     "contactTitle": "Contact details",
     "languageLabel": "Form language",
@@ -263,7 +263,7 @@
   },
   "privacy": {
     "title": "Privacy Notice",
-    "lead": "How the personal data you share in the risk assessment form is processed.",
+    "lead": "How the personal data you share in the risk report form is processed.",
     "sections": {
       "controller": {
         "title": "Data controller",
