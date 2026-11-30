@@ -28,8 +28,8 @@ export type RouteKey = keyof typeof ROUTES;
 /** Menüde görünen ana sayfalar. */
 export const NAV_KEYS = ['home', 'about', 'services', 'products', 'blog', 'contact'] as const;
 export type MainKey = (typeof NAV_KEYS)[number];
-/** Header ve mobil menü bağlantıları. Ana sayfaya logodan gidilir. */
-export const HEADER_KEYS = [...NAV_KEYS.filter((key) => key !== 'home'), 'assessment'] as const;
+/** Header ve mobil menü bağlantıları. Ana sayfaya logodan gidilir; iletişim en sondadır. */
+export const HEADER_KEYS = [...NAV_KEYS.filter((key) => key !== 'home' && key !== 'contact'), 'assessment', 'contact'] as const;
 /** Menüde yer almayan, hizmet de olmayan sayfalar. */
 const TOOL_KEYS = ['assessment', 'privacy'] as const;
 /** Ürünler sayfasının sekmeleri, ekrandaki sırayla. İlki menüdeki ana sayfadır. */

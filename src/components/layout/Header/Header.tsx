@@ -81,6 +81,8 @@ export function Header() {
         <nav className={styles.nav} aria-label={t('nav.label')}>
           <ul className={styles.navList}>
             {HEADER_KEYS.map((key) => {
+              // İletişim geniş düzende sağdaki butondur; mobil menüde listede kalır.
+              if (key === 'contact') return null;
               if (key === 'products') return <ProductsMenu key={key} locale={locale} routeKey={routeKey} />;
               const label = t(`nav.items.${key}`);
               return (
@@ -103,6 +105,15 @@ export function Header() {
         </nav>
 
         <div className={styles.actions}>
+          <Button
+            to={ROUTES.contact[locale]}
+            variant="ghost"
+            size="sm"
+            className={styles.contact}
+            aria-current={routeKey === 'contact' ? 'page' : undefined}
+          >
+            {t('nav.items.contact')}
+          </Button>
           <LanguageSwitch />
           <Button
             ref={toggleRef}
