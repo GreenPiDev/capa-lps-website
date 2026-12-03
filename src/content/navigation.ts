@@ -1,26 +1,31 @@
-import type { Locale } from '../i18n/locale';
+// Sunucu (`server/sitemap.ts`) ve derleme betiği de bu dosyayı Node kurallarıyla import eder; uzantı bu yüzden yazılır.
+import type { Locale } from '../i18n/locale.js';
 
-/** Sayfa adresleri. Her sayfanın her dilde kendi adresi vardır; etiketler `nav.items.<key>` çevirisinden gelir. */
+/**
+ * Sayfa adresleri. Her sayfanın her dilde kendi adresi vardır; etiketler `nav.items.<key>` çevirisinden gelir.
+ * Adresler o dilde aranan terimlerle yazılır (SEO). Yayındaki bir adres değişirse eskisi `vercel.json` içindeki
+ * `redirects` listesine kalıcı yönlendirme olarak eklenir; derleme, yönlendirmelerin hedefini burada arar.
+ */
 export const ROUTES = {
   home: { tr: '/', en: '/en' },
-  about: { tr: '/about', en: '/en/about' },
-  services: { tr: '/services', en: '/en/services' },
-  products: { tr: '/products', en: '/en/products' },
-  productsDehn: { tr: '/products/dehn', en: '/en/products/dehn' },
-  productsCitel: { tr: '/products/citel', en: '/en/products/citel' },
-  productsAitefuse: { tr: '/products/aitefuse', en: '/en/products/aitefuse' },
-  productsTe: { tr: '/products/te-connectivity', en: '/en/products/te-connectivity' },
+  about: { tr: '/hakkimizda', en: '/en/about' },
+  services: { tr: '/hizmetler', en: '/en/services' },
+  products: { tr: '/urunler', en: '/en/products' },
+  productsDehn: { tr: '/urunler/dehn', en: '/en/products/dehn' },
+  productsCitel: { tr: '/urunler/citel', en: '/en/products/citel' },
+  productsAitefuse: { tr: '/urunler/aitefuse', en: '/en/products/aitefuse' },
+  productsTe: { tr: '/urunler/te-connectivity', en: '/en/products/te-connectivity' },
   blog: { tr: '/blog', en: '/en/blog' },
-  contact: { tr: '/contact', en: '/en/contact' },
-  assessment: { tr: '/risk-assessment', en: '/en/risk-assessment' },
-  privacy: { tr: '/privacy-notice', en: '/en/privacy-notice' },
-  system: { tr: '/services/lightning-protection-systems', en: '/en/services/lightning-protection-systems' },
-  risk: { tr: '/services/risk-analysis', en: '/en/services/risk-analysis' },
-  project: { tr: '/services/technical-design', en: '/en/services/technical-design' },
-  earthing: { tr: '/services/earthing-systems', en: '/en/services/earthing-systems' },
-  spd: { tr: '/services/surge-protection', en: '/en/services/surge-protection' },
-  field: { tr: '/services/installation-and-inspection', en: '/en/services/installation-and-inspection' },
-  measurement: { tr: '/services/earthing-measurement', en: '/en/services/earthing-measurement' },
+  contact: { tr: '/iletisim', en: '/en/contact' },
+  assessment: { tr: '/yildirim-risk-on-degerlendirmesi', en: '/en/lightning-risk-pre-assessment' },
+  privacy: { tr: '/aydinlatma-metni', en: '/en/privacy-notice' },
+  system: { tr: '/hizmetler/yildirimdan-korunma-sistemleri', en: '/en/services/lightning-protection-systems' },
+  risk: { tr: '/hizmetler/yildirim-risk-analizi', en: '/en/services/lightning-risk-assessment' },
+  project: { tr: '/hizmetler/yildirimdan-korunma-projesi', en: '/en/services/lightning-protection-design' },
+  earthing: { tr: '/hizmetler/topraklama-sistemleri', en: '/en/services/earthing-systems' },
+  spd: { tr: '/hizmetler/parafudr-asiri-gerilim-korumasi', en: '/en/services/surge-protection' },
+  field: { tr: '/hizmetler/saha-uygulama-ve-kontrol', en: '/en/services/installation-and-inspection' },
+  measurement: { tr: '/hizmetler/topraklama-olcumu-ve-raporlama', en: '/en/services/earthing-measurement' },
 } as const satisfies Record<string, Record<Locale, string>>;
 
 export type RouteKey = keyof typeof ROUTES;

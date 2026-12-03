@@ -77,6 +77,34 @@
       "title": "Aydınlatma Metni | {{brand}}",
       "description": "Kişisel verilerin işlenmesine ilişkin aydınlatma metni."
     },
+    "system": {
+      "title": "Yıldırımdan korunma sistemleri | {{brand}}",
+      "description": "Dış ve iç yıldırımlık çözümleri, tek bir sistem yaklaşımıyla ele alınır."
+    },
+    "risk": {
+      "title": "IEC 62305 risk analizi | {{brand}}",
+      "description": "Yapınıza özel yıldırım riskini değerlendirin; gerekli koruma önlemlerini standart temelli analizle belirleyin."
+    },
+    "project": {
+      "title": "Teknik projelendirme | {{brand}}",
+      "description": "Yuvarlanan küre, koruma açısı veya mesh yöntemiyle, yapınızın geometrisine ve saha koşullarına uygun yerleşim."
+    },
+    "earthing": {
+      "title": "Topraklama sistemleri | {{brand}}",
+      "description": "Bakır iletkenler, eşpotansiyel baralar, termokaynak ekipmanları ve galvaniz şerit gibi malzemelerin tedariki."
+    },
+    "spd": {
+      "title": "Aşırı gerilim koruması (SPD) | {{brand}}",
+      "description": "Ani gerilim darbelerine karşı hassas cihazlarınız için tipe uygun, koordineli koruma."
+    },
+    "field": {
+      "title": "Saha uygulama ve kontrol | {{brand}}",
+      "description": "Projelendirilen sistemin sahada montajı ve kurulum sonrası kontrolleri."
+    },
+    "measurement": {
+      "title": "Topraklama ölçüm ve raporlama | {{brand}}",
+      "description": "Topraklama sisteminin periyodik ölçümü ve sonuçların raporlanması."
+    },
     "notFound": {
       "title": "Sayfa bulunamadı | {{brand}}",
       "description": "Aradığınız sayfa bulunamadı."

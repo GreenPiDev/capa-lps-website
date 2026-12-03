@@ -77,6 +77,34 @@
       "title": "Privacy Notice | {{brand}}",
       "description": "Notice on the processing of personal data."
     },
+    "system": {
+      "title": "Lightning protection systems | {{brand}}",
+      "description": "External and internal lightning protection handled as one system."
+    },
+    "risk": {
+      "title": "IEC 62305 risk analysis | {{brand}}",
+      "description": "Assess the lightning risk specific to your structure and determine the required protection measures with a standards-based analysis."
+    },
+    "project": {
+      "title": "Technical design | {{brand}}",
+      "description": "A layout suited to your geometry and site conditions using the rolling sphere, protection angle or mesh method."
+    },
+    "earthing": {
+      "title": "Earthing systems | {{brand}}",
+      "description": "Supply of materials such as copper conductors, equipotential busbars, exothermic welding equipment and galvanised strip."
+    },
+    "spd": {
+      "title": "Surge protection (SPD) | {{brand}}",
+      "description": "Coordinated protection of the right type for your sensitive equipment against voltage surges."
+    },
+    "field": {
+      "title": "Installation and inspection | {{brand}}",
+      "description": "Installation of the designed system on site and checks after installation."
+    },
+    "measurement": {
+      "title": "Earthing measurement and reporting | {{brand}}",
+      "description": "Periodic measurement of the earthing system and reporting of the results."
+    },
     "notFound": {
       "title": "Page not found | {{brand}}",
       "description": "The page you are looking for could not be found."

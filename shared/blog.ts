@@ -16,6 +16,14 @@ export interface LocalizedText {
   en: string;
 }
 
+/**
+ * İngilizce metni girilmiş mi? Girilmemişse İngilizce adres Türkçe metni gösterir; arama motorlarına ayrı sayfa
+ * olarak bildirilmez, canonical Türkçe adrese verilir.
+ */
+export function hasEnglish(content: LocalizedText): boolean {
+  return content.en.trim() !== '';
+}
+
 export interface PostImage {
   url: string;
   thumbUrl: string;

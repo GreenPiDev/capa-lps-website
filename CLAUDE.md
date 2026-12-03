@@ -25,7 +25,7 @@ React 19, Vite, TypeScript (`strict`), i18next + react-i18next, GSAP + `@gsap/re
 
 ## Risk Ön Değerlendirmesi
 
-- Sayfa `/risk-assessment`, aydınlatma metni `/privacy-notice`. IEC 62305-2 hesabı değildir; öyle sunulmaz.
+- Sayfa `/yildirim-risk-on-degerlendirmesi` (`/en/lightning-risk-pre-assessment`), aydınlatma metni `/aydinlatma-metni` (`/en/privacy-notice`). IEC 62305-2 hesabı değildir; öyle sunulmaz.
 - Soru, doğrulama ve puanlama kuralları `shared/risk.ts` içindedir; arayüz ve `api/` birlikte kullanır. Metinler `risk.json` dosyalarındadır.
 - `api/risk-assessment.ts` (Vercel Function) e-postaları Resend ile gönderir, form verisi saklamaz (yalnızca anonim sayaç artırır). Ortam değişkenleri `.env.example` içindedir.
 - `api/` ve `shared/` içindeki göreli importlar `.js` uzantılı yazılır (Node ESM). `npm run dev` bu API'yi çalıştırmaz (yalnızca blog, panel ve istatistik API'si çalışır).
@@ -45,6 +45,15 @@ React 19, Vite, TypeScript (`strict`), i18next + react-i18next, GSAP + `@gsap/re
 - Sayaçlar Upstash Redis'tedir (REST API, paket yok): gün başına bir hash. Yerelde `STATS_PREFIX=dev`. Ayar yoksa site sayaçsız çalışır.
 - Olay tipleri `shared/stats.ts`, sunucu `server/stats/`, tarayıcı `src/analytics/`. Yeni sayfa `STATS_PAGES` listesine eklenir (eklenmezse tip hatası verir).
 - Risk talepleri `api/risk-assessment.ts` içinde sayılır; il, seviye ve yapı türü birbirine bağlanmadan ayrı sayılır.
+
+## SEO
+
+- Site adresi `SITE.url` (`src/content/site.ts`). Sayfa başı verileri (başlık, açıklama, canonical, hreflang, Open Graph, JSON-LD) tek yerde üretilir: `src/seo/head.ts`. Metinler `meta.<sayfa>` anahtarlarındadır; hizmetlerin menü başlığından ayrıdır.
+- Derlemede `scripts/vite-seo-pages.ts` her sayfa ve dil için ayrı HTML (`dist/about.html` vb.), `404.html`, `app-shell.html`, `sitemap.xml` ve `robots.txt` üretir. Tarayıcıda site içi geçişlerde `applyHead` aynı etiketleri yazar.
+- `vercel.json`: `cleanUrls`, `trailingSlash: false`; tümünü yakalayan rewrite yoktur. Blog yazıları ve panel `app-shell` dosyasına yönlendirilir, eşleşmeyen adres gerçek 404 döner. Yeni sayfa `ROUTES` içine eklenince HTML'i ve site haritası kaydı kendiliğinden üretilir; dinamik yeni adres gerekiyorsa rewrite eklenir.
+- Türkçe adresler Türkçe arama terimleriyle yazılır (`/hizmetler/yildirim-risk-analizi`). Yayındaki bir adres değişirse eskisi `vercel.json` `redirects` listesine kalıcı yönlendirme olarak eklenir; build, yönlendirme hedefi geçerli bir sayfa değilse durur.
+- Blog yazılarının haritası `/sitemap-blog.xml` (`server/sitemap.ts`). İngilizcesi boş yazının İngilizce adresi Türkçeye canonical verir, haritada yalnızca Türkçesi yer alır.
+- `head.ts` ve onun import ettiği dosyalar derleme betiği tarafından Node kurallarıyla denetlenir; göreli importlar uzantılı yazılır.
 
 ## Mobil Uyumluluk
 

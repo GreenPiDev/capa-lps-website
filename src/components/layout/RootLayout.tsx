@@ -8,13 +8,14 @@ import {
   getRouteId,
   getRouteKey,
   isProductKey,
-  isServiceId,
   MAIN_CONTENT_ID,
   PRODUCT_KEYS,
 } from '../../content/navigation';
-import { SITE } from '../../content/site';
 import { getLocaleFromPathname } from '../../i18n/locale';
 import { SmoothScrollProvider } from '../../providers/SmoothScrollProvider';
+import { applyHead } from '../../seo/applyHead';
+import { getNotFoundHead, getRouteHead } from '../../seo/head';
+import { SEO_MESSAGES } from '../../seo/messages';
 import { CustomCursor } from './CustomCursor/CustomCursor';
 import { Footer } from './Footer/Footer';
 import { Header } from './Header/Header';
@@ -41,21 +42,12 @@ export function RootLayout() {
     document.documentElement.lang = locale;
   }, [i18n, locale]);
 
+  // Yazı sayfası başını yazı gelince kendisi yazar (`PostPage`), o ana kadar blog sayfasınınki durur.
   useEffect(() => {
-    let title: string;
-    let description: string;
-    if (isServiceId(routeKey)) {
-      title = `${t(`services.${routeKey}.title`)} | ${SITE.brand}`;
-      description = t(`services.${routeKey}.summary`);
-    } else {
-      // Yazı sayfası başlığı yazı gelince kendisi yazar, o ana kadar blog başlığı durur.
-      const page = routeKey ?? (isPost ? 'blog' : 'notFound');
-      title = t(`meta.${page}.title`, { brand: SITE.brand });
-      description = t(`meta.${page}.description`, { brand: SITE.brand });
-    }
-    document.title = title;
-    document.querySelector('meta[name="description"]')?.setAttribute('content', description);
-  }, [t, routeKey, isPost]);
+    const messages = SEO_MESSAGES[locale];
+    const key = routeKey ?? (isPost ? 'blog' : null);
+    applyHead(key ? getRouteHead(key, locale, messages) : getNotFoundHead(locale, messages));
+  }, [locale, routeKey, isPost]);
 
   // Sayfa veya dil değişince kaydırma tetikleyicileri, yeni yerleşime göre sıralanıp yeniden hesaplanır.
   useEffect(() => {

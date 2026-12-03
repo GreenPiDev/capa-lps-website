@@ -1,9 +1,37 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/about", "destination": "/hakkimizda", "permanent": true },
+    { "source": "/services", "destination": "/hizmetler", "permanent": true },
+    { "source": "/services/lightning-protection-systems", "destination": "/hizmetler/yildirimdan-korunma-sistemleri", "permanent": true },
+    { "source": "/services/risk-analysis", "destination": "/hizmetler/yildirim-risk-analizi", "permanent": true },
+    { "source": "/services/technical-design", "destination": "/hizmetler/yildirimdan-korunma-projesi", "permanent": true },
+    { "source": "/services/earthing-systems", "destination": "/hizmetler/topraklama-sistemleri", "permanent": true },
+    { "source": "/services/surge-protection", "destination": "/hizmetler/parafudr-asiri-gerilim-korumasi", "permanent": true },
+    { "source": "/services/installation-and-inspection", "destination": "/hizmetler/saha-uygulama-ve-kontrol", "permanent": true },
+    { "source": "/services/earthing-measurement", "destination": "/hizmetler/topraklama-olcumu-ve-raporlama", "permanent": true },
+    { "source": "/products", "destination": "/urunler", "permanent": true },
+    { "source": "/products/dehn", "destination": "/urunler/dehn", "permanent": true },
+    { "source": "/products/citel", "destination": "/urunler/citel", "permanent": true },
+    { "source": "/products/aitefuse", "destination": "/urunler/aitefuse", "permanent": true },
+    { "source": "/products/te-connectivity", "destination": "/urunler/te-connectivity", "permanent": true },
+    { "source": "/contact", "destination": "/iletisim", "permanent": true },
+    { "source": "/risk-assessment", "destination": "/yildirim-risk-on-degerlendirmesi", "permanent": true },
+    { "source": "/privacy-notice", "destination": "/aydinlatma-metni", "permanent": true },
+    { "source": "/en/services/risk-analysis", "destination": "/en/services/lightning-risk-assessment", "permanent": true },
+    { "source": "/en/services/technical-design", "destination": "/en/services/lightning-protection-design", "permanent": true },
+    { "source": "/en/risk-assessment", "destination": "/en/lightning-risk-pre-assessment", "permanent": true }
+  ],
   "rewrites": [
     { "source": "/api/admin/:path*", "destination": "/api/admin" },
     { "source": "/api/blog/:path*", "destination": "/api/blog" },
-    { "source": "/((?!api/).*)", "destination": "/index.html" }
+    { "source": "/sitemap-blog.xml", "destination": "/api/blog" },
+    { "source": "/blog/:slug", "destination": "/app-shell" },
+    { "source": "/en/blog/:slug", "destination": "/app-shell" },
+    { "source": "/admin-panel", "destination": "/app-shell" },
+    { "source": "/admin-panel/:path*", "destination": "/app-shell" }
   ],
   "headers": [
     {

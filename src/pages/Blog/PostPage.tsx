@@ -7,8 +7,10 @@ import { ScrollTrigger } from '../../animations/gsap';
 import { BackdropImage } from '../../components/ui/BackdropImage';
 import { Button } from '../../components/ui/Button';
 import { ROUTES } from '../../content/navigation';
-import { SITE } from '../../content/site';
 import { getLocaleFromPathname } from '../../i18n/locale';
+import { applyHead } from '../../seo/applyHead';
+import { getNotFoundHead, getPostHead } from '../../seo/head';
+import { SEO_MESSAGES } from '../../seo/messages';
 import { NotFoundPage } from '../NotFound/NotFoundPage';
 import { usePost } from './blogApi';
 import { formatDate, localized } from './format';
@@ -28,13 +30,12 @@ function PostPage({ slug }: { slug: string }) {
   const post = usePost(slug);
   const data = post.status === 'ready' ? post.data : null;
 
+  const isNotFound = post.status === 'notFound';
   useEffect(() => {
-    if (data) {
-      document.title = `${localized(data.title, locale)} | ${SITE.brand}`;
-      document.querySelector('meta[name="description"]')?.setAttribute('content', localized(data.excerpt, locale));
-    }
+    if (data) applyHead(getPostHead(data, locale, SEO_MESSAGES[locale]));
+    else if (isNotFound) applyHead(getNotFoundHead(locale, SEO_MESSAGES[locale]));
     ScrollTrigger.refresh();
-  }, [data, locale]);
+  }, [data, isNotFound, locale]);
 
   // Yalnızca gerçekten açılan yazı sayılır, bulunamayan adres sayılmaz.
   const isLoaded = data !== null;
@@ -42,7 +43,7 @@ function PostPage({ slug }: { slug: string }) {
     if (isLoaded) trackView(`${POST_PAGE_PREFIX}${slug}`, locale);
   }, [isLoaded, slug, locale]);
 
-  if (post.status === 'notFound') return <NotFoundPage />;
+  if (isNotFound) return <NotFoundPage />;
 
   const title = data ? localized(data.title, locale) : '';
 
