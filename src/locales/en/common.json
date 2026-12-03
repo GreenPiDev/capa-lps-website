@@ -30,80 +30,80 @@
   },
   "meta": {
     "home": {
-      "title": "{{brand}} | Lightning Protection Systems",
-      "description": "{{brand}} delivers lightning protection solutions from risk analysis and design to material supply, installation and inspection reporting."
+      "title": "Lightning Protection, Earthing and SPD | {{brand}}",
+      "description": "IEC 62305 lightning risk assessment, lightning protection design, earthing and surge protection. From material supply to installation and inspection."
     },
     "about": {
-      "title": "About | {{brand}}",
-      "description": "{{brand}} and its approach to lightning protection."
+      "title": "About Us | {{brand}}",
+      "description": "{{brand}} is a lightning protection company that delivers risk assessment, design, material supply and installation as one process, based on IEC 62305."
     },
     "services": {
-      "title": "Services | {{brand}}",
-      "description": "Risk analysis, technical design, earthing and surge protection services."
+      "title": "Lightning Protection and Earthing Services | {{brand}}",
+      "description": "Lightning risk assessment, lightning protection design, earthing, surge protection, installation and earthing measurement services. Contact us for a quote."
     },
     "products": {
-      "title": "Products | {{brand}}",
-      "description": "{{brand}} catalogue of lightning protection and earthing materials."
+      "title": "Lightning Protection and Earthing Materials | {{brand}}",
+      "description": "External lightning protection, earthing and exothermic welding materials, plus DEHN and CITEL surge protection. Browse the catalogue and request a quote."
     },
     "productsDehn": {
       "title": "DEHN Surge and Lightning Protection Products | {{brand}}",
-      "description": "DEHN Surge and Lightning Protection Products: product catalogues from {{brand}}."
+      "description": "DEHN surge protection, lightning protection and earthing product catalogues. Contact {{brand}} for supply and quotes."
     },
     "productsCitel": {
-      "title": "CITEL Surge Protection Products | {{brand}}",
-      "description": "CITEL Surge Protection Products: product catalogues from {{brand}}."
+      "title": "CITEL Surge Protection Devices | {{brand}}",
+      "description": "CITEL surge protection device catalogues. Choose the right product for your application; contact {{brand}} for supply and quotes."
     },
     "productsAitefuse": {
       "title": "AITEFUSE Fuse Products | {{brand}}",
-      "description": "AITEFUSE Fuse Products: product catalogues from {{brand}}."
+      "description": "AITEFUSE fuse product family. Contact {{brand}} for supply and quotes."
     },
     "productsTe": {
       "title": "TE Connectivity Products | {{brand}}",
-      "description": "TE Connectivity Products: product catalogues from {{brand}}."
+      "description": "TE Connectivity product family. Contact {{brand}} for supply and quotes."
     },
     "blog": {
-      "title": "Blog | {{brand}}",
-      "description": "{{brand}} blog: articles and updates on lightning protection."
+      "title": "Lightning Protection and Earthing Blog | {{brand}}",
+      "description": "Technical articles and updates on lightning protection, IEC 62305, earthing and surge protection."
     },
     "contact": {
-      "title": "Contact | {{brand}}",
-      "description": "Get in touch with {{brand}}."
+      "title": "Contact and Quote Request | {{brand}}",
+      "description": "Contact {{brand}} about lightning protection, earthing and surge protection, and request a quote for your project. Kartal, Istanbul, Türkiye."
     },
     "assessment": {
-      "title": "Create Lightning Risk Report | {{brand}}",
-      "description": "See the lightning risk priority of your structure in a few questions and receive the report by email."
+      "title": "Free Lightning Risk Pre-Assessment | {{brand}}",
+      "description": "Answer a few questions for a lightning risk pre-assessment of your structure and get the result by email. For a detailed study, see our risk assessment."
     },
     "privacy": {
       "title": "Privacy Notice | {{brand}}",
       "description": "Notice on the processing of personal data."
     },
     "system": {
-      "title": "Lightning protection systems | {{brand}}",
-      "description": "External and internal lightning protection handled as one system."
+      "title": "External and Internal Lightning Protection | {{brand}}",
+      "description": "External and internal lightning protection with air termination, down conductors, earthing and SPDs: a complete system approach based on IEC 62305."
     },
     "risk": {
-      "title": "IEC 62305 risk analysis | {{brand}}",
-      "description": "Assess the lightning risk specific to your structure and determine the required protection measures with a standards-based analysis."
+      "title": "IEC 62305-2 Lightning Risk Assessment | {{brand}}",
+      "description": "Lightning risk assessment and reporting to IEC 62305-2:2024. Determine the protection your structure needs with a standards-based analysis. Get a quote."
     },
     "project": {
-      "title": "Technical design | {{brand}}",
-      "description": "A layout suited to your geometry and site conditions using the rolling sphere, protection angle or mesh method."
+      "title": "IEC 62305 Lightning Protection Design | {{brand}}",
+      "description": "Lightning protection design to IEC 62305 using rolling sphere, protective angle and mesh methods; air termination, down conductors and earthing together."
     },
     "earthing": {
-      "title": "Earthing systems | {{brand}}",
-      "description": "Supply of materials such as copper conductors, equipotential busbars, exothermic welding equipment and galvanised strip."
+      "title": "Earthing Systems and Materials | {{brand}}",
+      "description": "Earthing solutions for your structure and project with copper conductors, galvanised strip, equipotential bars and exothermic welding equipment."
     },
     "spd": {
-      "title": "Surge protection (SPD) | {{brand}}",
-      "description": "Coordinated protection of the right type for your sensitive equipment against voltage surges."
+      "title": "Surge Protection Devices (SPD) | {{brand}}",
+      "description": "Coordinated surge protection for sensitive equipment with Type 1, Type 2 and Type 3 SPDs chosen for each application. Contact us for a quote."
     },
     "field": {
-      "title": "Installation and inspection | {{brand}}",
-      "description": "Installation of the designed system on site and checks after installation."
+      "title": "Lightning Protection Installation and Inspection | {{brand}}",
+      "description": "On-site installation of lightning protection systems in line with the design, followed by post-installation inspection, from site preparation to handover."
     },
     "measurement": {
-      "title": "Earthing measurement and reporting | {{brand}}",
-      "description": "Periodic measurement of the earthing system and reporting of the results."
+      "title": "Earthing Measurement and Reporting | {{brand}}",
+      "description": "Measurement, evaluation and reporting of earthing and lightning protection systems. Monitor your system's condition with regular testing. Request a quote."
     },
     "notFound": {
       "title": "Page not found | {{brand}}",

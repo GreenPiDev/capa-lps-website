@@ -30,80 +30,80 @@
   },
   "meta": {
     "home": {
-      "title": "{{brand}} | Yıldırımdan Korunma Sistemleri",
-      "description": "{{brand}}; risk analizinden projeye, malzeme tedarikinden montaja ve kontrol raporlamasına kadar yıldırımdan korunma çözümleri sunar."
+      "title": "Yıldırımdan Korunma, Topraklama ve Parafudr | {{brand}}",
+      "description": "IEC 62305 risk analizi, yıldırımdan korunma projesi, topraklama ve parafudr çözümleri. Malzeme tedarikinden montaja ve kontrole kadar {{brand}}."
     },
     "about": {
       "title": "Hakkımızda | {{brand}}",
-      "description": "{{brand}} ve yıldırımdan korunma alanındaki çalışma yaklaşımı."
+      "description": "{{brand}}, IEC 62305 standartlarını esas alarak risk analizi, proje, malzeme tedariki ve saha uygulamasını bütüncül yürüten yıldırımdan korunma firmasıdır."
     },
     "services": {
-      "title": "Hizmetler | {{brand}}",
-      "description": "Risk analizi, teknik projelendirme, topraklama ve aşırı gerilim koruması hizmetleri."
+      "title": "Yıldırımdan Korunma ve Topraklama Hizmetleri | {{brand}}",
+      "description": "Yıldırım risk analizi, yıldırımdan korunma projesi, topraklama, parafudr, saha uygulama ve topraklama ölçümü hizmetleri. Teklif için bize ulaşın."
     },
     "products": {
-      "title": "Ürünler | {{brand}}",
-      "description": "{{brand}} yıldırımdan korunma ve topraklama malzemeleri kataloğu."
+      "title": "Yıldırımdan Korunma ve Topraklama Malzemeleri | {{brand}}",
+      "description": "Dış yıldırımlık, topraklama ve termokaynak malzemeleri ile DEHN ve CITEL parafudr ürünleri. Kataloğu inceleyin, ürün koduyla teklif isteyin."
     },
     "productsDehn": {
-      "title": "DEHN YILDIRIMDAN KORUNMA ve PARAFUDR SİSTEMLERİ | {{brand}}",
-      "description": "DEHN YILDIRIMDAN KORUNMA ve PARAFUDR SİSTEMLERİ: {{brand}} ürün katalogları."
+      "title": "DEHN Parafudr ve Yıldırımdan Korunma Ürünleri | {{brand}}",
+      "description": "DEHN aşırı gerilim koruma (parafudr), yıldırımdan korunma ve topraklama ürün katalogları. Ürün temini ve teklif için {{brand}} ile iletişime geçin."
     },
     "productsCitel": {
-      "title": "CITEL PARAFUDR SİSTEMLERİ | {{brand}}",
-      "description": "CITEL PARAFUDR SİSTEMLERİ: {{brand}} ürün katalogları."
+      "title": "CITEL Parafudr ve Aşırı Gerilim Koruma Ürünleri | {{brand}}",
+      "description": "CITEL parafudr ve aşırı gerilim koruma ürün katalogları. Kullanım alanınıza uygun ürünü seçin; temin ve teklif için {{brand}} ile iletişime geçin."
     },
     "productsAitefuse": {
       "title": "AITEFUSE Sigorta Ürünleri | {{brand}}",
-      "description": "AITEFUSE Sigorta Ürünleri: {{brand}} ürün katalogları."
+      "description": "AITEFUSE sigorta ürün ailesi. Ürün temini ve teklif için {{brand}} ile iletişime geçin."
     },
     "productsTe": {
       "title": "TE Connectivity Ürünleri | {{brand}}",
-      "description": "TE Connectivity Ürünleri: {{brand}} ürün katalogları."
+      "description": "TE Connectivity ürün ailesi. Ürün temini ve teklif için {{brand}} ile iletişime geçin."
     },
     "blog": {
-      "title": "Blog | {{brand}}",
-      "description": "{{brand}} blogu: yıldırımdan korunma üzerine yazılar ve güncel paylaşımlar."
+      "title": "Yıldırımdan Korunma ve Topraklama Blogu | {{brand}}",
+      "description": "Yıldırımdan korunma, IEC 62305, topraklama ve parafudr üzerine teknik yazılar ve güncel paylaşımlar."
     },
     "contact": {
-      "title": "İletişim | {{brand}}",
-      "description": "{{brand}} ile iletişime geçin."
+      "title": "İletişim ve Teklif Talebi | {{brand}}",
+      "description": "Yıldırımdan korunma, topraklama ve parafudr ihtiyaçlarınız için {{brand}} ile iletişime geçin, projeniz için teklif isteyin. Kartal, İstanbul."
     },
     "assessment": {
-      "title": "Yıldırım Risk Raporu Oluştur | {{brand}}",
-      "description": "Yapınızın yıldırım risk önceliğini birkaç soruda görün, raporunuzu e-postanıza alın."
+      "title": "Ücretsiz Yıldırım Risk Ön Değerlendirmesi | {{brand}}",
+      "description": "Birkaç soruyla yapınızın yıldırım riski için ön değerlendirme yapın, sonucu e-postanıza alın. Ayrıntılı analiz için risk analizi hizmetimize başvurun."
     },
     "privacy": {
       "title": "Aydınlatma Metni | {{brand}}",
       "description": "Kişisel verilerin işlenmesine ilişkin aydınlatma metni."
     },
     "system": {
-      "title": "Yıldırımdan korunma sistemleri | {{brand}}",
-      "description": "Dış ve iç yıldırımlık çözümleri, tek bir sistem yaklaşımıyla ele alınır."
+      "title": "Dış ve İç Yıldırımdan Korunma Sistemleri | {{brand}}",
+      "description": "Yakalama sistemi, iniş iletkenleri, topraklama ve SPD ile dış ve iç yıldırımdan korunma; IEC 62305'e dayalı bütüncül sistem yaklaşımı. Teklif alın."
     },
     "risk": {
-      "title": "IEC 62305 risk analizi | {{brand}}",
-      "description": "Yapınıza özel yıldırım riskini değerlendirin; gerekli koruma önlemlerini standart temelli analizle belirleyin."
+      "title": "IEC 62305-2 Yıldırım Risk Analizi ve Raporlama | {{brand}}",
+      "description": "IEC 62305-2:2024 kapsamında yıldırım risk analizi ve raporlama. Yapınıza özel koruma ihtiyacını standart temelli analizle belirleyin, teklif alın."
     },
     "project": {
-      "title": "Teknik projelendirme | {{brand}}",
-      "description": "Yuvarlanan küre, koruma açısı veya mesh yöntemiyle, yapınızın geometrisine ve saha koşullarına uygun yerleşim."
+      "title": "TS EN 62305 Yıldırımdan Korunma Projesi | {{brand}}",
+      "description": "Yuvarlanan küre, koruma açısı ve mesh metotlarıyla TS EN 62305'e uygun yıldırımdan korunma projesi; yakalama, iniş ve topraklama birlikte tasarlanır."
     },
     "earthing": {
-      "title": "Topraklama sistemleri | {{brand}}",
-      "description": "Bakır iletkenler, eşpotansiyel baralar, termokaynak ekipmanları ve galvaniz şerit gibi malzemelerin tedariki."
+      "title": "Topraklama Sistemleri ve Malzemeleri | {{brand}}",
+      "description": "Bakır iletken, galvaniz şerit, eşpotansiyel bara ve termokaynak ekipmanlarıyla yapınıza ve projenize uygun topraklama çözümleri. Teklif alın."
     },
     "spd": {
-      "title": "Aşırı gerilim koruması (SPD) | {{brand}}",
-      "description": "Ani gerilim darbelerine karşı hassas cihazlarınız için tipe uygun, koordineli koruma."
+      "title": "Parafudr ve Aşırı Gerilim Koruması (SPD) | {{brand}}",
+      "description": "Tip 1, Tip 2 ve Tip 3 parafudrlarla (SPD) hassas cihazlarınız için tipe uygun, koordineli aşırı gerilim koruması. Ürün seçimi ve teklif için ulaşın."
     },
     "field": {
-      "title": "Saha uygulama ve kontrol | {{brand}}",
-      "description": "Projelendirilen sistemin sahada montajı ve kurulum sonrası kontrolleri."
+      "title": "Yıldırımlık Montajı ve Saha Kontrolü | {{brand}}",
+      "description": "Yıldırımdan korunma sisteminin projeye uygun saha montajı ve kurulum sonrası kontrolü. Saha hazırlığından teslime kadar süreç tek elden yürütülür."
     },
     "measurement": {
-      "title": "Topraklama ölçüm ve raporlama | {{brand}}",
-      "description": "Topraklama sisteminin periyodik ölçümü ve sonuçların raporlanması."
+      "title": "Topraklama Ölçümü ve Raporlama | {{brand}}",
+      "description": "Topraklama ve yıldırımdan korunma sisteminin ölçümü, değerlendirilmesi ve raporlanması. Sisteminizin durumunu düzenli ölçümle izleyin, teklif alın."
     },
     "notFound": {
       "title": "Sayfa bulunamadı | {{brand}}",
