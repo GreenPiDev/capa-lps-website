@@ -20,6 +20,7 @@ import { Footer } from './Footer/Footer';
 import { Header } from './Header/Header';
 import { PageTransition } from './PageTransition/PageTransition';
 import { Preloader } from './Preloader/Preloader';
+import { WhatsAppButton } from './WhatsAppButton/WhatsAppButton';
 import styles from './RootLayout.module.css';
 
 export function RootLayout() {
@@ -87,6 +88,7 @@ export function RootLayout() {
         <Outlet key={i18n.language} />
       </main>
       <Footer />
+      <WhatsAppButton />
       <PageTransition />
       <Preloader />
       <CustomCursor />

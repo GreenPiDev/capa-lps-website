@@ -8,8 +8,12 @@ export const STATS_PAGES = [
 ] as const;
 export type StatsPage = (typeof STATS_PAGES)[number];
 
-export const CONTACT_CHANNELS = ['phone', 'email'] as const;
+export const CONTACT_CHANNELS = ['phone', 'email', 'whatsapp'] as const;
 export type ContactChannel = (typeof CONTACT_CHANNELS)[number];
+
+export function isContactChannel(value: string): value is ContactChannel {
+  return (CONTACT_CHANNELS as readonly string[]).includes(value);
+}
 
 export const POST_PAGE_PREFIX = 'post:';
 export const SLUG_PATTERN = /^[a-z0-9-]{1,120}$/;

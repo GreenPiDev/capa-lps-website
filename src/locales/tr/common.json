@@ -583,5 +583,9 @@
       "wireless": "HABERLEŞME KULELERİ VE TELSİZ SİSTEMLERİ İÇİN PARAFUDR SİSTEMLERİ",
       "dac-us": "YENİ DAC SERİSİ PARAFUDR SİSTEMLERİ"
     }
+  },
+  "whatsapp": {
+    "label": "WhatsApp üzerinden yazın (yeni sekmede açılır)",
+    "message": "Merhaba, web sitenizden ulaşıyorum. Yıldırımdan korunma sistemleri hakkında bilgi almak istiyorum."
   }
 }

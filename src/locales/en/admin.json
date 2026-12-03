@@ -124,7 +124,8 @@
     },
     "channels": {
       "phone": "Phone",
-      "email": "Email"
+      "email": "Email",
+      "whatsapp": "WhatsApp"
     },
     "showAll": "Show all ({{total}})",
     "showLess": "Show less"

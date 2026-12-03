@@ -6,6 +6,8 @@
   --color-cyan: #00d9ff;
   --color-mist: #b8c5d6;
   --color-white: #f8faff;
+  /* Paletin tek istisnası: yalnızca WhatsApp düğmesinin zemininde kullanılır (marka tanınırlığı, kullanıcı kararı). */
+  --color-whatsapp: #25d366;
 
   --font-sans: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
 
@@ -29,6 +31,8 @@
 
   --z-header: 30;
   --z-menu: 20;
+  /* Sabit WhatsApp düğmesi; açılan mobil menünün altında kalır. */
+  --z-floating: 10;
   --z-skip-link: 40;
   --z-page-transition: 50;
   --z-preloader: 60;

@@ -583,5 +583,9 @@
       "wireless": "SPDs for Wireless Installations",
       "dac-us": "New DAC® US Series"
     }
+  },
+  "whatsapp": {
+    "label": "Message us on WhatsApp (opens in a new tab)",
+    "message": "Hello, I'm reaching out from your website. I'd like to learn more about lightning protection systems."
   }
 }

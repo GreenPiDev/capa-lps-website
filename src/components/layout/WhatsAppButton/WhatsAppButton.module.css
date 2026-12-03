@@ -1,0 +1,96 @@
+/*
+ * Sağ kenarın ortasına yapışan, köşeleri yuvarlatılmış eşkenar yamuk: uzun taban ekran kenarında, kısa taban içeride.
+ * Zemin WhatsApp yeşilidir (paletin istisnası), simge beyazdır (kullanıcı kararı).
+ * Bağlantı dokunma alanıdır (en az 44 px); görünen biçim içteki `shape`'in `clip-path` yoludur.
+ * Yollar sabit ölçülüdür (köşe yarıçapı 8 px); ölçü değişirse yeniden hesaplanır. Üzerine gelinen hâl aynı
+ * komut sırasını kullandığı için yamuk dışarı doğru akıcı biçimde uzar.
+ * Gölge, `clip-path` kırptığı için `box-shadow` yerine bağlantıdaki `drop-shadow` ile verilir.
+ */
+.button {
+  position: fixed;
+  top: 50%;
+  right: env(safe-area-inset-right);
+  z-index: var(--z-floating);
+  width: 44px;
+  height: 104px;
+  translate: 0 -50%;
+  filter: drop-shadow(0 4px 12px color-mix(in srgb, var(--color-night) 45%, transparent));
+}
+
+.shape {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  /* Simge, yamuğun görünen 40 px'lik kısmında ortalanır. */
+  padding-left: 4px;
+  background: var(--color-whatsapp);
+  color: var(--color-white);
+  /* 40×104, kısa taban üstten ve alttan 18 px içeride. */
+  clip-path: path(
+    'M 11.3 14.72 L 36.7 3.28 Q 44 0 44 8 L 44 96 Q 44 104 36.7 100.72 L 11.3 89.28 Q 4 86 4 78 L 4 26 Q 4 18 11.3 14.72 Z'
+  );
+  transition: clip-path var(--duration-fast) var(--ease-out);
+}
+
+.icon {
+  width: 24px;
+  height: 24px;
+  fill: currentColor;
+}
+
+/* `clip-path` halkayı da kırpacağı için odak halkası yamuğa değil bağlantının çevresine çizilir. */
+.button:focus-visible {
+  outline: 2px solid var(--color-cyan);
+  outline-offset: 2px;
+}
+
+/* Fareyle üzerine gelince yamuk biraz dışarı uzar (44×104). */
+@media (hover: hover) and (pointer: fine) {
+  .button:hover .shape {
+    clip-path: path(
+      'M 7.4 14.97 L 36.6 3.03 Q 44 0 44 8 L 44 96 Q 44 104 36.6 100.97 L 7.4 89.03 Q 0 86 0 78 L 0 26 Q 0 18 7.4 14.97 Z'
+    );
+  }
+}
+
+@media (min-width: 900px) {
+  .button {
+    width: 52px;
+    height: 120px;
+  }
+
+  .shape {
+    padding-left: 8px;
+    /* 44×120, kısa taban üstten ve alttan 20 px içeride. */
+    clip-path: path(
+      'M 15.28 16.69 L 44.72 3.31 Q 52 0 52 8 L 52 112 Q 52 120 44.72 116.69 L 15.28 103.31 Q 8 100 8 92 L 8 28 Q 8 20 15.28 16.69 Z'
+    );
+  }
+
+  .icon {
+    width: 26px;
+    height: 26px;
+  }
+
+  /* 52×120 */
+  @media (hover: hover) and (pointer: fine) {
+    .button:hover .shape {
+      clip-path: path(
+        'M 7.47 17.13 L 44.53 2.87 Q 52 0 52 8 L 52 112 Q 52 120 44.53 117.13 L 7.47 102.87 Q 0 100 0 92 L 0 28 Q 0 20 7.47 17.13 Z'
+      );
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shape {
+    transition: none;
+  }
+}
+
+@media print {
+  .button {
+    display: none;
+  }
+}

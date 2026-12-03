@@ -124,7 +124,8 @@
     },
     "channels": {
       "phone": "Telefon",
-      "email": "E-posta"
+      "email": "E-posta",
+      "whatsapp": "WhatsApp"
     },
     "showAll": "Tümünü göster ({{total}})",
     "showLess": "Daha az göster"

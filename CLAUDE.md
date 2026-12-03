@@ -63,7 +63,7 @@ Site tam mobil uyumlu (full responsive) olmak zorundadır. Bu kural her bölüm 
 - Koda gömülü statik metin yoktur. `alt`, `aria-label` dahil her metin `src/locales/<dil>/` dosyalarından gelir.
 - Diller Türkçe (`/`) ve İngilizce (`/en`); dilin tek kaynağı adrestir. Anahtarlar `tr` ile birebir aynı olur (`npm run i18n:check`). Sayfa adresleri `src/content/navigation.ts` içindedir.
 - Dile bağlı olmayan marka verileri (marka adı, logo) `src/content/site.ts` içinde tutulur.
-- İletişim bilgileri (e-posta, telefon, adres) yalnızca `src/content/contact.ts` içinden kullanılır.
+- İletişim bilgileri (e-posta, telefon, WhatsApp, adres) yalnızca `src/content/contact.ts` içinden kullanılır.
 - Hizmet metinleri `services.<id>` altındadır; `system`, `field`, `measurement` taslaktır ve firma onayı bekler.
 - Giriş animasyonları yükleme ekranı ve perde kalkınca başlar (`src/animations/pageGate.ts`).
 - GSAP, React içinde `useGSAP` ve `scope` ile yazılır. Eklentiler `src/animations/gsap.ts` içinden import edilir.
@@ -82,6 +82,7 @@ Projede **yalnızca** aşağıdaki altı renk kullanılır. Yeni renk, ara ton v
 | Kırık beyaz | `#F8FAFF` | Mavimsi beyaz |
 
 - Renkler koda HEX olarak yazılmaz, `src/styles/tokens.css` içindeki token'lardan kullanılır: `--color-night`, `--color-navy`, `--color-blue`, `--color-cyan`, `--color-mist`, `--color-white`.
+- Tek istisna WhatsApp yeşilidir (`#25D366`, `--color-whatsapp`): yalnızca sabit WhatsApp düğmesinin zemininde kullanılır (kullanıcı kararı). Üzerindeki simge beyazdır (kontrast kuralının bilinçli istisnası, kullanıcı kararı).
 - Saydamlık gerekirse aynı rengin alfa değerli hâli kullanılır (ör. `color-mix(in srgb, var(--color-blue) 40%, transparent)`), yeni bir renk sayılmaz.
 
 ### Kontrast (WCAG 2.2 AA)

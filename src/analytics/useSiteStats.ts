@@ -13,6 +13,8 @@ function trackLinkClick(event: MouseEvent): void {
   // E-posta bağlantısı konu satırı alabildiği için başlangıcı karşılaştırılır.
   if (href.startsWith(CONTACT.email.href)) return sendStat({ type: 'contact', channel: 'email' });
   if (href === CONTACT.phone.href) return sendStat({ type: 'contact', channel: 'phone' });
+  // WhatsApp bağlantısı hazır mesaj alabildiği için başlangıcı karşılaştırılır.
+  if (href.startsWith(CONTACT.whatsapp.href)) return sendStat({ type: 'contact', channel: 'whatsapp' });
   const pdf = CATALOG_PDF.exec(href);
   if (pdf) sendStat({ type: 'download', id: pdf[1] });
 }

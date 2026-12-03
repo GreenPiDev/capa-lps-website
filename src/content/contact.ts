@@ -10,9 +10,16 @@ export const CONTACT = {
     ],
   },
   website: { display: 'www.capalps.com', href: 'https://www.capalps.com' },
+  // Numara ülke koduyla, `+` ve boşluk olmadan yazılır.
+  whatsapp: { href: 'https://wa.me/905323897441' },
 } as const;
 
 /** Konu satırı hazır e-posta bağlantısı. */
 export function mailtoWithSubject(subject: string): string {
   return `${CONTACT.email.href}?subject=${encodeURIComponent(subject)}`;
+}
+
+/** Mesaj kutusu hazır metinle dolu WhatsApp sohbet bağlantısı. */
+export function whatsappWithText(text: string): string {
+  return `${CONTACT.whatsapp.href}?text=${encodeURIComponent(text)}`;
 }

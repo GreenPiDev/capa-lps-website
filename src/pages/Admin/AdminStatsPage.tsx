@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { LEVELS, optionsOf } from '../../../shared/risk';
-import { STATS_RANGES, type StatsCount, type StatsRange, type StatsReport } from '../../../shared/stats';
+import { isContactChannel, STATS_RANGES, type StatsCount, type StatsRange, type StatsReport } from '../../../shared/stats';
 import { Button } from '../../components/ui/Button';
 import { BRAND_NAMES } from '../../content/catalog';
 import { CITEL_SHELF } from '../../content/citel';
@@ -101,7 +101,7 @@ export function AdminStatsPage() {
       items: [
         {
           id: 'contacts' as const,
-          rows: rows(report.contacts, (id) => t(id === 'phone' ? 'stats.channels.phone' : 'stats.channels.email')),
+          rows: rows(report.contacts, (id) => (isContactChannel(id) ? t(`stats.channels.${id}`) : id)),
         },
         { id: 'catalogs' as const, rows: rows(report.catalogs, catalogLabel) },
         { id: 'downloads' as const, rows: rows(report.downloads, downloadLabel) },
