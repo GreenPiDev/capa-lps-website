@@ -28,6 +28,7 @@
     { "source": "/api/admin/:path*", "destination": "/api/admin" },
     { "source": "/api/blog/:path*", "destination": "/api/blog" },
     { "source": "/sitemap-blog.xml", "destination": "/api/blog" },
+    { "source": "/catalog/:path*", "destination": "/api/catalog" },
     { "source": "/blog/:slug", "destination": "/app-shell" },
     { "source": "/en/blog/:slug", "destination": "/app-shell" },
     { "source": "/admin-panel", "destination": "/app-shell" },

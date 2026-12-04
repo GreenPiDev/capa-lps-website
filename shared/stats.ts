@@ -17,7 +17,7 @@ export function isContactChannel(value: string): value is ContactChannel {
 
 export const POST_PAGE_PREFIX = 'post:';
 export const SLUG_PATTERN = /^[a-z0-9-]{1,120}$/;
-/** İndirilen PDF'in `public/catalog/` altındaki uzantısız yolu, ör. `citel/data-centers`. */
+/** İndirilen PDF'in `/catalog/` altındaki uzantısız yolu, ör. `citel/data-centers`. */
 export const DOWNLOAD_PATTERN = /^[a-z0-9-]{1,40}\/[a-z0-9-]{1,100}$/;
 
 /** Tarayıcının `POST /api/stats` ile gönderdiği olaylar. Risk talepleri sunucuda sayılır. */

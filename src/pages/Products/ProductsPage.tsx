@@ -73,7 +73,7 @@ export function ProductsPage({ tab }: { tab: ProductKey }) {
     <ul className={styles.downloads}>
       {catalog?.downloads.map((pdf, index) => (
         <li key={pdf.language}>
-          <Button variant={index === 0 ? 'primary' : 'ghost'} href={pdf.href} download={pdf.fileName}>
+          <Button variant={index === 0 ? 'primary' : 'ghost'} href={`${pdf.href}?name=${pdf.fileName}`} download={pdf.fileName}>
             <svg className={styles.icon} viewBox="0 0 24 24" aria-hidden="true">
               <path d="M12 4v11m0 0-5-5m5 5 5-5M5 20h14" />
             </svg>

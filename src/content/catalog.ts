@@ -37,7 +37,7 @@ export const BRAND_NAMES: Record<ProductKey, string> = {
 
 const A4 = { width: 1055, height: 1491 };
 
-// Katalog dosyaları `public/catalog/` altındadır; sayfa görselleri `<klasör>/<sayfa>-<boyut>.webp` adıyla durur.
+// Katalog dosyaları R2'dedir, `/catalog/` adresinden sunulur (`server/catalog.ts`); sayfa görselleri `<klasör>/<sayfa>-<boyut>.webp` adıyla durur.
 export function pageImages(folder: string, { width, height } = A4): Pick<Catalog, 'pageSize' | 'pageImage'> {
   return {
     pageSize: { width, height },

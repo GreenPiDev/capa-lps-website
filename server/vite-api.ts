@@ -7,7 +7,7 @@ import type { Plugin, ViteDevServer } from 'vite';
  * Ortam değişkenleri `vite.config.ts` içinde `.env.local` dosyasından `process.env`'e aktarılır.
  */
 // `server/api.ts` ve `vercel.json` içindeki yollarla aynı tutulur.
-const API_PREFIXES = ['/api/admin', '/api/blog', '/api/stats', '/sitemap-blog.xml'];
+const API_PREFIXES = ['/api/admin', '/api/blog', '/api/stats', '/sitemap-blog.xml', '/catalog'];
 const HANDLER_MODULE = '/server/api.ts';
 
 type HandlerModule = {

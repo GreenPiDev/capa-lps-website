@@ -5,7 +5,8 @@ import type { RouteKey } from '../content/navigation';
 import type { Locale } from '../i18n/locale';
 import { sendStat, trackView } from './stats';
 
-const CATALOG_PDF = /^\/catalog\/([a-z0-9-]+\/[a-z0-9-]+)\.pdf$/;
+// İndirme bağlantısı dosya adını `?name=` ile taşır (`server/catalog.ts`).
+const CATALOG_PDF = /^\/catalog\/([a-z0-9-]+\/[a-z0-9-]+)\.pdf(?:\?|$)/;
 
 function trackLinkClick(event: MouseEvent): void {
   const href = (event.target as Element | null)?.closest?.('a[href]')?.getAttribute('href');

@@ -28,7 +28,7 @@ React 19, Vite, TypeScript (`strict`), i18next + react-i18next, GSAP + `@gsap/re
 - Sayfa `/yildirim-risk-on-degerlendirmesi` (`/en/lightning-risk-pre-assessment`), aydınlatma metni `/aydinlatma-metni` (`/en/privacy-notice`). IEC 62305-2 hesabı değildir; öyle sunulmaz.
 - Soru, doğrulama ve puanlama kuralları `shared/risk.ts` içindedir; arayüz ve `api/` birlikte kullanır. Metinler `risk.json` dosyalarındadır.
 - `api/risk-assessment.ts` (Vercel Function) e-postaları Resend ile gönderir, form verisi saklamaz (yalnızca anonim sayaç artırır). Ortam değişkenleri `.env.example` içindedir.
-- `api/` ve `shared/` içindeki göreli importlar `.js` uzantılı yazılır (Node ESM). `npm run dev` bu API'yi çalıştırmaz (yalnızca blog, panel ve istatistik API'si çalışır).
+- `api/` ve `shared/` içindeki göreli importlar `.js` uzantılı yazılır (Node ESM). `npm run dev` bu API'yi çalıştırmaz (yalnızca blog, panel, katalog ve istatistik API'si çalışır).
 - E-posta şablonu CSS değişkeni kullanamadığı için palet HEX değerleri `api/_lib/emails.ts` içinde tekrarlanır.
 
 ## Blog ve Yönetim Paneli
@@ -38,6 +38,12 @@ React 19, Vite, TypeScript (`strict`), i18next + react-i18next, GSAP + `@gsap/re
 - Giriş bilgisi ortam değişkenlerindedir (`ADMIN_*`, `R2_*`; `.env.example`), şifre yalnızca scrypt özeti olarak tutulur (`scripts/admin-password-hash.mjs`). Şifre koda veya belgeye yazılmaz.
 - Panel dashboard düzenindedir (solda menü, `AdminShell`); genişletilecektir. Yeni bölüm `src/content/adminNavigation.ts` üzerinden eklenir. İki dilli alanlar `LocaleTabs` sekmeleriyle girilir.
 - Yazı adresi `/blog/<slug>` (`/en/blog/<slug>`); slug Türkçe başlıktan bir kez üretilir. İngilizce boşsa Türkçe metin görünür.
+
+## Katalog Dosyaları
+
+- PDF'ler ve sayfa görselleri repoda değil, R2'de `catalog/` altındadır (önek uygulanmaz). Her deploy'un ~170 MB'lık kopyasını Vercel'de saklamamak için böyle yapıldı; dosyalar `public/` altına geri konmaz.
+- Sitedeki adresler aynıdır (`/catalog/...`). `vercel.json` bunları `api/catalog.ts` işlevine yönlendirir; `server/catalog.ts` tarayıcıyı süreli imzalı R2 adresine yönlendirir (302). İmza gün başına sabittir, böylece önbellek çalışır. PDF indirme adı `?name=` ile verilir.
+- Kaynak dosyalar yerelde `CAPA/web-catalog/` içindedir. Yeni veya değişen dosya şöyle yüklenir: `node --env-file=.env.local scripts/upload-catalog.mjs`. Değişen dosyanın adresi aynı kalırsa tarayıcıda en fazla bir gün eski görünebilir.
 
 ## Site İstatistikleri
 

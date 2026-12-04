@@ -126,5 +126,24 @@ export function createStorage(config: StorageConfig) {
       });
       return signed.url;
     },
+
+    /**
+     * Dosyayı okumak için süreli imzalı GET adresi. `datetime` (YYYYMMDDTHHMMSSZ) sabit verilirse aynı aralıktaki
+     * her çağrı aynı adresi üretir. `query`, R2'nin yanıt başlığı parametreleridir (ör. `response-content-disposition`).
+     */
+    async presignGet(
+      key: string,
+      query: Record<string, string>,
+      expiresInSeconds: number,
+      datetime: string,
+    ): Promise<string> {
+      const url = new URL(objectUrl(key));
+      for (const [name, value] of Object.entries(query)) url.searchParams.set(name, value);
+      url.searchParams.set('X-Amz-Expires', String(expiresInSeconds));
+      const signed = await client.sign(new Request(url, { method: 'GET' }), {
+        aws: { signQuery: true, datetime },
+      });
+      return signed.url;
+    },
   };
 }
