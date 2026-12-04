@@ -115,7 +115,8 @@ export function Header() {
           >
             {t('nav.items.contact')}
           </Button>
-          <LanguageSwitch />
+          {/* Dar düzende dil seçici mobil menünün içindedir. */}
+          <LanguageSwitch className={styles.language} />
           <Button
             ref={toggleRef}
             variant="ghost"

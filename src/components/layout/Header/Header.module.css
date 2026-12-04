@@ -293,17 +293,23 @@
   }
 }
 
-.toggle {
+.actions .language {
+  display: none;
+}
+
+/* Menü düğmesi çerçevesizdir; yalnızca ince çizgiler görünür. */
+.actions .toggle {
   position: relative;
+  border-color: transparent;
 }
 
 .toggle span {
   position: absolute;
   top: 50%;
-  left: 14px;
-  right: 14px;
-  height: 2px;
-  margin-top: -1px;
+  left: 10px;
+  right: 10px;
+  height: 1px;
+  margin-top: -0.5px;
   background: var(--color-white);
   transition: transform var(--duration-base) var(--ease-out);
 }
@@ -339,6 +345,10 @@
     animation: none;
   }
 
+  .actions .toggle:not(:disabled):hover {
+    border-color: transparent;
+  }
+
   .actions .contact:hover::after {
     --spread: 180deg;
     animation: none;
@@ -350,7 +360,7 @@
   }
 }
 
-/* Dar telefonlarda logo, dil seçici ve menü düğmesi tek satıra sığar. */
+/* Dar telefonlarda logo ve menü düğmesi tek satıra sığar. */
 @media (max-width: 399.98px) {
   .header {
     gap: 12px;
@@ -389,6 +399,10 @@
 
   .actions .contact {
     display: inline-flex;
+  }
+
+  .actions .language {
+    display: flex;
   }
 
   .actions {

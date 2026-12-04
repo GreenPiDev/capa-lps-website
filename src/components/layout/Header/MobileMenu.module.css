@@ -39,7 +39,7 @@
 .link {
   display: block;
   padding-block: clamp(8px, 1.8vh, 18px);
-  font-size: clamp(1.75rem, min(9vw, 7vh), 3.5rem);
+  font-size: clamp(1.5rem, min(7.5vw, 6vh), 3rem);
   font-weight: 500;
   line-height: 1.2;
   letter-spacing: -0.03em;
@@ -54,6 +54,14 @@
 .menu[data-open='true'] .link {
   translate: 0 0;
   transition-delay: calc(var(--index) * 60ms + 150ms);
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
 }
 
 .contact {

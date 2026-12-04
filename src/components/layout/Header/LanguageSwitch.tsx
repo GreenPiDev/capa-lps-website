@@ -4,7 +4,11 @@ import { getPostPath, getPostSlug, getRouteKey, ROUTES } from '../../../content/
 import { getLocaleFromPathname, LOCALES } from '../../../i18n/locale';
 import styles from './LanguageSwitch.module.css';
 
-export function LanguageSwitch() {
+interface LanguageSwitchProps {
+  className?: string;
+}
+
+export function LanguageSwitch({ className }: LanguageSwitchProps) {
   const { t } = useTranslation();
   const { pathname, search } = useLocation();
   const current = getLocaleFromPathname(pathname);
@@ -12,7 +16,7 @@ export function LanguageSwitch() {
   const slug = getPostSlug(pathname);
 
   return (
-    <ul className={styles.list} aria-label={t('language.label')}>
+    <ul className={className ? `${styles.list} ${className}` : styles.list} aria-label={t('language.label')}>
       {LOCALES.map((locale) => (
         <li key={locale}>
           <Link

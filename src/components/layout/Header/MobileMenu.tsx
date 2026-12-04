@@ -4,6 +4,7 @@ import { Link, useLocation } from 'react-router';
 import { CONTACT } from '../../../content/contact';
 import { getPostSlug, getRouteKey, getSection, HEADER_KEYS, ROUTES } from '../../../content/navigation';
 import { getLocaleFromPathname } from '../../../i18n/locale';
+import { LanguageSwitch } from './LanguageSwitch';
 import styles from './MobileMenu.module.css';
 
 interface MobileMenuProps {
@@ -38,9 +39,13 @@ export function MobileMenu({ id, isOpen, onNavigate }: MobileMenuProps) {
         </ul>
       </nav>
 
-      <div className={styles.contact}>
-        <a href={CONTACT.phone.href}>{CONTACT.phone.display}</a>
-        <a href={CONTACT.email.href}>{CONTACT.email.display}</a>
+      <div className={styles.footer}>
+        <div className={styles.contact}>
+          <a href={CONTACT.phone.href}>{CONTACT.phone.display}</a>
+          <a href={CONTACT.email.href}>{CONTACT.email.display}</a>
+        </div>
+        {/* Dil değişimi menüyü kapatmaz; bu yüzden onNavigate bağlanmaz. */}
+        <LanguageSwitch />
       </div>
     </div>
   );
