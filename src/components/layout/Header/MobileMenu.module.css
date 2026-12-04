@@ -77,6 +77,14 @@
   min-height: 44px;
 }
 
+/*
+ * E-posta yazısı 44 px'lik dokunma alanının ortasındadır. Dil seçicinin alt
+ * kenarı yazının alt hizasına gelsin diye aradaki boşluk kadar yukarı alınır.
+ */
+.footer .language {
+  margin-bottom: calc((44px - 1lh) / 2);
+}
+
 @media (min-width: 1280px) {
   .menu {
     display: none;

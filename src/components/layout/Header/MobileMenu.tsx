@@ -45,7 +45,7 @@ export function MobileMenu({ id, isOpen, onNavigate }: MobileMenuProps) {
           <a href={CONTACT.email.href}>{CONTACT.email.display}</a>
         </div>
         {/* Dil değişimi menüyü kapatmaz; bu yüzden onNavigate bağlanmaz. */}
-        <LanguageSwitch />
+        <LanguageSwitch className={styles.language} />
       </div>
     </div>
   );
